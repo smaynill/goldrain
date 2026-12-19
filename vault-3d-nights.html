@@ -5900,7 +5900,7 @@
         const cs = COIN_STYLES[k];
         M = METAL_PAL[k] || (cs ? [cs.face[0], cs.face[1], cs.face[2], cs.edge, '#111'] : METAL_PAL.gold);
       }
-      function dominantMetal() { return state.selectedStyles.includes('gold') || !state.selectedStyles.length ? 'gold' : state.selectedStyles[0]; }
+      function dominantMetal() { return state.selectedStyles.length ? state.selectedStyles[0] : 'gold'; } // 1001 Nights: the first style chosen sets the colour of the shelves, gold or not
       function furnishRow(t, size, top, rowH, r, items) {
         items = items || ARR.items;
         const rnd = pRand(r * 977 + 13 + Math.floor(Math.random() * 1e5));
@@ -8922,7 +8922,8 @@
 
       btnAllStyles.addEventListener('click', () => {
         const allKeys = Object.keys(COIN_STYLES);
-        state.selectedStyles = state.selectedStyles.length === allKeys.length ? ['gold'] : [...allKeys];
+        const lead = state.selectedStyles[0] || 'gold'; // the first style chosen stays in the lead (it colours the shelves)
+        state.selectedStyles = state.selectedStyles.length === allKeys.length ? [lead] : [lead, ...allKeys.filter((k) => k !== lead)];
         syncStyleUI();
       });
 
