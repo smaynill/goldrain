@@ -18,10 +18,13 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `vault-mansa-musa.html`, `vault-3d-mansa-musa.html` | The Gold Rain, édition Afrique de l'Ouest — trésor de Mansa Musa (2D, 3D) |
 | `vault-emperor.html`, `vault-3d-emperor.html` | The Gold Rain, édition Empereur — trésor de la Chine impériale (2D, 3D) |
 | `vault-americas.html`, `vault-3d-americas.html` | The Gold Rain, édition Amériques — trésors aztèques, mayas et incas : le cénote sacré en 2D, la chambre de la rançon d'Atahualpa en 3D |
+| `vault-nights.html`, `vault-3d-nights.html` | The Gold Rain, édition 1001 Nuits — trésors des Mille et Une Nuits : le jardin du palais et le Trône du Paon en 2D, la caverne d'Ali Baba et le djinn de la lampe en 3D |
 | `og-image-pharaoh.jpg` | Image d'aperçu des partages pour l'édition Pharaon |
 | `og-image-emperor.jpg` | Image d'aperçu des partages pour l'édition Empereur |
 | `og-image-americas.jpg` | Image d'aperçu des partages pour l'édition Amériques 2D |
 | `og-image-americas-3d.jpg` | Image d'aperçu des partages pour l'édition Amériques 3D |
+| `og-image-nights.jpg` | Image d'aperçu des partages pour l'édition 1001 Nuits 2D |
+| `og-image-nights-3d.jpg` | Image d'aperçu des partages pour l'édition 1001 Nuits 3D |
 | `og-image-gold-rain.jpg` | Image d'aperçu des partages pour The Gold Rain 2D |
 | `og-image-gold-rain-3d.jpg` | Image d'aperçu des partages pour The Gold Rain 3D |
 | `og-image-christmas.jpg` | Image d'aperçu des partages pour l'édition de Noël (2D et 3D) |
