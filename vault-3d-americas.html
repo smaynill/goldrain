@@ -293,6 +293,8 @@
     .maya-legend canvas.glyph { width: 46px; height: 34px; vertical-align: middle; display: inline-block; margin-right: 4px; }
     .maya-legend td:first-child { white-space: nowrap; width: 1%; }
     .maya-legend p { margin-top: 5px; }
+    /* tooltips wrap and stay inside the vault */
+    .stack-tooltip { white-space: normal; width: max-content; max-width: 380px; line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -5980,7 +5982,22 @@
       }
       SPRITE_EXTENT.accent = 0.9;
       function typeLabelFor(v, kind) { return kind === 'accent' ? ARR.accentName : typeLabelFor0(v, kind); }
-      function handlePointerMove(cx, cy) {
+      function clampTip() { // keep the tooltip inside the vault, whatever its length and wherever the pointer is
+        if (!stackTooltip || stackTooltip.style.display === 'none' || !stackTooltip.innerHTML) return;
+        const box = stackTooltip.parentElement.getBoundingClientRect();
+        stackTooltip.style.maxWidth = Math.max(160, Math.min(380, box.width - 16)) + 'px';
+        const r = stackTooltip.getBoundingClientRect();
+        let left = parseFloat(stackTooltip.style.left) || 0;
+        if (r.right > box.right - 6) left -= r.right - (box.right - 6);
+        else if (r.left < box.left + 6) left += box.left + 6 - r.left;
+        stackTooltip.style.left = left + 'px';
+        let top = parseFloat(stackTooltip.style.top) || 0;
+        if (r.top < box.top + 6) top += box.top + 6 - r.top; // too high: drop it down
+        else if (r.bottom > box.bottom - 6) top -= r.bottom - (box.bottom - 6);
+        stackTooltip.style.top = top + 'px';
+      }
+      function handlePointerMove(cx, cy) { handlePointerMoveRaw(cx, cy); clampTip(); }
+      function handlePointerMoveRaw(cx, cy) {
         handlePointerMove0(cx, cy);
         if (state.arranged && (ARR.royalTip(cx, cy) || sarcoTooltip(cx, cy))) { state.hoveredItem = null; return; } // the platform stands in front of everything
         const it = state.hoveredItem;

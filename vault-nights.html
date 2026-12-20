@@ -288,6 +288,8 @@
     .arab-legend .digits span { background: rgba(26, 155, 176, 0.14); border: 1px solid rgba(232, 185, 35, 0.35); border-radius: 6px; padding: 3px 0; line-height: 1.15; }
     .arab-legend .digits b { display: block; font-size: 1.35rem; color: #fff1a8; font-family: "Noto Naskh Arabic", "Amiri", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
     .arab-legend p { margin-top: 6px; }
+    /* tooltips wrap and stay inside the vault */
+    .stack-tooltip { white-space: normal; width: max-content; max-width: 380px; line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -4813,7 +4815,22 @@
       }
       SPRITE_EXTENT.accent = 0.9;
       function typeLabelFor(v, kind) { return kind === 'accent' ? ARR.accentName : typeLabelFor0(v, kind); }
-      function handlePointerMove(cx, cy) {
+      function clampTip() { // keep the tooltip inside the vault, whatever its length and wherever the pointer is
+        if (!stackTooltip || stackTooltip.style.display === 'none' || !stackTooltip.innerHTML) return;
+        const box = stackTooltip.parentElement.getBoundingClientRect();
+        stackTooltip.style.maxWidth = Math.max(160, Math.min(380, box.width - 16)) + 'px';
+        const r = stackTooltip.getBoundingClientRect();
+        let left = parseFloat(stackTooltip.style.left) || 0;
+        if (r.right > box.right - 6) left -= r.right - (box.right - 6);
+        else if (r.left < box.left + 6) left += box.left + 6 - r.left;
+        stackTooltip.style.left = left + 'px';
+        let top = parseFloat(stackTooltip.style.top) || 0;
+        if (r.top < box.top + 6) top += box.top + 6 - r.top; // too high: drop it down
+        else if (r.bottom > box.bottom - 6) top -= r.bottom - (box.bottom - 6);
+        stackTooltip.style.top = top + 'px';
+      }
+      function handlePointerMove(cx, cy) { handlePointerMoveRaw(cx, cy); clampTip(); }
+      function handlePointerMoveRaw(cx, cy) {
         handlePointerMove0(cx, cy);
         const it = state.hoveredItem;
         if (it && it.accent) stackTooltip.innerHTML = `<strong>${ARR.accentName}</strong><br>${ARR.accentNote}`;
