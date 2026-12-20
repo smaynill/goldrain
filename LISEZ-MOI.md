@@ -20,6 +20,7 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `vault-americas.html`, `vault-3d-americas.html` | The Gold Rain, édition Amériques — trésors aztèques, mayas et incas : le cénote sacré en 2D, la chambre de la rançon d'Atahualpa en 3D |
 | `vault-nights.html`, `vault-3d-nights.html` | The Gold Rain, édition 1001 Nuits — trésors des Mille et Une Nuits : le jardin du palais et le Trône du Paon en 2D, la caverne d'Ali Baba et le djinn de la lampe en 3D |
 | `vault-india.html`, `vault-3d-india.html` | The Gold Rain, édition Inde — trésors de l'Inde : le puits à degrés (baori) du Rajasthan et l'échiquier du sage en 2D, le Sheesh Mahal, palais des miroirs, en 3D |
+| `vault-tsars.html`, `vault-3d-tsars.html` | The Gold Rain, édition Tsars — trésors de la Russie impériale : la place Rouge sous la neige et l'œuf Fabergé géant en 2D, la Chambre d'ambre du palais Catherine en 3D |
 | `og-image-pharaoh.jpg` | Image d'aperçu des partages pour l'édition Pharaon |
 | `og-image-mansa-musa.jpg` | Image d'aperçu des partages pour l'édition Afrique de l'Ouest 2D |
 | `og-image-mansa-musa-3d.jpg` | Image d'aperçu des partages pour l'édition Afrique de l'Ouest 3D |
@@ -31,6 +32,8 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `og-image-nights-3d.jpg` | Image d'aperçu des partages pour l'édition 1001 Nuits 3D |
 | `og-image-india.jpg` | Image d'aperçu des partages pour l'édition Inde 2D |
 | `og-image-india-3d.jpg` | Image d'aperçu des partages pour l'édition Inde 3D |
+| `og-image-tsars.jpg` | Image d'aperçu des partages pour l'édition Tsars 2D |
+| `og-image-tsars-3d.jpg` | Image d'aperçu des partages pour l'édition Tsars 3D |
 | `og-image-gold-rain.jpg` | Image d'aperçu des partages pour The Gold Rain 2D |
 | `og-image-gold-rain-3d.jpg` | Image d'aperçu des partages pour The Gold Rain 3D |
 | `og-image-christmas.jpg` | Image d'aperçu des partages pour l'édition de Noël (2D et 3D) |
