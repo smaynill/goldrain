@@ -13,11 +13,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://smaynill.github.io/goldrain/vault-3d-emperor.html">
   <meta property="og:url" content="https://smaynill.github.io/goldrain/vault-3d-emperor.html">
-  <meta property="og:image" content="https://smaynill.github.io/goldrain/og-image-emperor.jpg">
+  <meta property="og:image" content="https://smaynill.github.io/goldrain/og-image-emperor-3d.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Gold Rain, Emperor Edition: a treasure of cash coins, ingots, porcelain and jade in an imperial Chinese hall">
-  <meta name="twitter:image" content="https://smaynill.github.io/goldrain/og-image-emperor.jpg">
+  <meta name="twitter:image" content="https://smaynill.github.io/goldrain/og-image-emperor-3d.jpg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "The Gold Rain 3D — Emperor Edition", "description": "A 3D treasure room in the Forbidden City, with a moon gate, guardian lions and terracotta warriors: watch cash coins, silver ingots, porcelain and jade pile up to a million or a billion. Free.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is the Emperor Edition different from the regular Gold Rain?", "acceptedAnswer": {"@type": "Answer", "text": "The amounts, physics and options are the same; the treasures, gems, decor and sounds come from imperial China."}}, {"@type": "Question", "name": "Why do Chinese cash coins have a square hole?", "acceptedAnswer": {"@type": "Answer", "text": "So they could be threaded on a cord. A string of a thousand cash coins (a guan) was the everyday unit of account, and the round coin with a square hole is often read as round heaven around a square earth."}}, {"@type": "Question", "name": "In what form did the Chinese keep their gold?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly as stored wealth and gifts rather than everyday money: everyday purchases were paid in cash coins and large sums in silver. Gold was cast into thick round gold cakes and hollow horse-hoof ingots under the Han, beaten into thin stamped gold leaves under the Song and Ming, cast into inscribed ingots, used as gold leaf for gilding, and made into jewellery and vessels."}}, {"@type": "Question", "name": "Where was paper money invented?", "acceptedAnswer": {"@type": "Answer", "text": "In China. Merchants in Sichuan used paper notes called jiaozi in the early 11th century, and the Song government soon issued its own. Later dynasties printed so many notes that they lost most of their value, one of the first great inflations."}}, {"@type": "Question", "name": "How do you write a million in Chinese numerals?", "acceptedAnswer": {"@type": "Answer", "text": "一百万 (yìbǎi wàn): one hundred times ten thousand. Chinese numbers are grouped by four digits: 万 (wàn) is 10,000 and 亿 (yì) is 100,000,000, so a billion is 十亿, ten yì."}}, {"@type": "Question", "name": "How many $100 notes make a million dollars?", "acceptedAnswer": {"@type": "Answer", "text": "Ten thousand. Here each $100 is a Ming paper note: choose $1,000,000 and only the $100 denomination to watch all 10,000 flutter down."}}, {"@type": "Question", "name": "Can I use it in class?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works on a projector and links large numbers, place value, grouping by four digits and inflation with a little Chinese history."}}]}</script>
   <style>
@@ -5313,11 +5313,116 @@
         { w: 0.8, p: 1.5, name: 'Lacquer box of gems', note: 'carved red lacquer with gilt fittings', draw: (c, x, y, w, rnd) => cnLacquer(c, x, y, w, rnd, 0.85) },
         { w: 0.85, p: 2, name: 'Heap of gems and coins', note: 'the loose wealth of the treasury', draw: (c, x, y, w, rnd) => cnHeap(c, x, y, w, w * 0.42, rnd, 0.7) },
       ];
+      // ---------- ✨ the fine treasure (2026 refresh): heaps built piece by piece, like the later editions ----------
+      function gPearl(c, x, y, r) { c.fillStyle = rgrad(c, x, y, r * 0.1, r, ['#ffffff', '#f3ece6', '#a89c90']); circle(c, x, y, r); c.fill(); c.fillStyle = 'rgba(255, 255, 255, 0.95)'; circle(c, x - r * 0.35, y - r * 0.35, r * 0.28); c.fill(); }
+      function gBead(c, x, y, r, col) { c.fillStyle = rgrad(c, x, y, r * 0.1, r, ['#ffffff', col, '#1a0a00']); circle(c, x, y, r); c.fill(); }
+      function gShadow(c, x, y, r) { c.fillStyle = 'rgba(30, 18, 0, 0.35)'; c.beginPath(); c.ellipse(x + r * 0.15, y + r * 0.35, r * 0.9, r * 0.35, 0, 0, TAU); c.fill(); }
+      // a heap packed from the back to the front: piece(c, x, y, r, t) draws one piece
+      function gHeap(c, x, y, w, h, rnd, piece) {
+        const prof = (t) => Math.sqrt(Math.max(0, 1 - Math.pow(t, 1.5)));
+        c.fillStyle = lgrad(c, 0, y - h, 0, y, [M[2], M[3], M[4] || M[3]]);
+        c.beginPath(); c.moveTo(x - w * 0.47, y);
+        for (let k = 0; k <= 12; k++) { const t = k / 12; c.lineTo(x - w * 0.45 * prof(t), y - h * t * 0.92); }
+        for (let k = 12; k >= 0; k--) { const t = k / 12; c.lineTo(x + w * 0.45 * prof(t), y - h * t * 0.92); }
+        c.closePath(); c.fill();
+        const r0 = Math.max(2.2, Math.min(w * 0.07, h * 0.16));
+        const pieces = [];
+        for (let yy = y - r0 * 0.3, row = 0; yy > y - h * 0.98; yy -= r0 * 0.66, row++) {
+          const t = (y - yy) / h, hw = w * 0.46 * prof(t);
+          if (hw < r0 * 0.35) break;
+          for (let xx = x - hw + r0 * 0.5 * (row % 2); xx <= x + hw; xx += r0 * (1.0 + rnd() * 0.35)) pieces.push({ x: xx + (rnd() - 0.5) * r0 * 0.3, y: yy + (rnd() - 0.5) * r0 * 0.3, r: r0 * (0.75 + rnd() * 0.45), t: rnd() });
+        }
+        pieces.push({ x, y: y - h * 0.95, r: r0 * 1.15, t: -1 });
+        pieces.sort((a, b) => a.y - b.y);
+        for (const p of pieces) { gShadow(c, p.x, p.y, p.r); piece(c, p.x, p.y, p.r, p.t, rnd); }
+        sparkles(c, x, y - h * 0.55, w * 0.36, h * 0.38, rnd, 2 + Math.floor(rnd() * 3), r0 * 1.2);
+      }
+      // the reserve behind the goods: gold in shadow, faint heaps, and pieces scattered like a golden rain
+      function gBackBed(c, size, top, rowH, rnd, heap, bit) {
+        useMetal(dominantMetal());
+        c.fillStyle = lgrad(c, 0, top, 0, top + rowH, [M[3], M[2], M[2]]);
+        c.fillRect(0, top, size, rowH);
+        const nh = Math.max(1, Math.round(size / (rowH * 1.8)));
+        for (let k = 0; k < nh; k++) {
+          const ww = rowH * (0.7 + rnd() * 0.4), hx = (k + 0.2 + rnd() * 0.6) * size / nh, seed = k * 31 + 7;
+          c.globalAlpha = 0.6;
+          useMetal(rnd() < 0.8 ? dominantMetal() : pickRandomCoinStyle());
+          drawWrapped(size, hx, top + rowH * 0.8, ww * 1.2, (px, py) => heap(c, px, py, ww, ww * 0.32, pRand(seed)));
+        }
+        c.globalAlpha = 1;
+        const n = Math.round(size / (rowH * 0.06));
+        for (let k = 0; k < n; k++) {
+          const x = rnd() * size, y = top + rnd() * rowH, d = (y - top) / rowH, r = rowH * (0.035 + rnd() * 0.03), t = rnd();
+          c.globalAlpha = 0.45 + d * 0.55;
+          useMetal(rnd() < 0.75 ? dominantMetal() : pickRandomCoinStyle());
+          drawWrapped(size, x, y, r * 2.4, (px, py) => bit(c, px, py, r, t, rnd));
+        }
+        c.globalAlpha = 1;
+        useMetal('gold');
+        for (let k = 0; k < size / (rowH * 0.9); k++) sparkles(c, rnd() * size, top + rowH * (0.4 + rnd() * 0.45), 1, 1, rnd, 1, rowH * 0.06);
+      }
+      // a bright drift at the feet of the goods
+      function gFrontBed(c, size, top, rowH, rnd, bit) {
+        const n = Math.round(size / (rowH * 0.05));
+        const bits = [];
+        for (let k = 0; k < n; k++) bits.push({ x: rnd() * size, y: top + rowH * (0.84 + rnd() * 0.15), r: rowH * (0.045 + rnd() * 0.035), t: rnd(), m: pickRandomCoinStyle() });
+        bits.sort((a, b) => a.y - b.y);
+        for (const b of bits) drawWrapped(size, b.x, b.y, b.r * 4, (px, py) => { useMetal(b.m); bit(c, px, py, b.r, b.t, rnd); });
+        for (let k = 0; k < size / (rowH * 0.7); k++) { const sx = rnd() * size; sparkles(c, sx, top + rowH * 0.9, 1, 1, rnd, 1, rowH * 0.08); }
+      }
+      // a dish heaped with small things, drawn back to front
+      function gDish(c, x, y, w, rnd, n, piece, rim) {
+        c.fillStyle = lgrad(c, x - w / 2, 0, x + w / 2, 0, rim || [M[3], M[0], M[1], M[2], M[3]]);
+        c.beginPath(); c.ellipse(x, y - w * 0.06, w * 0.46, w * 0.09, 0, 0, TAU); c.fill();
+        const pts = [];
+        for (let k = 0; k < n; k++) { const u = rnd() * 2 - 1; pts.push({ x: x + u * w * 0.36, y: y - w * 0.08 - rnd() * (1 - u * u) * w * 0.22, r: w * (0.035 + rnd() * 0.015), t: rnd() }); }
+        pts.sort((a, b) => a.y - b.y).forEach((p) => piece(c, p.x, p.y, p.r, p.t, rnd));
+        c.fillStyle = (rim || M)[0]; c.fillRect(x - w * 0.46, y - w * 0.07, w * 0.92, Math.max(0.6, w * 0.012));
+        sparkles(c, x, y - w * 0.18, w * 0.3, w * 0.1, rnd, 2, w * 0.05);
+      }
+      // the pieces of the treasury: cash coins with their square hole, little sycee, pearls, jade beads, a few gems
+      function cnCoinT(c, x, y, r, rot, ky) { // a cash coin tilted on the heap
+        c.save(); c.translate(x, y); c.rotate(rot);
+        c.fillStyle = M[3]; c.beginPath(); c.ellipse(r * 0.04, r * 0.12 * (1 - ky) + r * 0.07, r, r * ky, 0, 0, TAU); c.fill();
+        c.fillStyle = rgrad(c, 0, 0, r * 0.08, r, [M[0], M[1], M[2]]); c.beginPath(); c.ellipse(0, 0, r, r * ky, 0, 0, TAU); c.fill();
+        if (r > 2.5) { c.strokeStyle = 'rgba(80, 50, 0, 0.5)'; c.lineWidth = Math.max(0.35, r * 0.09); c.beginPath(); c.ellipse(0, 0, r * 0.78, r * 0.78 * ky, 0, 0, TAU); c.stroke(); }
+        c.fillStyle = 'rgba(30, 15, 0, 0.85)'; c.fillRect(-r * 0.22, -r * 0.22 * ky, r * 0.44, r * 0.44 * ky); // the square hole
+        c.fillStyle = 'rgba(255, 255, 240, 0.75)'; c.beginPath(); c.ellipse(-r * 0.45, -r * 0.35 * ky, r * 0.22, r * 0.08, -0.3, 0, TAU); c.fill();
+        c.restore();
+      }
+      function cnPiece(c, x, y, r, t, rnd, gemFrac) {
+        if (t < 0) drawItem(c, 'gem', x, y, r * 2.6, 0, 0.9, 'gold', false, sampleGemValue(rnd));
+        else if (t < gemFrac) drawItem(c, 'gem', x, y, r * 2.4, (rnd() - 0.5) * 0.6, 0.85, 'gold', false, sampleGemValue(rnd));
+        else if (t < gemFrac + 0.08) sycee(c, x, y + r * 0.5, r * 2.6);
+        else if (t < gemFrac + 0.16) gPearl(c, x, y, r * 0.58);
+        else if (t < gemFrac + 0.22) gBead(c, x, y, r * 0.55, '#3aa870');
+        else cnCoinT(c, x, y, r, (rnd() - 0.5) * 0.8, 0.4 + rnd() * 0.35);
+      }
+      function cnHeap(c, x, y, w, h, rnd, gemFrac) { gHeap(c, x, y, w, h, rnd, (cc, px, py, r, t, rr) => cnPiece(cc, px, py, r, t, rr, gemFrac)); }
+      function cnBackBed(c, size, top, rowH, rnd) { gBackBed(c, size, top, rowH, rnd, (cc, px, py, ww, hh, rr) => cnHeap(cc, px, py, ww, hh, rr, 0.04), (cc, px, py, r, t, rr) => (t < 0.72 ? cnCoinT(cc, px, py, r, (rr() - 0.5) * 0.8, 0.45 + rr() * 0.3) : t < 0.86 ? sycee(cc, px, py + r * 0.4, r * 2.4) : t < 0.94 ? gPearl(cc, px, py, r * 0.6) : gBead(cc, px, py, r * 0.55, '#3aa870'))); }
+      function cnFrontBed(c, size, top, rowH, rnd) { gFrontBed(c, size, top, rowH, rnd, (cc, px, py, r, t, rr) => (t < 0.05 ? drawItem(cc, 'gem', px, py, r * 2.4, 0, 0.85, 'gold', false, sampleGemValue(rr)) : t < 0.13 ? sycee(cc, px, py + r * 0.5, r * 2.8) : t < 0.22 ? gPearl(cc, px, py, r * 0.65) : cnCoinT(cc, px, py, r, (rr() - 0.5) * 0.6, 0.45))); }
+      function cnCoinStacks(c, x, y, w, rnd) { // columns of gold cash coins, counted, with a red paper band
+        for (let col = 0; col < 4; col++) {
+          const cx = x + (col - 1.5) * w * 0.22, n = 6 + Math.floor(rnd() * 7), r = w * 0.1;
+          for (let j = 0; j < n; j++) cnCoinT(c, cx + (rnd() - 0.5) * r * 0.1, y - r * 0.5 - j * r * 0.24, r, 0, 0.42);
+          c.fillStyle = '#c8202a'; c.fillRect(cx - r * 1.02, y - r * 0.5 - n * r * 0.12 - r * 0.15, r * 2.04, r * 0.3);
+          c.fillStyle = '#f0c040'; c.fillRect(cx - r * 0.2, y - r * 0.5 - n * r * 0.12 - r * 0.15, r * 0.4, r * 0.3);
+          sparkles(c, cx, y - r * 0.5 - n * r * 0.24, r * 0.5, r * 0.2, rnd, 1, r * 0.4);
+        }
+      }
+      function cnPearlDish(c, x, y, w, rnd) { gDish(c, x, y, w, rnd, 40, (cc, px, py, r, t, rr) => (t < 0.08 ? drawItem(cc, 'gem', px, py, r * 2.4, 0, 0.85, 'gold', false, sampleGemValue(rr)) : gPearl(cc, px, py, r)), ['#1f5a3a', '#bfe8c8', '#6ab08a', '#2a6a48', '#14402a']); }
+      function cnSyceeDish(c, x, y, w, rnd) { gDish(c, x, y, w, rnd, 14, (cc, px, py, r, t, rr) => sycee(cc, px, py + r * 0.4, r * 3.2), ['#7a0a10', '#e8505a', '#b81a24', '#7a0a10', '#4a0408']); }
+      CN_ITEMS.push(
+        { w: 0.95, p: 2.2, name: 'Stacks of cash coins', note: 'counted and banded with red paper', draw: cnCoinStacks },
+        { w: 0.95, p: 1.6, name: 'Jade dish of pearls', note: 'pearls from the south seas, in a dish of pale jade', draw: cnPearlDish },
+        { w: 0.95, p: 1.4, name: 'Lacquer tray of sycee', note: 'little silver and gold ingots on cinnabar lacquer', draw: cnSyceeDish }
+      );
+      CN_ITEMS.forEach((it) => { if (it.draw === cnBi) it.p = 1.1; if (it.draw === cnPorcelain) it.p = 2.2; if (it.name === 'Heap of coins and sycee') it.p = 3.6; });
       const ARR = {
         layout: 'pyramid',
         unit: 0.9,
         rowH: 1.5,
-        scale: 2.2,
+        scale: 2.0,
         bg: '#2a0e06',
         toastTidy: '🏺 Imperial order: the treasury cascades toward the giant dragon jar, which fills with gold as the treasury fills',
         toastHeap: '⛰️ Classic heap: everything piles up like in a money bin',
