@@ -618,22 +618,22 @@
       // ---------- Pierres précieuses (mêmes valeurs que les coupures) ----------
       // c : [reflet, ton moyen, ombre] ; cut : forme de la taille ; size : grosseur relative
       const GEMS = {
-        1:        { name: 'Quartz',           cut: 'brilliant', size: 0.78, c: ['#ffffff', '#e5e7eb', '#8b93a1'] },
-        2:        { name: 'Amethyst',        cut: 'step',      size: 0.82, c: ['#f3e8ff', '#a855f7', '#4c1d95'] },
-        5:        { name: 'Citrine',          cut: 'brilliant', size: 0.86, c: ['#fef9c3', '#f59e0b', '#92400e'] },
-        10:       { name: 'Topaz',           cut: 'brilliant', size: 0.9,  c: ['#e0f2fe', '#38bdf8', '#075985'] },
-        20:       { name: 'Peridot',          cut: 'step',      size: 0.94, c: ['#f7fee7', '#84cc16', '#365314'] },
-        50:       { name: 'Garnet',           cut: 'brilliant', size: 0.98, c: ['#ffe4e6', '#be123c', '#4c0519'] },
-        100:      { name: 'Aquamarine',     cut: 'step',      size: 1.02, c: ['#f0fdfa', '#5eead4', '#0f766e'] },
-        500:      { name: 'Opal',            cut: 'cabochon',  size: 1.06, c: ['#ffffff', '#e0e7ff', '#94a3b8'] },
-        1000:     { name: 'Sapphire',           cut: 'brilliant', size: 1.12, c: ['#dbeafe', '#2563eb', '#1e1b4b'] },
-        5000:     { name: 'Emerald',         cut: 'step',      size: 1.2,  c: ['#d1fae5', '#10b981', '#022c22'] },
-        10000:    { name: 'Ruby',            cut: 'brilliant', size: 1.28, c: ['#fee2e2', '#dc2626', '#450a0a'] },
-        100000:   { name: 'Diamond',          cut: 'brilliant', size: 1.42, c: ['#ffffff', '#eef2ff', '#94a3b8'] },
-        1000000:  { name: 'Pink diamond',     cut: 'brilliant', size: 1.58, c: ['#fff1f2', '#f9a8d4', '#9d174d'] },
-        10000000: { name: 'Blue diamond', cut: 'brilliant', size: 1.8, c: ['#eff6ff', '#3b82f6', '#172554'] }
+        1:        { name: 'Quartz',       cut: 'brilliant', size: 0.8,  tex: 'clear', c: ['#ffffff', '#e6ebf2', '#7a8596'] },
+        2:        { name: 'Amethyst',     cut: 'cushion',   size: 0.84, tex: 'clear', c: ['#efd8ff', '#9a48da', '#36096a'] },
+        5:        { name: 'Citrine',      cut: 'oval',      size: 0.88, tex: 'clear', c: ['#fff2a8', '#f0a015', '#723505'] },
+        10:       { name: 'Topaz',        cut: 'pear',      size: 0.92, tex: 'clear', c: ['#e4f7ff', '#36b2ee', '#064a78'] },
+        20:       { name: 'Peridot',      cut: 'brilliant', size: 0.95, tex: 'clear', c: ['#f3ffc4', '#8ccc18', '#2b4c06'] },
+        50:       { name: 'Garnet',       cut: 'oval',      size: 0.98, tex: 'clear', c: ['#ff98a8', '#a0102c', '#2e020b'] },
+        100:      { name: 'Aquamarine',   cut: 'step',      size: 1.02, tex: 'clear', c: ['#f0fffd', '#7ce0da', '#1a727a'] },
+        500:      { name: 'Black opal',   cut: 'opal',      size: 1.06, c: ['#46559a', '#141c44', '#02040e'] },
+        1000:     { name: 'Sapphire',     cut: 'cushion',   size: 1.12, tex: 'clear', c: ['#c6d8ff', '#1d4ccf', '#08104c'] },
+        5000:     { name: 'Emerald',      cut: 'step',      size: 1.2,  tex: 'clear', jardin: true, c: ['#c4ffe0', '#10a462', '#02331a'] },
+        10000:    { name: 'Ruby',         cut: 'oval',      size: 1.28, tex: 'clear', c: ['#ffadba', '#d0102e', '#3a0007'] },
+        100000:   { name: 'Diamond',      cut: 'brilliant', size: 1.42, tex: 'clear', c: ['#ffffff', '#eef3fb', '#7e8aa0'] },
+        1000000:  { name: 'Pink diamond', cut: 'heart',     size: 1.58, tex: 'clear', c: ['#fff0f6', '#f4a2ca', '#8a1a50'] },
+        10000000: { name: 'Blue diamond', cut: 'halo',      size: 1.8,  tex: 'clear', c: ['#e8f2ff', '#3a76e6', '#0c2766'] }
       };
-      const GEM_FALLBACK = { name: 'Small quartz', cut: 'brilliant', size: 0.7, c: ['#ffffff', '#e5e7eb', '#8b93a1'] };
+      const GEM_FALLBACK = { name: 'Small quartz', cut: 'brilliant', size: 0.7, tex: 'clear', c: ['#ffffff', '#e6ebf2', '#7a8596'] };
       function gemFor(v) { return GEMS[v] || GEM_FALLBACK; }
 
       // Couleurs d'ambiance selon le mode (or chaud vs éclat froid des gemmes)
@@ -1436,7 +1436,7 @@
       const SPRITES = new Map();
       const TILT_STEPS = 10;
       // demi-largeur de la boîte du sprite, en multiples de la taille de l'objet
-      const SPRITE_EXTENT = { coin: 0.28, gem: 0.66, bill: 0.8, iou: 1.35, tax: 0.82, ingot: 0.66, bigIngot: 0.86, pyramid: 1.06, chest: 0.97, crown: 0.95, bag: 0.82, bigBag: 0.99 };
+      const SPRITE_EXTENT = { coin: 0.28, gem: 0.8, bill: 0.8, iou: 1.35, tax: 0.82, ingot: 0.66, bigIngot: 0.86, pyramid: 1.06, chest: 0.97, crown: 0.95, bag: 0.82, bigBag: 0.99 };
       const COIN_SCALE = 0.38;
       const GEM_SCALE = 0.62; // une petite gemme ≈ une pièce ; le diamant bleu ≈ 2 pièces // une pièce est nettement plus petite qu'un sac, un lingot ou une couronne
       const BIG_SCALE = 1.1;   // sacs, coffres, pyramides et couronnes un peu plus imposants
@@ -1596,234 +1596,195 @@
         c.fillText(txt, x, y);
       }
 
-      // ===== Pièce : tranche crénelée, rebord, grènetis, lauriers, valeur en relief, reflet =====
+      // ===== Pièce : tranche cannelée, listel biseauté, champ poli miroir, relief givré, grènetis, légende circulaire =====
+      function coinArcText(c, txt, rad, a0, size, bottom, light, dark) {
+        c.save();
+        c.font = `700 ${Math.max(4, size)}px Georgia, "Times New Roman", serif`;
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        const sp = size * 0.16;
+        const ws = [...txt].map((ch) => c.measureText(ch).width + sp);
+        const tot = ws.reduce((s, v) => s + v, 0) - sp;
+        let a = a0 + (bottom ? 1 : -1) * (tot / rad) / 2;
+        [...txt].forEach((ch, i) => {
+          const am = a + (bottom ? -1 : 1) * (ws[i] - sp) / rad / 2;
+          c.save();
+          c.translate(Math.cos(am) * rad, Math.sin(am) * rad);
+          c.rotate(am + (bottom ? -Math.PI / 2 : Math.PI / 2));
+          c.fillStyle = dark; c.fillText(ch, size * 0.05, size * 0.07);
+          c.fillStyle = light; c.fillText(ch, 0, 0);
+          c.restore();
+          a += (bottom ? -1 : 1) * ws[i] / rad;
+        });
+        c.restore();
+      }
       function artCoin(c, p, w, tilt) {
         w *= COIN_SCALE;
         const r = w / 2;
         const sy = Math.max(0.1, tilt);
         const ry = r * sy;
-        const e = Math.max(0.6, w * 0.045 * (1 - tilt * 0.5)); // tranche fine, comme une vraie pièce
-        // tranche
-        c.fillStyle = p.edge;
-        c.beginPath();
-        c.ellipse(0, e, r, ry, 0, 0, TAU);
-        c.fill();
+        const e = Math.max(0.6, w * 0.05 * (1 - tilt * 0.5));
+        const [L, M, D] = p.face;
+        // la tranche cannelée
+        const eg = c.createLinearGradient(-r, 0, r, 0);
+        eg.addColorStop(0, D); eg.addColorStop(0.3, M); eg.addColorStop(0.55, L); eg.addColorStop(1, p.edge);
+        c.fillStyle = eg;
+        c.beginPath(); c.ellipse(0, e, r, ry, 0, 0, Math.PI); c.lineTo(-r, 0); c.ellipse(0, 0, r, ry, 0, Math.PI, 0, true); c.closePath(); c.fill();
         c.fillRect(-r, 0, 2 * r, e);
-        if (e >= 2) { // cannelures de la tranche
-          const n = Math.floor(r * 1.4);
-          c.lineWidth = Math.max(0.5, w * 0.012);
+        if (e >= 1.6) {
+          const n = Math.floor(r * 1.6);
+          c.lineWidth = Math.max(0.4, w * 0.01);
           for (let k = 1; k < n; k++) {
-            const a = (k / n) * Math.PI;
-            const x = Math.cos(a) * r;
-            const y = Math.sin(a) * ry;
-            c.strokeStyle = k % 2 ? 'rgba(0, 0, 0, 0.35)' : 'rgba(255, 255, 255, 0.22)';
-            c.beginPath();
-            c.moveTo(x, y + 0.5);
-            c.lineTo(x, y + e);
-            c.stroke();
+            const a = (k / n) * Math.PI, x = Math.cos(a) * r, y = Math.sin(a) * ry;
+            c.strokeStyle = k % 2 ? 'rgba(0, 0, 0, 0.35)' : 'rgba(255, 255, 255, 0.25)';
+            c.beginPath(); c.moveTo(x, y + 0.3); c.lineTo(x, y + e); c.stroke();
           }
         }
         c.save();
         c.scale(1, sy);
-        // face
-        // face PLATE : reflet métallique en biais (et non un dégradé rond, qui donnait des billes)
-        const g = c.createLinearGradient(-r, -r, r, r);
-        g.addColorStop(0, p.face[0]);
-        g.addColorStop(0.42, p.face[1]);
-        g.addColorStop(0.7, p.face[1]);
-        g.addColorStop(1, p.face[2]);
-        c.fillStyle = g;
-        circle(c, 0, 0, r);
-        c.fill();
-        // rebord surélevé (éclairé en haut à gauche)
-        const rim = c.createLinearGradient(-r, -r, r, r);
-        rim.addColorStop(0, p.face[0]);
-        rim.addColorStop(0.5, p.face[1]);
-        rim.addColorStop(1, p.face[2]);
-        c.strokeStyle = rim;
-        c.lineWidth = r * 0.12;
-        circle(c, 0, 0, r * 0.93);
-        c.stroke();
-        c.strokeStyle = p.ring;
-        c.lineWidth = w >= 20 ? Math.max(0.6, r * 0.03) : Math.max(0.7, r * 0.08); // plus marqué en petit
-        circle(c, 0, 0, w >= 20 ? r * 0.86 : r * 0.8);
-        c.stroke();
-        // grènetis (petites perles)
-        if (w >= 16) {
-          const nb = 30;
-          const br = r * 0.024;
+        // le listel : un anneau biseauté, lumière en haut à gauche
+        let g = c.createLinearGradient(-r, -r, r, r);
+        g.addColorStop(0, L); g.addColorStop(0.35, M); g.addColorStop(0.7, D); g.addColorStop(1, p.edge);
+        c.fillStyle = g; circle(c, 0, 0, r); c.fill();
+        // le champ, poli comme un miroir : plus sombre, avec un grand reflet en biais
+        const fr = r * 0.84;
+        g = c.createLinearGradient(-fr, -fr, fr, fr);
+        g.addColorStop(0, D); g.addColorStop(0.3, M); g.addColorStop(0.42, L); g.addColorStop(0.5, M); g.addColorStop(0.85, D); g.addColorStop(1, p.edge);
+        c.fillStyle = g; circle(c, 0, 0, fr); c.fill();
+        c.strokeStyle = p.edge; c.lineWidth = Math.max(0.5, r * 0.03); circle(c, 0, 0, fr); c.stroke(); // l'arête intérieure du listel
+        c.strokeStyle = 'rgba(255, 255, 255, 0.35)'; c.lineWidth = Math.max(0.4, r * 0.02); c.beginPath(); c.arc(0, 0, fr + r * 0.02, Math.PI * 0.15, Math.PI * 1.1); c.stroke();
+        c.strokeStyle = L; c.lineWidth = Math.max(0.4, r * 0.025); c.beginPath(); c.arc(0, 0, r * 0.97, Math.PI * 1.05, Math.PI * 1.7); c.stroke();
+        if (w >= 14) { // le grènetis : une couronne de dents fines le long du listel
+          const nb = w >= 40 ? 72 : 40;
+          c.lineWidth = Math.max(0.5, r * 0.025);
           for (let k = 0; k < nb; k++) {
             const a = (k / nb) * TAU;
-            const x = Math.cos(a) * r * 0.79;
-            const y = Math.sin(a) * r * 0.79;
-            c.fillStyle = p.edge;
-            circle(c, x + br * 0.5, y + br * 0.5, br);
-            c.fill();
-            c.fillStyle = p.face[0];
-            circle(c, x, y, br);
-            c.fill();
+            c.strokeStyle = (Math.cos(a + 0.8) > 0) ? p.edge : L;
+            c.beginPath(); c.moveTo(Math.cos(a) * fr * 0.93, Math.sin(a) * fr * 0.93); c.lineTo(Math.cos(a) * fr * 0.99, Math.sin(a) * fr * 0.99); c.stroke();
           }
         }
-        // couronne de lauriers
-        if (w >= 24) {
+        // le relief givré (mat), en contraste avec le champ miroir
+        const frost = (path, sh) => {
+          c.save(); c.translate(sh, sh); c.fillStyle = p.edge; path(); c.fill(); c.restore();
+          const fg = c.createLinearGradient(-r * 0.5, -r * 0.5, r * 0.5, r * 0.5);
+          fg.addColorStop(0, L); fg.addColorStop(0.6, M); fg.addColorStop(1, D);
+          c.fillStyle = fg; path(); c.fill();
+        };
+        if (w >= 26) { // couronne de lauriers
           for (const side of [-1, 1]) {
-            for (let k = 0; k < 6; k++) {
-              const a = Math.PI / 2 + side * (0.32 + k * 0.21);
-              const x = Math.cos(a) * r * 0.64;
-              const y = Math.sin(a) * r * 0.64;
-              c.save();
-              c.translate(x, y);
-              c.rotate(a + Math.PI / 2 + side * 0.5);
-              c.fillStyle = p.ring;
-              c.beginPath();
-              c.ellipse(r * 0.012, r * 0.012, r * 0.085, r * 0.036, 0, 0, TAU);
-              c.fill();
-              c.fillStyle = p.face[1];
-              c.beginPath();
-              c.ellipse(0, 0, r * 0.08, r * 0.032, 0, 0, TAU);
-              c.fill();
-              c.restore();
+            c.strokeStyle = p.edge; c.lineWidth = Math.max(0.5, r * 0.025);
+            c.beginPath(); c.arc(0, r * 0.02, r * 0.58, Math.PI / 2 + side * 0.25, Math.PI / 2 + side * 1.55, side < 0); c.stroke();
+            for (let k = 0; k < 7; k++) {
+              const a = Math.PI / 2 + side * (0.32 + k * 0.19);
+              const x = Math.cos(a) * r * 0.58, y = Math.sin(a) * r * 0.58 + r * 0.02;
+              for (const o of [-1, 1]) {
+                c.save(); c.translate(x, y); c.rotate(a + Math.PI / 2 + side * 0.4 + o * 0.5);
+                frost(() => { c.beginPath(); c.ellipse(0, -r * 0.05 * o, r * 0.075, r * 0.03, 0, 0, TAU); }, Math.max(0.3, r * 0.012));
+                c.restore();
+              }
             }
           }
         }
-        // valeur en relief (ou « $ »)
-        if (w >= 10) {
-          const label = '$';
-          const size = r * 0.95;
+        if (w >= 10) { // le « $ » au centre, en relief givré
+          const size = w >= 26 ? r * 0.78 : r * 0.95;
           c.font = `900 ${Math.round(size)}px Georgia, "Times New Roman", serif`;
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          if (w >= 20) {
-            embossText(c, label, 0, r * 0.06, size, p.face[0], p.face[1], p.edge);
-          } else { // petite pièce : gravure plus contrastée pour rester lisible
-            c.fillStyle = p.face[0];
-            c.fillText(label, -r * 0.04, r * 0.02);
-            c.fillStyle = p.ring;
-            c.fillText(label, 0, r * 0.06);
-          }
-          if (w >= 22) {
-            starPath(c, 0, -r * 0.62, r * 0.08, r * 0.035);
-            c.fillStyle = p.face[0];
-            c.fill();
-            c.strokeStyle = p.ring;
-            c.lineWidth = Math.max(0.5, r * 0.012);
-            c.stroke();
-          }
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          const o = Math.max(0.5, size * 0.05);
+          c.fillStyle = p.edge; c.fillText('$', o, r * 0.05 + o);
+          const tg = c.createLinearGradient(0, -size / 2, 0, size / 2); tg.addColorStop(0, L); tg.addColorStop(0.55, M); tg.addColorStop(1, D);
+          c.fillStyle = tg; c.fillText('$', 0, r * 0.05);
+          if (w >= 20) { c.fillStyle = 'rgba(255, 255, 255, 0.45)'; c.fillText('$', -o * 0.6, r * 0.05 - o * 0.6); c.fillStyle = tg; c.fillText('$', 0, r * 0.05); }
         }
-        // reflet métallique en diagonale
-        c.save();
-        circle(c, 0, 0, r);
-        c.clip();
+        if (w >= 44) { // la légende
+          coinArcText(c, 'THE GOLD RAIN', r * 0.74, -Math.PI / 2, r * 0.13, false, L, p.edge);
+          coinArcText(c, '★ 1947 ★', r * 0.74, Math.PI / 2, r * 0.12, true, L, p.edge);
+        } else if (w >= 22) {
+          starPath(c, 0, -r * 0.62, r * 0.09, r * 0.04); c.fillStyle = L; c.fill(); c.strokeStyle = p.edge; c.lineWidth = Math.max(0.4, r * 0.015); c.stroke();
+        }
+        // un éclat de lumière qui balaie le champ
+        c.save(); circle(c, 0, 0, r); c.clip();
         const sh = c.createLinearGradient(-r, -r, r * 0.6, r * 0.6);
-        sh.addColorStop(0.25, 'rgba(255, 255, 255, 0)');
-        sh.addColorStop(0.38, 'rgba(255, 255, 255, 0.32)');
-        sh.addColorStop(0.46, 'rgba(255, 255, 255, 0)');
-        c.fillStyle = sh;
-        c.fillRect(-r, -r, 2 * r, 2 * r);
+        sh.addColorStop(0.22, 'rgba(255, 255, 255, 0)'); sh.addColorStop(0.33, 'rgba(255, 255, 255, 0.3)'); sh.addColorStop(0.4, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = sh; c.fillRect(-r, -r, 2 * r, 2 * r);
         c.restore();
-        c.strokeStyle = p.edge;
-        c.lineWidth = Math.max(0.7, r * 0.035);
-        circle(c, 0, 0, r);
-        c.stroke();
+        c.strokeStyle = p.edge; c.lineWidth = Math.max(0.6, r * 0.035); circle(c, 0, 0, r); c.stroke();
         c.restore();
       }
 
-      // ===== Lingot : biseaux, poinçon « 999,9 OR FIN », numéro de série, reflets =====
-      function artBar(c, p, iw, fh, th, detail) {
+      // ===== Lingot : or poli, biseaux, poinçon de l'affineur (logo, « 999.9 FINE GOLD », poids), numéro de série =====
+      function artBar(c, p, iw, fh, th, detail, big) {
         const bev = iw * 0.14;
+        const [L, M, D] = p.face;
         c.save();
         c.translate(0, (th - fh) / 2);
-        // dessus
-        const gt = c.createLinearGradient(-iw / 2, -th, iw / 2, 0);
-        gt.addColorStop(0, p.face[0]);
-        gt.addColorStop(0.55, p.face[1]);
-        gt.addColorStop(1, p.face[1]);
-        c.fillStyle = gt;
-        c.beginPath();
-        c.moveTo(-iw / 2 + bev, -th);
-        c.lineTo(iw / 2 - bev, -th);
-        c.lineTo(iw / 2, 0);
-        c.lineTo(-iw / 2, 0);
-        c.closePath();
-        c.fill();
-        // biseaux latéraux du dessus (un peu plus sombres à droite)
-        c.fillStyle = 'rgba(0, 0, 0, 0.14)';
-        c.beginPath();
-        c.moveTo(iw / 2 - bev, -th); c.lineTo(iw / 2, 0); c.lineTo(iw / 2 - bev * 1.5, 0); c.lineTo(iw / 2 - bev * 1.35, -th * 0.82);
-        c.closePath();
-        c.fill();
-        c.fillStyle = 'rgba(255, 255, 255, 0.16)';
-        c.beginPath();
-        c.moveTo(-iw / 2 + bev, -th); c.lineTo(-iw / 2, 0); c.lineTo(-iw / 2 + bev * 1.5, 0); c.lineTo(-iw / 2 + bev * 1.35, -th * 0.82);
-        c.closePath();
-        c.fill();
-        // poinçon en creux sur le dessus
+        // le dessus, poli : un dégradé qui reflète la pièce, et une bande de lumière
+        const top = () => { c.beginPath(); c.moveTo(-iw / 2 + bev, -th); c.lineTo(iw / 2 - bev, -th); c.lineTo(iw / 2, 0); c.lineTo(-iw / 2, 0); c.closePath(); };
+        let g = c.createLinearGradient(-iw / 2, -th, iw / 2, 0);
+        g.addColorStop(0, L); g.addColorStop(0.3, M); g.addColorStop(0.62, L); g.addColorStop(0.8, M); g.addColorStop(1, D);
+        top(); c.fillStyle = g; c.fill();
+        c.save(); top(); c.clip();
+        g = c.createLinearGradient(-iw * 0.3, -th, -iw * 0.05, 0);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0)'); g.addColorStop(0.5, 'rgba(255, 255, 255, 0.35)'); g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = g; c.fillRect(-iw / 2, -th, iw, th);
+        c.restore();
+        // les biseaux du dessus
+        c.fillStyle = 'rgba(0, 0, 0, 0.18)';
+        c.beginPath(); c.moveTo(iw / 2 - bev, -th); c.lineTo(iw / 2, 0); c.lineTo(iw / 2 - bev * 1.5, 0); c.lineTo(iw / 2 - bev * 1.35, -th * 0.82); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        c.beginPath(); c.moveTo(-iw / 2 + bev, -th); c.lineTo(-iw / 2, 0); c.lineTo(-iw / 2 + bev * 1.5, 0); c.lineTo(-iw / 2 + bev * 1.35, -th * 0.82); c.closePath(); c.fill();
+        // le poinçon, frappé en creux
         if (detail && th >= 5) {
-          const px = iw * 0.27;
-          const py0 = -th * 0.8;
-          const py1 = -th * 0.16;
+          const px = iw * 0.3, py0 = -th * 0.84, py1 = -th * 0.12;
           const sg = c.createLinearGradient(0, py0, 0, py1);
-          sg.addColorStop(0, p.face[2]);
-          sg.addColorStop(0.3, p.face[1]);
-          sg.addColorStop(1, p.face[0]);
-          c.fillStyle = sg;
-          c.fillRect(-px, py0, px * 2, py1 - py0);
-          c.strokeStyle = p.edge;
-          c.lineWidth = Math.max(0.5, iw * 0.01);
-          c.strokeRect(-px, py0, px * 2, py1 - py0);
-          if (th >= 14 && iw >= 50) {
+          sg.addColorStop(0, D); sg.addColorStop(0.25, M); sg.addColorStop(1, L);
+          c.fillStyle = sg; c.fillRect(-px, py0, px * 2, py1 - py0);
+          c.strokeStyle = p.edge; c.lineWidth = Math.max(0.5, iw * 0.01); c.strokeRect(-px, py0, px * 2, py1 - py0);
+          c.strokeStyle = 'rgba(255, 255, 255, 0.4)'; c.beginPath(); c.moveTo(-px, py1); c.lineTo(px, py1); c.lineTo(px, py0); c.stroke();
+          if (th >= 12 && iw >= 46) {
             c.save();
             c.translate(0, (py0 + py1) / 2);
-            c.scale(1, Math.min(1, th / (iw * 0.4)));
-            c.textAlign = 'center';
-            c.textBaseline = 'middle';
-            const fs = Math.max(5, iw * 0.11);
-            c.font = `900 ${Math.round(fs)}px Georgia, serif`;
-            embossText(c, '999.9', 0, -fs * 0.55, fs, p.face[0], p.face[2], p.edge);
-            c.font = `800 ${Math.round(fs * 0.72)}px sans-serif`;
-            embossText(c, STAMP_FINE, 0, fs * 0.55, fs * 0.72, p.face[0], p.face[2], p.edge);
+            c.scale(1, Math.min(1, th / (iw * 0.42)));
+            c.textAlign = 'center'; c.textBaseline = 'middle';
+            const fs = Math.max(5, iw * 0.085);
+            // le logo de l'affineur : un petit lingot sous une goutte, dans un cercle
+            const lx = -px * 0.62, lr = fs * 1.05;
+            c.strokeStyle = p.edge; c.lineWidth = Math.max(0.5, fs * 0.1); circle(c, lx, 0, lr); c.stroke();
+            c.strokeStyle = L; c.lineWidth = Math.max(0.4, fs * 0.05); circle(c, lx - fs * 0.05, -fs * 0.05, lr); c.stroke();
+            c.fillStyle = p.edge;
+            c.beginPath(); c.moveTo(lx, -lr * 0.65); c.quadraticCurveTo(lx + lr * 0.35, -lr * 0.1, lx, lr * 0.05); c.quadraticCurveTo(lx - lr * 0.35, -lr * 0.1, lx, -lr * 0.65); c.fill();
+            c.fillRect(lx - lr * 0.5, lr * 0.2, lr, lr * 0.3);
+            c.font = `900 ${Math.round(fs * 1.25)}px Georgia, serif`;
+            embossText(c, '999.9', px * 0.22, -fs * 0.85, fs * 1.25, L, D, p.edge);
+            c.font = `800 ${Math.round(fs * 0.78)}px sans-serif`;
+            embossText(c, STAMP_FINE, px * 0.22, fs * 0.35, fs * 0.78, L, D, p.edge);
+            c.font = `700 ${Math.round(fs * 0.7)}px sans-serif`;
+            embossText(c, big ? '1 KILO' : '500 G', px * 0.22, fs * 1.3, fs * 0.7, L, D, p.edge);
             c.restore();
           }
         }
-        // face avant
-        const gf = c.createLinearGradient(0, 0, 0, fh);
-        gf.addColorStop(0, p.face[1]);
-        gf.addColorStop(1, p.face[2]);
-        c.fillStyle = gf;
-        c.beginPath();
-        c.moveTo(-iw / 2, 0);
-        c.lineTo(iw / 2, 0);
-        c.lineTo(iw / 2 - bev * 0.4, fh);
-        c.lineTo(-iw / 2 + bev * 0.4, fh);
-        c.closePath();
-        c.fill();
+        // la face avant, plus sombre, brossée
+        g = c.createLinearGradient(0, 0, 0, fh);
+        g.addColorStop(0, M); g.addColorStop(0.45, D); g.addColorStop(1, p.edge);
+        c.fillStyle = g;
+        c.beginPath(); c.moveTo(-iw / 2, 0); c.lineTo(iw / 2, 0); c.lineTo(iw / 2 - bev * 0.4, fh); c.lineTo(-iw / 2 + bev * 0.4, fh); c.closePath(); c.fill();
         if (detail && fh >= 8) {
-          c.strokeStyle = 'rgba(255, 255, 255, 0.08)'; // brossage
-          c.lineWidth = 1;
-          for (let k = 1; k < 4; k++) {
-            c.beginPath(); c.moveTo(-iw * 0.45, (fh * k) / 4); c.lineTo(iw * 0.45, (fh * k) / 4); c.stroke();
-          }
-          if (fh >= 14 && iw >= 60) {
-            c.font = `700 ${Math.round(fh * 0.42)}px monospace`;
-            c.textAlign = 'center';
-            c.textBaseline = 'middle';
-            embossText(c, 'Nº 1947', 0, fh * 0.52, fh * 0.42, 'rgba(255,255,255,0.35)', p.face[2], 'rgba(0,0,0,0.35)');
+          c.strokeStyle = 'rgba(255, 255, 255, 0.07)'; c.lineWidth = 1;
+          for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(-iw * 0.46, (fh * k) / 6); c.lineTo(iw * 0.46, (fh * k) / 6); c.stroke(); }
+          if (fh >= 13 && iw >= 56) {
+            c.font = `700 ${Math.round(fh * 0.36)}px monospace`;
+            c.textAlign = 'center'; c.textBaseline = 'middle';
+            embossText(c, 'GR 194718', 0, fh * 0.52, fh * 0.36, 'rgba(255,255,255,0.3)', D, 'rgba(0,0,0,0.4)');
           }
         }
-        // arêtes
-        c.strokeStyle = p.edge;
-        c.lineWidth = Math.max(0.6, iw * 0.018);
+        // les arêtes, et le fil de lumière sur l'arête avant du dessus
+        c.strokeStyle = p.edge; c.lineWidth = Math.max(0.6, iw * 0.016);
         c.beginPath();
         c.moveTo(-iw / 2 + bev, -th); c.lineTo(iw / 2 - bev, -th); c.lineTo(iw / 2, 0);
         c.lineTo(iw / 2 - bev * 0.4, fh); c.lineTo(-iw / 2 + bev * 0.4, fh); c.lineTo(-iw / 2, 0);
-        c.closePath();
-        c.stroke();
-        c.strokeStyle = p.glint;
-        c.lineWidth = Math.max(0.7, iw * 0.014);
-        c.beginPath();
-        c.moveTo(-iw / 2 + 1, 0); c.lineTo(iw / 2 - 1, 0);
-        c.moveTo(-iw / 2 + bev + 1, -th + 0.5); c.lineTo(iw / 2 - bev - 1, -th + 0.5);
-        c.stroke();
+        c.closePath(); c.stroke();
+        c.strokeStyle = p.glint; c.lineWidth = Math.max(0.7, iw * 0.016);
+        c.beginPath(); c.moveTo(-iw / 2 + 1, 0); c.lineTo(iw / 2 - 1, 0); c.stroke();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.5)'; c.lineWidth = Math.max(0.5, iw * 0.01);
+        c.beginPath(); c.moveTo(-iw / 2 + bev + 1, -th + 0.5); c.lineTo(iw * 0.1, -th + 0.5); c.stroke();
         c.restore();
       }
 
@@ -1831,7 +1792,7 @@
         const iw = w * 1.05 * s;
         const fh = w * 0.28 * s;
         const th = Math.max(1, w * 0.42 * s * tilt);
-        artBar(c, p, iw, fh, th, true);
+        artBar(c, p, iw, fh, th, true, s > 1.1);
       }
 
       // ===== 100 k$ : pyramide de 3 lingots sanglée =====
@@ -1841,9 +1802,9 @@
         const fh = w * 0.24;
         const th = Math.max(1, w * 0.2 * (0.5 + 0.5 * tilt));
         const H = fh + th;
-        c.save(); c.translate(-iw * 0.52, H * 0.5); artBar(c, p, iw, fh, th, true); c.restore();
-        c.save(); c.translate(iw * 0.52, H * 0.5); artBar(c, p, iw, fh, th, true); c.restore();
-        c.save(); c.translate(0, -H * 0.5); artBar(c, p, iw, fh, th, true); c.restore();
+        c.save(); c.translate(-iw * 0.52, H * 0.5); artBar(c, p, iw, fh, th, true, true); c.restore();
+        c.save(); c.translate(iw * 0.52, H * 0.5); artBar(c, p, iw, fh, th, true, true); c.restore();
+        c.save(); c.translate(0, -H * 0.5); artBar(c, p, iw, fh, th, true, true); c.restore();
         // sangle rouge tissée + boucle dorée
         const sw = Math.max(1, w * 0.1);
         const sg = c.createLinearGradient(-sw / 2, 0, sw / 2, 0);
@@ -1875,95 +1836,92 @@
         c.fillRect(-sw * 0.08, by - bh / 2, sw * 0.16, bh);
       }
 
-      // ===== Liasse de billets =====
+      // ===== Liasse de billets de 100 $ : papier gris-vert, cadre guilloché, rosace, sceau, ruban de sécurité, bande de banque =====
       function artBill(c, w, tilt) {
-        w *= 0.8; // une liasse reste plus grosse qu'une pièce, sans envahir la piscine
+        w *= 0.8;
         const bw = w * 1.3;
         const h = w * 0.58;
         const t = Math.max(0.18, tilt);
         const thick = w * 0.035;
         c.save();
-        // tranche de la liasse (feuilles empilées)
-        for (let k = 4; k >= 1; k--) {
-          c.fillStyle = k % 2 ? '#e7f5e9' : '#a7d7b0';
-          c.fillRect(-bw / 2 + k * 0.3, -(h * t) / 2 + k * thick * 0.5, bw - k * 0.6, h * t);
+        // la tranche de la liasse : des dizaines de feuilles
+        const n = 6;
+        for (let k = n; k >= 1; k--) {
+          c.fillStyle = k % 2 ? '#e4ead8' : '#b9c7ab';
+          c.fillRect(-bw / 2 + k * 0.25, -(h * t) / 2 + k * thick * 0.4, bw - k * 0.5, h * t);
         }
         c.scale(1, t);
-        // billet du dessus
-        const g = c.createLinearGradient(-bw / 2, -h / 2, bw / 2, h / 2);
-        g.addColorStop(0, '#2f7a45');
-        g.addColorStop(0.45, '#6fcf8a');
-        g.addColorStop(1, '#1f5c33');
-        c.fillStyle = g;
-        c.fillRect(-bw / 2, -h / 2, bw, h);
-        c.strokeStyle = '#0f3d20';
-        c.lineWidth = Math.max(0.8, w * 0.025);
-        c.strokeRect(-bw / 2, -h / 2, bw, h);
-        if (w >= 24) {
-          // bordure et guillochis
-          c.strokeStyle = 'rgba(230, 255, 235, 0.55)';
-          c.lineWidth = Math.max(0.5, w * 0.012);
-          c.strokeRect(-bw / 2 + h * 0.07, -h / 2 + h * 0.07, bw - h * 0.14, h * 0.86);
-          c.save();
-          c.beginPath();
-          c.rect(-bw / 2 + h * 0.07, -h / 2 + h * 0.07, bw - h * 0.14, h * 0.86);
-          c.clip();
-          c.strokeStyle = 'rgba(255, 255, 255, 0.13)';
-          for (let j = 0; j < 4; j++) {
+        // le billet du dessus : papier coton, teinte gris-vert
+        let g = c.createLinearGradient(-bw / 2, -h / 2, bw / 2, h / 2);
+        g.addColorStop(0, '#eef1e4'); g.addColorStop(0.5, '#dfe6d2'); g.addColorStop(1, '#c6d2b8');
+        c.fillStyle = g; c.fillRect(-bw / 2, -h / 2, bw, h);
+        const ink = '#24583a', ink2 = '#3d7a52';
+        const fine = w >= 22;
+        if (fine) {
+          // le cadre guilloché
+          const m = h * 0.07;
+          c.strokeStyle = ink; c.lineWidth = Math.max(0.6, h * 0.05); c.strokeRect(-bw / 2 + m, -h / 2 + m, bw - 2 * m, h - 2 * m);
+          c.save(); c.beginPath(); c.rect(-bw / 2 + m, -h / 2 + m, bw - 2 * m, h - 2 * m); c.clip();
+          c.strokeStyle = 'rgba(36, 88, 58, 0.35)'; c.lineWidth = Math.max(0.3, h * 0.008);
+          for (let j = 0; j < 7; j++) {
             c.beginPath();
-            for (let x = -bw / 2; x <= bw / 2; x += 2) {
-              const y = -h * 0.3 + j * h * 0.2 + Math.sin(x / (bw * 0.05) + j) * h * 0.06;
+            for (let x = -bw / 2; x <= bw / 2; x += Math.max(1, bw / 90)) {
+              const y = -h * 0.36 + j * h * 0.12 + Math.sin(x / (bw * 0.035) + j * 0.9) * h * 0.035;
               if (x === -bw / 2) c.moveTo(x, y); else c.lineTo(x, y);
             }
             c.stroke();
           }
           c.restore();
-          // médaillon
-          const mx = -bw * 0.27;
-          const mg = c.createRadialGradient(mx - h * 0.08, -h * 0.1, 1, mx, 0, h * 0.4);
-          mg.addColorStop(0, '#e6f7ea');
-          mg.addColorStop(1, '#5fae74');
-          c.fillStyle = mg;
-          c.beginPath();
-          c.ellipse(mx, 0, h * 0.27, h * 0.33, 0, 0, TAU);
-          c.fill();
-          c.strokeStyle = '#1f5c33';
-          c.lineWidth = Math.max(0.6, w * 0.014);
-          c.stroke();
-          c.font = `900 ${Math.round(h * 0.42)}px Georgia, serif`;
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          c.fillStyle = '#1f5c33';
-          c.fillText('$', mx, h * 0.03);
-          // valeur
-          c.font = `900 ${Math.round(h * 0.34)}px Georgia, serif`;
-          embossText(c, '100', bw * 0.3, h * 0.04, h * 0.34, 'rgba(255,255,255,0.6)', '#1f5c33', 'rgba(0,0,0,0.3)');
-          if (w >= 48) {
-            c.font = `800 ${Math.round(h * 0.13)}px sans-serif`;
-            c.fillStyle = 'rgba(20, 60, 35, 0.85)';
-            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => c.fillText('100', sx * (bw / 2 - h * 0.2), sy * (h / 2 - h * 0.17)));
-          }
-          // bande de sécurité
-          c.fillStyle = 'rgba(15, 50, 28, 0.55)';
-          c.fillRect(bw * 0.1, -h / 2, Math.max(1, w * 0.012), h);
+          // les « 100 » aux quatre coins
+          c.font = `900 ${Math.round(h * 0.17)}px Georgia, serif`;
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillStyle = ink;
+          [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => c.fillText('100', sx * (bw / 2 - h * 0.25), sy * (h / 2 - h * 0.2)));
+          // la rosace (médaillon guilloché) à gauche, avec le coffre de la maison au centre
+          const mx = -bw * 0.22, R = h * 0.32;
+          c.fillStyle = 'rgba(255, 255, 250, 0.7)'; c.beginPath(); c.ellipse(mx, 0, R * 0.85, R, 0, 0, TAU); c.fill();
+          c.strokeStyle = 'rgba(36, 88, 58, 0.55)'; c.lineWidth = Math.max(0.3, h * 0.008);
+          for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI; c.beginPath(); c.ellipse(mx, 0, R * 0.8, R * 0.32, a, 0, TAU); c.stroke(); }
+          c.strokeStyle = ink; c.lineWidth = Math.max(0.5, h * 0.025); c.beginPath(); c.ellipse(mx, 0, R * 0.85, R, 0, 0, TAU); c.stroke();
+          c.fillStyle = '#eef1e4'; circle(c, mx, 0, R * 0.38); c.fill();
+          c.strokeStyle = ink; c.lineWidth = Math.max(0.4, h * 0.02); circle(c, mx, 0, R * 0.38); c.stroke();
+          for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * TAU / 3; c.beginPath(); c.moveTo(mx, 0); c.lineTo(mx + Math.cos(a) * R * 0.3, Math.sin(a) * R * 0.3); c.stroke(); }
+          // la grande valeur, encre qui change de couleur (cuivre → vert)
+          c.font = `900 ${Math.round(h * 0.38)}px Georgia, serif`;
+          g = c.createLinearGradient(bw * 0.1, -h * 0.2, bw * 0.42, h * 0.2); g.addColorStop(0, '#b07a2a'); g.addColorStop(0.5, '#d6a64a'); g.addColorStop(1, '#2f6a44');
+          c.fillStyle = 'rgba(0, 0, 0, 0.25)'; c.fillText('100', bw * 0.28 + h * 0.02, h * 0.1 + h * 0.02);
+          c.fillStyle = g; c.fillText('100', bw * 0.28, h * 0.1);
+          // l'en-tête et le sceau
+          c.font = `800 ${Math.round(h * 0.09)}px Georgia, serif`;
+          c.fillStyle = ink;
+          { const tw = c.measureText('GOLD RAIN RESERVE').width, k = Math.min(1, (bw * 0.3) / tw); c.save(); c.translate(bw * 0.28, -h * 0.25); c.scale(k, k); c.fillText('GOLD RAIN RESERVE', 0, 0); c.restore(); }
+          // les numéros de série, en vert
+          c.font = `700 ${Math.round(h * 0.075)}px monospace`;
+          c.fillStyle = '#1f6b3a'; c.fillText('GR 19471947 A', -bw * 0.24, -h * 0.36); c.fillText('GR 19471947 A', bw * 0.27, h * 0.36);
+          // le ruban de sécurité bleu, tissé dans le papier
+          const rx = bw * 0.03, rw = Math.max(1, h * 0.07);
+          g = c.createLinearGradient(rx - rw, 0, rx + rw, 0); g.addColorStop(0, '#1d4fb8'); g.addColorStop(0.5, '#6fa8ff'); g.addColorStop(1, '#1d4fb8');
+          c.fillStyle = g; c.fillRect(rx - rw / 2, -h / 2, rw, h);
+          c.fillStyle = 'rgba(255, 215, 120, 0.85)';
+          for (let y = -h / 2 + rw * 0.6; y < h / 2; y += rw * 1.4) { c.beginPath(); c.arc(rx, y, rw * 0.22, 0, TAU); c.fill(); }
+        } else {
+          c.strokeStyle = ink; c.lineWidth = Math.max(0.6, h * 0.06); c.strokeRect(-bw / 2 + h * 0.08, -h / 2 + h * 0.08, bw - h * 0.16, h * 0.84);
+          c.fillStyle = ink2; c.beginPath(); c.ellipse(-bw * 0.22, 0, h * 0.2, h * 0.26, 0, 0, TAU); c.fill();
+          c.fillStyle = '#b07a2a'; c.fillRect(bw * 0.15, -h * 0.12, bw * 0.22, h * 0.24);
         }
-        // bande de liasse
-        const bg = c.createLinearGradient(-bw * 0.08, 0, bw * 0.08, 0);
-        bg.addColorStop(0, '#d9b23a');
-        bg.addColorStop(0.5, '#fff1a8');
-        bg.addColorStop(1, '#c9a12a');
-        c.fillStyle = bg;
-        c.fillRect(-bw * 0.08, -h / 2 - 0.5, bw * 0.16, h + 1);
-        c.strokeStyle = 'rgba(110, 80, 10, 0.6)';
-        c.lineWidth = Math.max(0.5, w * 0.01);
-        c.strokeRect(-bw * 0.08, -h / 2 - 0.5, bw * 0.16, h + 1);
-        if (w >= 40) {
-          c.font = `900 ${Math.round(h * 0.16)}px sans-serif`;
-          c.fillStyle = '#6b4c0c';
-          c.save();
-          c.translate(0, 0);
-          c.rotate(-Math.PI / 2);
-          c.fillText('$$$', 0, 0);
+        c.strokeStyle = 'rgba(20, 50, 30, 0.6)'; c.lineWidth = Math.max(0.5, w * 0.015); c.strokeRect(-bw / 2, -h / 2, bw, h);
+        // la bande de banque couleur moutarde, « $10,000 » (cent billets de 100 $)
+        const sw = bw * 0.17;
+        g = c.createLinearGradient(-sw / 2, 0, sw / 2, 0);
+        g.addColorStop(0, '#b8902a'); g.addColorStop(0.45, '#f0cf68'); g.addColorStop(0.6, '#e2bb4c'); g.addColorStop(1, '#a37d1f');
+        c.fillStyle = 'rgba(0, 0, 0, 0.25)'; c.fillRect(-sw / 2 + h * 0.03, -h / 2 - 0.5, sw, h + 1);
+        c.fillStyle = g; c.fillRect(-sw / 2, -h / 2 - 0.5, sw, h + 1);
+        c.strokeStyle = 'rgba(90, 64, 10, 0.6)'; c.lineWidth = Math.max(0.4, w * 0.008); c.strokeRect(-sw / 2, -h / 2 - 0.5, sw, h + 1);
+        if (w >= 34) {
+          c.save(); c.rotate(-Math.PI / 2);
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.font = `900 ${Math.round(sw * 0.42)}px sans-serif`;
+          c.fillStyle = '#4a3305'; c.fillText('$10,000', 0, 0);
           c.restore();
         }
         c.restore();
@@ -2093,7 +2051,7 @@
         c.restore();
       }
 
-      // ===== Sac d'or : toile, plis, cordon noué, pièces qui dépassent =====
+      // ===== Sac d'or : toile de banque épaisse, coutures, pochoir, cordon tressé et plomb de scellé, pièces qui débordent =====
       function artBag(c, w, tilt, big) {
         w *= BIG_SCALE;
         const bagW = w * (big ? 1.25 : 1.0);
@@ -2102,446 +2060,582 @@
         const bot = bagH * 0.45;
         const neckW = bagW * 0.34;
         const neckY = top + bagH * 0.2;
-        // pièces qui dépassent de l'ouverture
-        if (w >= 20) {
-          [[-0.08, 0.02], [0.07, -0.01], [0, -0.05]].forEach(([fx, fy]) => {
-            const cx = fx * bagW;
-            const cy = top + fy * bagH;
-            const cr = bagW * 0.11;
-            c.fillStyle = '#8a5a06';
-            c.beginPath(); c.ellipse(cx, cy + cr * 0.15, cr, cr * 0.45, 0, 0, TAU); c.fill();
-            const cg = c.createRadialGradient(cx - cr * 0.3, cy - cr * 0.15, 0.5, cx, cy, cr);
-            cg.addColorStop(0, '#fff6c4');
-            cg.addColorStop(1, '#d49b1a');
-            c.fillStyle = cg;
-            c.beginPath(); c.ellipse(cx, cy, cr, cr * 0.42, 0, 0, TAU); c.fill();
+        const gold = COIN_STYLES.gold;
+        // les pièces qui débordent de l'ouverture
+        if (w >= 18) {
+          [[-0.1, 0.03, -0.3], [0.09, 0.0, 0.25], [-0.01, -0.06, 0.05], [0.16, -0.03, 0.6]].forEach(([fx, fy, rot]) => {
+            c.save(); c.translate(fx * bagW, top + fy * bagH); c.rotate(rot);
+            artCoin(c, gold, bagW * 0.62, 0.42);
+            c.restore();
           });
         }
-        // corps du sac
+        // le corps du sac
         const body = new Path2D();
         body.moveTo(-neckW / 2, neckY);
-        body.quadraticCurveTo(-neckW * 0.7, top + bagH * 0.04, -neckW * 0.75, top);
-        body.lineTo(neckW * 0.75, top);
+        body.quadraticCurveTo(-neckW * 0.7, top + bagH * 0.04, -neckW * 0.78, top);
+        body.quadraticCurveTo(-neckW * 0.4, top + bagH * 0.05, 0, top + bagH * 0.02);
+        body.quadraticCurveTo(neckW * 0.4, top + bagH * 0.05, neckW * 0.78, top);
         body.quadraticCurveTo(neckW * 0.7, top + bagH * 0.04, neckW / 2, neckY);
-        body.bezierCurveTo(bagW * 0.72, top + bagH * 0.38, bagW * 0.56, bot, bagW * 0.3, bot);
-        body.lineTo(-bagW * 0.3, bot);
-        body.bezierCurveTo(-bagW * 0.56, bot, -bagW * 0.72, top + bagH * 0.38, -neckW / 2, neckY);
+        body.bezierCurveTo(bagW * 0.74, top + bagH * 0.36, bagW * 0.6, bot, bagW * 0.3, bot);
+        body.quadraticCurveTo(0, bot + bagH * 0.03, -bagW * 0.3, bot);
+        body.bezierCurveTo(-bagW * 0.6, bot, -bagW * 0.74, top + bagH * 0.36, -neckW / 2, neckY);
         body.closePath();
-        const g = c.createRadialGradient(-bagW * 0.18, -bagH * 0.02, 1, 0, bagH * 0.05, bagW * 0.72);
-        g.addColorStop(0, '#f0d08a');
-        g.addColorStop(0.5, '#b88a3a');
-        g.addColorStop(1, '#5a3a10');
-        c.fillStyle = g;
-        c.fill(body);
-        c.save();
-        c.clip(body);
-        if (w >= 30) { // trame de la toile
-          c.strokeStyle = 'rgba(70, 45, 10, 0.12)';
-          c.lineWidth = 1;
-          const st = Math.max(2, w * 0.035);
-          for (let x = -bagW; x < bagW; x += st) { c.beginPath(); c.moveTo(x, top); c.lineTo(x + bagH * 0.3, bot); c.stroke(); }
-          for (let x = -bagW; x < bagW; x += st) { c.beginPath(); c.moveTo(x, top); c.lineTo(x - bagH * 0.3, bot); c.stroke(); }
+        let g = c.createRadialGradient(-bagW * 0.2, -bagH * 0.02, 1, 0, bagH * 0.08, bagW * 0.75);
+        g.addColorStop(0, '#f2dfae'); g.addColorStop(0.45, '#cfae6c'); g.addColorStop(0.8, '#8c6a32'); g.addColorStop(1, '#4e3612');
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.save(); c.translate(bagW * 0.04, bagH * 0.05); c.fill(body); c.restore();
+        c.fillStyle = g; c.fill(body);
+        c.save(); c.clip(body);
+        if (w >= 26) { // la trame serrée de la toile
+          c.lineWidth = Math.max(0.4, w * 0.006);
+          const st = Math.max(1.6, w * 0.022);
+          c.strokeStyle = 'rgba(70, 45, 10, 0.14)';
+          for (let y = top; y < bot; y += st) { c.beginPath(); c.moveTo(-bagW, y); c.lineTo(bagW, y + bagH * 0.02); c.stroke(); }
+          c.strokeStyle = 'rgba(255, 245, 210, 0.08)';
+          for (let x = -bagW; x < bagW; x += st) { c.beginPath(); c.moveTo(x, top); c.lineTo(x + bagW * 0.03, bot); c.stroke(); }
         }
-        // plis
-        c.strokeStyle = 'rgba(60, 35, 5, 0.35)';
-        c.lineWidth = Math.max(0.7, w * 0.025);
-        [[-0.18, 1], [0.05, -1], [0.2, 1]].forEach(([fx, d]) => {
-          c.beginPath();
-          c.moveTo(fx * bagW * 0.6, neckY + bagH * 0.04);
-          c.quadraticCurveTo(fx * bagW + d * bagW * 0.06, top + bagH * 0.5, fx * bagW * 1.3, top + bagH * 0.72);
-          c.stroke();
+        // les plis, creusés par le poids des pièces : ombre + lumière
+        [[-0.2, 1], [0.04, -1], [0.22, 1]].forEach(([fx, d]) => {
+          const path = () => { c.beginPath(); c.moveTo(fx * bagW * 0.6, neckY + bagH * 0.03); c.quadraticCurveTo(fx * bagW + d * bagW * 0.07, top + bagH * 0.5, fx * bagW * 1.35, top + bagH * 0.74); };
+          c.strokeStyle = 'rgba(60, 35, 5, 0.4)'; c.lineWidth = Math.max(0.8, w * 0.03); path(); c.stroke();
+          c.save(); c.translate(-w * 0.018, 0); c.strokeStyle = 'rgba(255, 240, 200, 0.25)'; c.lineWidth = Math.max(0.5, w * 0.012); path(); c.stroke(); c.restore();
         });
-        // ombre en bas
-        const sh = c.createLinearGradient(0, top + bagH * 0.6, 0, bot);
-        sh.addColorStop(0, 'rgba(40, 20, 0, 0)');
-        sh.addColorStop(1, 'rgba(40, 20, 0, 0.45)');
-        c.fillStyle = sh;
-        c.fillRect(-bagW, top, bagW * 2, bagH);
-        c.restore();
-        c.strokeStyle = 'rgba(50, 30, 5, 0.75)';
-        c.lineWidth = Math.max(0.7, w * 0.02);
-        c.stroke(body);
-        // « $ » au pochoir
+        // le pochoir : « $ » et le nom de la banque
         if (bagW >= 14) {
-          c.font = `900 ${Math.round(bagH * 0.42)}px Georgia, serif`;
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          c.fillStyle = 'rgba(40, 22, 2, 0.85)';
-          c.fillText('$', 0, top + bagH * 0.68);
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.font = `900 ${Math.round(bagH * 0.4)}px Georgia, serif`;
+          c.fillStyle = 'rgba(40, 22, 2, 0.82)'; c.fillText('$', 0, top + bagH * 0.66);
+          if (bagW >= 60) {
+            c.font = `800 ${Math.round(bagH * 0.07)}px sans-serif`;
+            c.fillStyle = 'rgba(40, 22, 2, 0.7)';
+            const tw = c.measureText('GOLD RAIN BANK').width, k = Math.min(1, (bagW * 0.5) / tw);
+            c.save(); c.translate(-bagW * 0.06, top + bagH * 0.4); c.scale(k, k); c.fillText('GOLD RAIN BANK', 0, 0); c.restore();
+            c.fillText(big ? '$10,000' : '$5,000', 0, top + bagH * 0.88);
+          }
         }
-        // cordon torsadé et nœud
+        // l'ombre du bas et la couture du fond
+        const sh = c.createLinearGradient(0, top + bagH * 0.55, 0, bot);
+        sh.addColorStop(0, 'rgba(40, 20, 0, 0)'); sh.addColorStop(1, 'rgba(40, 20, 0, 0.5)');
+        c.fillStyle = sh; c.fillRect(-bagW, top, bagW * 2, bagH * 1.1);
+        g = c.createRadialGradient(-bagW * 0.3, -bagH * 0.2, 0, -bagW * 0.3, -bagH * 0.2, bagW * 0.4);
+        g.addColorStop(0, 'rgba(255, 250, 225, 0.35)'); g.addColorStop(1, 'rgba(255, 250, 225, 0)');
+        c.fillStyle = g; c.fillRect(-bagW, top, bagW * 2, bagH);
+        c.restore();
+        c.strokeStyle = 'rgba(50, 30, 5, 0.8)'; c.lineWidth = Math.max(0.7, w * 0.02); c.stroke(body);
+        if (w >= 30) {
+          c.strokeStyle = 'rgba(70, 45, 10, 0.55)'; c.lineWidth = Math.max(0.4, w * 0.008); c.setLineDash([w * 0.025, w * 0.02]);
+          c.beginPath(); c.moveTo(-bagW * 0.32, bot - bagH * 0.05); c.quadraticCurveTo(0, bot - bagH * 0.02, bagW * 0.32, bot - bagH * 0.05); c.stroke();
+          c.setLineDash([]);
+        }
+        // le cordon tressé, serré autour du col
         const ropeY = neckY - bagH * 0.02;
         c.lineCap = 'round';
-        c.strokeStyle = '#7a4f12';
-        c.lineWidth = Math.max(1.2, bagH * 0.075);
-        c.beginPath(); c.moveTo(-neckW * 0.62, ropeY); c.lineTo(neckW * 0.62, ropeY); c.stroke();
-        c.strokeStyle = '#f1c75b';
-        c.lineWidth = Math.max(0.6, bagH * 0.035);
-        if (w >= 24) c.setLineDash([Math.max(1.5, bagH * 0.05), Math.max(1.5, bagH * 0.04)]);
-        c.beginPath(); c.moveTo(-neckW * 0.62, ropeY); c.lineTo(neckW * 0.62, ropeY); c.stroke();
+        c.strokeStyle = '#6a4210'; c.lineWidth = Math.max(1.2, bagH * 0.08);
+        c.beginPath(); c.moveTo(-neckW * 0.64, ropeY); c.quadraticCurveTo(0, ropeY + bagH * 0.03, neckW * 0.64, ropeY); c.stroke();
+        c.strokeStyle = '#e8bf5a'; c.lineWidth = Math.max(0.6, bagH * 0.04);
+        if (w >= 24) c.setLineDash([Math.max(1.5, bagH * 0.045), Math.max(1.2, bagH * 0.035)]);
+        c.beginPath(); c.moveTo(-neckW * 0.64, ropeY); c.quadraticCurveTo(0, ropeY + bagH * 0.03, neckW * 0.64, ropeY); c.stroke();
         c.setLineDash([]);
         if (w >= 20) {
-          c.strokeStyle = '#a06c1c';
-          c.lineWidth = Math.max(0.8, bagH * 0.045);
+          // les deux brins qui pendent, et le plomb de scellé de la banque
+          c.strokeStyle = '#8a5a18'; c.lineWidth = Math.max(0.8, bagH * 0.035);
           c.beginPath();
-          c.moveTo(neckW * 0.5, ropeY);
-          c.quadraticCurveTo(neckW * 0.95, ropeY + bagH * 0.08, neckW * 0.8, ropeY + bagH * 0.22);
-          c.moveTo(neckW * 0.5, ropeY);
-          c.quadraticCurveTo(neckW * 1.15, ropeY + bagH * 0.02, neckW * 1.1, ropeY + bagH * 0.18);
+          c.moveTo(neckW * 0.5, ropeY); c.quadraticCurveTo(neckW * 0.95, ropeY + bagH * 0.1, neckW * 0.82, ropeY + bagH * 0.26);
+          c.moveTo(neckW * 0.5, ropeY); c.quadraticCurveTo(neckW * 1.2, ropeY + bagH * 0.04, neckW * 1.12, ropeY + bagH * 0.2);
           c.stroke();
-          c.fillStyle = '#c98f2a';
-          circle(c, neckW * 0.5, ropeY, Math.max(1, bagH * 0.055));
-          c.fill();
+          const sx = neckW * 0.97, sy = ropeY + bagH * 0.24, sr = Math.max(1.2, bagH * 0.075);
+          c.fillStyle = 'rgba(0, 0, 0, 0.35)'; circle(c, sx + sr * 0.2, sy + sr * 0.25, sr); c.fill();
+          c.fillStyle = radialG(c, sx, sy, sr, ['#e4e8ee', '#9aa3b0', '#4a5260']); circle(c, sx, sy, sr); c.fill();
+          if (w >= 40) { c.strokeStyle = 'rgba(40, 46, 56, 0.6)'; c.lineWidth = Math.max(0.3, sr * 0.1); circle(c, sx, sy, sr * 0.65); c.stroke(); c.font = `900 ${Math.round(sr * 0.8)}px Georgia, serif`; c.fillStyle = 'rgba(40, 46, 56, 0.75)'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', sx, sy + sr * 0.05); }
+          c.fillStyle = '#d9a23a'; circle(c, neckW * 0.5, ropeY, Math.max(1, bagH * 0.06)); c.fill();
         }
         c.lineCap = 'butt';
       }
 
-      // ===== 1 M$ : coffre blindé =====
+      // ===== 1 M$ : coffre blindé — acier bleui, couvercle bombé, coins et bandes de laiton rivetés, écusson, cadenas =====
+      function gRRect(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+      function gBolt(c, x, y, r) {
+        c.fillStyle = 'rgba(0, 0, 0, 0.45)'; circle(c, x + r * 0.3, y + r * 0.35, r); c.fill();
+        const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, '#fff6c4'); g.addColorStop(0.5, '#d9ae3e'); g.addColorStop(1, '#6b4a08');
+        c.fillStyle = g; circle(c, x, y, r); c.fill();
+      }
       function artChest(c, w, tilt) {
         w *= BIG_SCALE;
         const bw = w * 1.45;
         const bh = w * (0.95 + 0.2 * tilt);
         const top = -bh / 2;
         const lidH = bh * 0.38;
-        const r = Math.min(bw * 0.12, lidH * 0.9);
-        const gb = c.createLinearGradient(0, top + lidH, 0, bh / 2);
-        gb.addColorStop(0, '#a3afc0');
-        gb.addColorStop(0.5, '#5d6a7e');
-        gb.addColorStop(1, '#1e293b');
-        c.fillStyle = gb;
-        c.fillRect(-bw / 2, top + lidH, bw, bh - lidH);
-        if (w >= 30) { // acier brossé
-          c.strokeStyle = 'rgba(255, 255, 255, 0.06)';
-          c.lineWidth = 1;
-          for (let y = top + lidH + 2; y < bh / 2; y += Math.max(2, w * 0.03)) {
-            c.beginPath(); c.moveTo(-bw / 2, y); c.lineTo(bw / 2, y); c.stroke();
-          }
+        const y0 = top + lidH; // la ligne d'ouverture
+        const fine = w >= 30;
+        const brass = (x0, y0b, x1, y1b) => { const g = c.createLinearGradient(x0, y0b, x1, y1b); g.addColorStop(0, '#fff2b0'); g.addColorStop(0.35, '#e2b23a'); g.addColorStop(0.7, '#a8740c'); g.addColorStop(1, '#5a3a05'); return g; };
+        // l'ombre portée
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.fillRect(-bw / 2 + w * 0.05, top + lidH * 0.5 + w * 0.07, bw, bh - lidH * 0.5);
+        // la caisse : acier bleui
+        let g = c.createLinearGradient(0, y0, 0, bh / 2);
+        g.addColorStop(0, '#6f86a6'); g.addColorStop(0.45, '#33465f'); g.addColorStop(1, '#0f1826');
+        c.fillStyle = g; c.fillRect(-bw / 2, y0, bw, bh / 2 - y0);
+        // les panneaux en creux de la caisse
+        if (fine) {
+          [[-0.44, -0.04], [0.04, 0.44]].forEach(([a, b]) => {
+            const x = bw * a, pw = bw * (b - a), py = y0 + bh * 0.08, ph = bh / 2 - y0 - bh * 0.17;
+            c.strokeStyle = 'rgba(0, 0, 0, 0.55)'; c.lineWidth = Math.max(0.6, w * 0.012); c.strokeRect(x, py, pw, ph);
+            c.strokeStyle = 'rgba(190, 210, 235, 0.25)'; c.strokeRect(x + 1, py + 1, pw, ph);
+          });
+          c.strokeStyle = 'rgba(255, 255, 255, 0.05)'; c.lineWidth = 1;
+          for (let y = y0 + 2; y < bh / 2; y += Math.max(2, w * 0.025)) { c.beginPath(); c.moveTo(-bw / 2, y); c.lineTo(bw / 2, y); c.stroke(); }
         }
-        const gl = c.createLinearGradient(0, top, 0, top + lidH);
-        gl.addColorStop(0, '#eef2f7');
-        gl.addColorStop(0.6, '#8b97a8');
-        gl.addColorStop(1, '#5b6778');
-        c.fillStyle = gl;
+        // le couvercle bombé
         const lid = new Path2D();
-        lid.moveTo(-bw / 2, top + lidH);
-        lid.lineTo(-bw / 2, top + r);
-        lid.quadraticCurveTo(-bw / 2, top, -bw / 2 + r, top);
-        lid.lineTo(bw / 2 - r, top);
-        lid.quadraticCurveTo(bw / 2, top, bw / 2, top + r);
-        lid.lineTo(bw / 2, top + lidH);
-        lid.closePath();
-        c.fill(lid);
-        // reflet du couvercle
-        c.fillStyle = 'rgba(255, 255, 255, 0.22)';
-        c.fillRect(-bw / 2 + r, top + lidH * 0.14, bw - 2 * r, lidH * 0.12);
-        c.strokeStyle = '#0f172a';
-        c.lineWidth = Math.max(0.6, w * 0.03);
-        c.stroke(lid);
-        c.strokeRect(-bw / 2, top + lidH, bw, bh - lidH);
-        // bandes dorées
-        const band = Math.max(1, bw * 0.07);
-        const bandG = c.createLinearGradient(0, top, 0, bh / 2);
-        bandG.addColorStop(0, '#fde68a');
-        bandG.addColorStop(1, '#a8740c');
-        c.fillStyle = bandG;
-        [-0.3, 0.3].forEach((fx) => c.fillRect(bw * fx - band / 2, top + 0.5, band, bh - 1));
-        c.fillRect(-bw / 2, top + lidH - band * 0.35, bw, band * 0.7);
-        c.fillRect(-bw / 2, bh / 2 - band * 0.8, bw, band * 0.8);
-        // rivets
+        lid.moveTo(-bw / 2, y0); lid.lineTo(-bw / 2, top + lidH * 0.45);
+        lid.bezierCurveTo(-bw / 2, top - lidH * 0.1, bw / 2, top - lidH * 0.1, bw / 2, top + lidH * 0.45);
+        lid.lineTo(bw / 2, y0); lid.closePath();
+        g = c.createLinearGradient(0, top, 0, y0);
+        g.addColorStop(0, '#c9d6e6'); g.addColorStop(0.35, '#7c93b2'); g.addColorStop(0.75, '#3e5371'); g.addColorStop(1, '#22324a');
+        c.fillStyle = g; c.fill(lid);
+        c.save(); c.clip(lid);
+        g = c.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+        g.addColorStop(0.15, 'rgba(255, 255, 255, 0)'); g.addColorStop(0.3, 'rgba(255, 255, 255, 0.28)'); g.addColorStop(0.42, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = g; c.fillRect(-bw / 2, top - lidH, bw, lidH * 2);
+        c.restore();
+        c.strokeStyle = '#08101c'; c.lineWidth = Math.max(0.6, w * 0.025); c.stroke(lid);
+        c.strokeRect(-bw / 2, y0, bw, bh / 2 - y0);
+        c.fillStyle = 'rgba(0, 0, 0, 0.6)'; c.fillRect(-bw / 2, y0 - Math.max(0.6, w * 0.012), bw, Math.max(1.2, w * 0.024)); // la fente du couvercle
+        // les bandes de laiton, avec leurs rivets
+        const band = Math.max(1.2, bw * 0.065);
+        [-0.3, 0.3].forEach((fx) => {
+          const x = bw * fx;
+          c.fillStyle = brass(x - band / 2, 0, x + band / 2, 0);
+          c.save(); c.clip(lid); c.fillRect(x - band / 2, top - lidH, band, lidH * 2); c.restore();
+          c.fillRect(x - band / 2, y0, band, bh / 2 - y0);
+          if (w >= 16) for (let y = top + lidH * 0.3; y < bh / 2 - band * 0.6; y += Math.max(3, bh * 0.12)) gBolt(c, x, y, Math.max(0.7, band * 0.2), true);
+        });
+        c.fillStyle = brass(0, y0 - band * 0.4, 0, y0 + band * 0.4);
+        c.fillRect(-bw / 2, y0 - band * 0.4, bw, band * 0.8);
+        c.fillStyle = brass(0, bh / 2 - band, 0, bh / 2);
+        c.fillRect(-bw / 2, bh / 2 - band, bw, band);
+        // les coins de laiton gravés
         if (w >= 14) {
-          const rr = Math.max(0.8, w * 0.035);
-          [[-0.44, 0.15], [0.44, 0.15], [-0.44, 0.55], [0.44, 0.55], [-0.44, 0.86], [0.44, 0.86], [-0.15, 0.86], [0.15, 0.86]].forEach(([fx, fy]) => {
-            const x = bw * fx;
-            const y = top + bh * fy;
-            const rg = c.createRadialGradient(x - rr * 0.3, y - rr * 0.3, 0.2, x, y, rr);
-            rg.addColorStop(0, '#fffbe6');
-            rg.addColorStop(1, '#8a6410');
-            c.fillStyle = rg;
-            circle(c, x, y, rr);
-            c.fill();
+          const cs = bw * 0.12;
+          [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => {
+            const cx = sx * bw / 2, cy = sy > 0 ? bh / 2 : y0;
+            c.save(); c.translate(cx, cy); c.scale(-sx, sy > 0 ? -1 : 1);
+            c.fillStyle = brass(0, 0, cs, cs);
+            c.beginPath(); c.moveTo(0, 0); c.lineTo(cs, 0); c.quadraticCurveTo(cs * 0.55, cs * 0.25, cs * 0.35, cs * 0.6); c.quadraticCurveTo(cs * 0.25, cs * 0.85, 0, cs); c.closePath(); c.fill();
+            c.strokeStyle = 'rgba(70, 45, 5, 0.7)'; c.lineWidth = Math.max(0.4, w * 0.01); c.stroke();
+            if (fine) { c.strokeStyle = 'rgba(90, 60, 5, 0.6)'; c.beginPath(); c.arc(cs * 0.22, cs * 0.22, cs * 0.14, 0, TAU); c.stroke(); }
+            gBolt(c, cs * 0.18, cs * 0.18, Math.max(0.7, cs * 0.08), true);
+            c.restore();
           });
         }
-        // cadenas
-        const lw = bw * 0.21;
-        const lh = lw * 0.9;
-        const ly = top + lidH + lh * 0.05;
-        c.strokeStyle = '#c9a227';
-        c.lineWidth = Math.max(0.8, lw * 0.17);
-        c.beginPath();
-        c.arc(0, ly, lw * 0.3, Math.PI, 0);
-        c.stroke();
-        c.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-        c.lineWidth = Math.max(0.4, lw * 0.05);
-        c.beginPath();
-        c.arc(0, ly, lw * 0.3, Math.PI * 1.1, Math.PI * 1.5);
-        c.stroke();
-        const gp = c.createLinearGradient(-lw / 2, ly, lw / 2, ly + lh);
-        gp.addColorStop(0, '#fff3b0');
-        gp.addColorStop(0.5, '#e0b232');
-        gp.addColorStop(1, '#8a5a06');
-        c.fillStyle = gp;
-        c.beginPath();
-        if (c.roundRect) c.roundRect(-lw / 2, ly, lw, lh, lw * 0.12); else c.rect(-lw / 2, ly, lw, lh);
-        c.fill();
-        c.strokeStyle = '#5a3a05';
-        c.lineWidth = Math.max(0.5, lw * 0.04);
-        c.stroke();
-        c.fillStyle = '#2a1a02';
-        circle(c, 0, ly + lh * 0.38, Math.max(0.6, lw * 0.1));
-        c.fill();
-        c.beginPath();
-        c.moveTo(-lw * 0.06, ly + lh * 0.4);
-        c.lineTo(lw * 0.06, ly + lh * 0.4);
-        c.lineTo(lw * 0.04, ly + lh * 0.75);
-        c.lineTo(-lw * 0.04, ly + lh * 0.75);
-        c.closePath();
-        c.fill();
+        // l'écusson de la serrure et le cadenas
+        const lw = bw * 0.22, lh = lw * 0.95, ly = y0 + lh * 0.02;
+        if (fine) { // l'écusson ouvragé derrière le cadenas
+          c.fillStyle = brass(-lw * 0.7, y0 - lw * 0.4, lw * 0.7, y0 + lw);
+          c.beginPath(); c.moveTo(0, y0 - lw * 0.45); c.quadraticCurveTo(lw * 0.7, y0 - lw * 0.35, lw * 0.62, y0 + lw * 0.3); c.quadraticCurveTo(lw * 0.55, y0 + lw * 0.95, 0, y0 + lw * 1.15); c.quadraticCurveTo(-lw * 0.55, y0 + lw * 0.95, -lw * 0.62, y0 + lw * 0.3); c.quadraticCurveTo(-lw * 0.7, y0 - lw * 0.35, 0, y0 - lw * 0.45); c.fill();
+          c.strokeStyle = 'rgba(70, 45, 5, 0.7)'; c.lineWidth = Math.max(0.4, w * 0.01); c.stroke();
+        }
+        c.strokeStyle = brass(-lw * 0.3, ly - lw * 0.4, lw * 0.3, ly);
+        c.lineWidth = Math.max(0.8, lw * 0.16);
+        c.beginPath(); c.arc(0, ly, lw * 0.3, Math.PI, 0); c.stroke();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.55)'; c.lineWidth = Math.max(0.4, lw * 0.05);
+        c.beginPath(); c.arc(0, ly, lw * 0.3, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+        c.fillStyle = 'rgba(0, 0, 0, 0.4)'; gRRect(c, -lw / 2 + lw * 0.06, ly + lw * 0.08, lw, lh, lw * 0.18); c.fill();
+        c.fillStyle = brass(-lw / 2, ly, lw / 2, ly + lh);
+        gRRect(c, -lw / 2, ly, lw, lh, lw * 0.18); c.fill();
+        c.strokeStyle = '#4a2f04'; c.lineWidth = Math.max(0.5, lw * 0.04); c.stroke();
+        if (fine) { c.strokeStyle = 'rgba(255, 245, 200, 0.55)'; c.lineWidth = Math.max(0.4, lw * 0.03); gRRect(c, -lw / 2 + lw * 0.08, ly + lw * 0.08, lw * 0.84, lh * 0.84, lw * 0.12); c.stroke(); }
+        c.fillStyle = '#1a1002';
+        circle(c, 0, ly + lh * 0.4, Math.max(0.6, lw * 0.1)); c.fill();
+        c.beginPath(); c.moveTo(-lw * 0.06, ly + lh * 0.42); c.lineTo(lw * 0.06, ly + lh * 0.42); c.lineTo(lw * 0.04, ly + lh * 0.75); c.lineTo(-lw * 0.04, ly + lh * 0.75); c.closePath(); c.fill();
+        // la plaque gravée du devant
+        if (w >= 44) {
+          const pw = bw * 0.24, ph = bh * 0.1, px = -pw / 2, py = bh / 2 - band - ph * 1.6;
+          c.fillStyle = brass(px, py, px + pw, py + ph); gRRect(c, px, py, pw, ph, ph * 0.2); c.fill();
+          c.font = `800 ${Math.round(ph * 0.6)}px Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillStyle = '#4a2f04'; c.fillText('$1,000,000', px + pw / 2, py + ph * 0.55);
+        }
       }
 
-      // ===== 10 M$ : couronne (velours, hermine, pierres, perles) =====
+      // ===== 10 M$ : la couronne d'État — calotte de velours, bandeau d'hermine, cercle d'or serti, croix et fleurs de lys,
+      //        deux arches perlées, globe et croix au sommet =====
       function artCrown(c, w, tilt) {
         w *= BIG_SCALE;
-        const cw = w * 1.5;
-        const ch = w * (0.95 + 0.15 * tilt);
-        const baseTop = ch * 0.08;
-        const baseBot = ch * 0.45;
-        const tipY = -ch * 0.5;
-        const valY = -ch * 0.02;
-        // velours rouge à l'intérieur
-        const vg = c.createRadialGradient(-cw * 0.1, -ch * 0.25, 1, 0, -ch * 0.05, cw * 0.5);
-        vg.addColorStop(0, '#f87171');
-        vg.addColorStop(1, '#7f1d1d');
-        c.fillStyle = vg;
-        c.beginPath();
-        c.ellipse(0, baseTop, cw * 0.46, ch * 0.42, 0, Math.PI, 0);
-        c.fill();
-        // pointes + bandeau
-        const g = c.createLinearGradient(-cw / 2, tipY, cw / 2, baseBot);
-        g.addColorStop(0, '#fff7c2');
-        g.addColorStop(0.4, '#f2c230');
-        g.addColorStop(0.7, '#c99410');
-        g.addColorStop(1, '#7a4f05');
-        c.fillStyle = g;
-        const tips = [[-cw / 2, tipY * 0.7], [-cw * 0.22, tipY * 0.86], [0, tipY], [cw * 0.22, tipY * 0.86], [cw / 2, tipY * 0.7]];
-        c.beginPath();
-        c.moveTo(-cw / 2, baseBot);
-        c.lineTo(tips[0][0], tips[0][1]);
-        c.lineTo(-cw * 0.32, valY);
-        c.lineTo(tips[1][0], tips[1][1]);
-        c.lineTo(-cw * 0.1, valY);
-        c.lineTo(tips[2][0], tips[2][1]);
-        c.lineTo(cw * 0.1, valY);
-        c.lineTo(tips[3][0], tips[3][1]);
-        c.lineTo(cw * 0.32, valY);
-        c.lineTo(tips[4][0], tips[4][1]);
-        c.lineTo(cw / 2, baseBot);
-        c.closePath();
-        c.fill();
-        c.strokeStyle = '#5c3a03';
-        c.lineWidth = Math.max(0.6, w * 0.03);
-        c.stroke();
-        // fleurons ciselés sur les pointes
-        if (w >= 30) {
-          c.strokeStyle = 'rgba(255, 248, 200, 0.6)';
-          c.lineWidth = Math.max(0.5, w * 0.012);
-          tips.forEach(([x, y]) => {
-            c.beginPath();
-            c.moveTo(x * 0.92, baseTop);
-            c.lineTo(x * 0.98, y + ch * 0.12);
-            c.stroke();
-          });
-        }
-        // base en or ciselé : bourrelet doré avec une rangée de perles d'or
-        const ermH = (baseBot - baseTop) * 0.42;
-        const eg = c.createLinearGradient(0, baseBot - ermH, 0, baseBot);
-        eg.addColorStop(0, '#fff0a8');
-        eg.addColorStop(0.35, '#e7b52c');
-        eg.addColorStop(1, '#7a4f05');
-        c.fillStyle = eg;
-        c.beginPath();
-        if (c.roundRect) c.roundRect(-cw / 2 - 2, baseBot - ermH, cw + 4, ermH + 1, ermH * 0.45);
-        else c.rect(-cw / 2 - 2, baseBot - ermH, cw + 4, ermH + 1);
-        c.fill();
-        c.strokeStyle = '#5c3a03';
-        c.lineWidth = Math.max(0.5, w * 0.015);
-        c.stroke();
-        if (w >= 20) {
-          const nbBeads = 11;
-          const br = Math.max(0.7, ermH * 0.26);
-          for (let k = 0; k < nbBeads; k++) {
-            const x = -cw / 2 + (cw * (k + 0.5)) / nbBeads;
-            const y = baseBot - ermH * 0.5;
-            const bg = c.createRadialGradient(x - br * 0.35, y - br * 0.35, 0.2, x, y, br);
-            bg.addColorStop(0, '#fffbe0');
-            bg.addColorStop(1, '#a8740c');
-            c.fillStyle = bg;
-            circle(c, x, y, br);
-            c.fill();
+        const cw = w * 1.42;
+        const ch = w * (0.98 + 0.12 * tilt);
+        const fine = w >= 30;
+        const goldG = (x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#fff7c8'); g.addColorStop(0.3, '#f2c632'); g.addColorStop(0.65, '#c08a10'); g.addColorStop(1, '#6a4304'); return g; };
+        const pearl = (x, y, r) => { c.fillStyle = radialG(c, x, y, r, ['#ffffff', '#f3ede4', '#b8ab9a']); circle(c, x, y, r); c.fill(); };
+        const stone = (x, y, r, cols, oval) => {
+          c.fillStyle = goldG(x - r, y - r, x + r, y + r); c.beginPath(); c.ellipse(x, y, r * 1.3 * (oval || 1), r * 1.3, 0, 0, TAU); c.fill();
+          c.fillStyle = radialG(c, x, y, r, cols); c.beginPath(); c.ellipse(x, y, r * (oval || 1), r, 0, 0, TAU); c.fill();
+          if (r >= 2) { c.strokeStyle = 'rgba(255, 255, 255, 0.35)'; c.lineWidth = Math.max(0.3, r * 0.08); c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k / 8) * TAU; c.moveTo(x, y); c.lineTo(x + Math.cos(a) * r * (oval || 1), y + Math.sin(a) * r); } c.stroke(); }
+          c.fillStyle = 'rgba(255, 255, 255, 0.85)'; circle(c, x - r * 0.35 * (oval || 1), y - r * 0.35, r * 0.22); c.fill();
+        };
+        const RUBY = ['#ffb0bc', '#d0102e', '#3a0007'], SAPH = ['#c6d8ff', '#1d4ccf', '#08104c'], EMER = ['#c4ffe0', '#10a462', '#02331a'], DIAM = ['#ffffff', '#eef3fb', '#7e8aa0'];
+        const bandTop = ch * 0.12, bandBot = ch * 0.34, ermTop = ch * 0.3, ermBot = ch * 0.5;
+        const capTop = -ch * 0.3;
+        // la calotte de velours cramoisi, plissée
+        const cap = new Path2D();
+        cap.moveTo(-cw * 0.44, bandTop + ch * 0.02);
+        cap.bezierCurveTo(-cw * 0.46, capTop, cw * 0.46, capTop, cw * 0.44, bandTop + ch * 0.02);
+        cap.closePath();
+        c.fillStyle = radialG(c, -cw * 0.08, capTop * 0.4, cw * 0.5, ['#ff6a7a', '#b0102a', '#4a0010']); c.fill(cap);
+        if (fine) { c.save(); c.clip(cap); c.strokeStyle = 'rgba(40, 0, 8, 0.35)'; c.lineWidth = Math.max(0.5, w * 0.012); for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(k * cw * 0.12, bandTop); c.quadraticCurveTo(k * cw * 0.1, capTop * 0.2, k * cw * 0.04, capTop * 0.85); c.stroke(); } c.restore(); }
+        // les deux arches d'or qui se croisent, bordées de perles
+        const archTop = -ch * 0.36;
+        const arch = (x0, x1, front) => {
+          const path = () => { c.beginPath(); c.moveTo(x0, bandTop); c.bezierCurveTo(x0 * 1.02, archTop - ch * 0.02, x1 * 0.3, archTop - ch * 0.06, x1 * 0.05, archTop - ch * 0.04); };
+          c.lineCap = 'round';
+          c.strokeStyle = '#5a3a03'; c.lineWidth = Math.max(1.4, w * 0.075); path(); c.stroke();
+          c.strokeStyle = goldG(x0, archTop, x1, bandTop); c.lineWidth = Math.max(1, w * 0.055); path(); c.stroke();
+          if (fine) { // les perles le long de l'arche
+            for (let k = 1; k < 9; k++) {
+              const t = k / 9, mt = 1 - t;
+              const px = mt * mt * mt * x0 + 3 * mt * mt * t * x0 * 1.02 + 3 * mt * t * t * x1 * 0.3 + t * t * t * x1 * 0.05;
+              const py = mt * mt * mt * bandTop + 3 * mt * mt * t * (archTop - ch * 0.02) + 3 * mt * t * t * (archTop - ch * 0.06) + t * t * t * (archTop - ch * 0.04);
+              pearl(px, py, w * (front ? 0.026 : 0.022));
+            }
           }
-        }
-        // bandeau d'or avec pierres
-        const bt = baseTop;
-        const bb = baseBot - ermH;
-        const gb = c.createLinearGradient(0, bt, 0, bb);
-        gb.addColorStop(0, '#fbe08a');
-        gb.addColorStop(1, '#a86f08');
-        c.fillStyle = gb;
-        c.fillRect(-cw / 2, bt, cw, bb - bt);
-        c.strokeStyle = '#5c3a03';
-        c.lineWidth = Math.max(0.6, w * 0.02);
-        c.strokeRect(-cw / 2, bt, cw, bb - bt);
-        const my = (bt + bb) / 2;
-        const jr = Math.max(0.8, (bb - bt) * 0.36);
-        [[-0.36, '#2563eb'], [-0.12, '#10b981'], [0.12, '#dc2626'], [0.36, '#7c3aed']].forEach(([fx, col]) => {
-          const x = cw * fx;
-          c.fillStyle = '#c99410';
-          c.beginPath(); c.ellipse(x, my, jr * 1.35, jr * 1.1, 0, 0, TAU); c.fill();
-          const jg = c.createRadialGradient(x - jr * 0.35, my - jr * 0.35, 0.3, x, my, jr * 1.2);
-          jg.addColorStop(0, '#ffffff');
-          jg.addColorStop(0.35, col);
-          jg.addColorStop(1, '#0b0b1a');
-          c.fillStyle = jg;
-          c.beginPath(); c.ellipse(x, my, jr * 1.05, jr * 0.85, 0, 0, TAU); c.fill();
+        };
+        arch(-cw * 0.42, cw * 0.1, true); arch(cw * 0.42, -cw * 0.1, true);
+        arch(-cw * 0.18, cw * 0.02, false); arch(cw * 0.18, -cw * 0.02, false);
+        // le globe et la croix au sommet
+        const gy = archTop - ch * 0.1, gr = w * 0.085;
+        c.fillStyle = goldG(-gr, gy - gr, gr, gy + gr); circle(c, 0, gy, gr); c.fill();
+        c.strokeStyle = '#6a4304'; c.lineWidth = Math.max(0.5, w * 0.012); circle(c, 0, gy, gr); c.stroke();
+        c.beginPath(); c.moveTo(-gr, gy); c.lineTo(gr, gy); c.moveTo(0, gy); c.lineTo(0, gy + gr); c.stroke();
+        c.fillStyle = 'rgba(255, 255, 255, 0.6)'; circle(c, -gr * 0.35, gy - gr * 0.35, gr * 0.25); c.fill();
+        const cy0 = gy - gr * 1.05, cs = w * 0.07;
+        c.fillStyle = goldG(-cs, cy0 - cs * 2.2, cs, cy0);
+        c.fillRect(-cs * 0.22, cy0 - cs * 2.1, cs * 0.44, cs * 2.1); c.fillRect(-cs * 0.75, cy0 - cs * 1.55, cs * 1.5, cs * 0.44);
+        if (fine) stone(0, cy0 - cs * 1.33, cs * 0.18, DIAM);
+        // le cercle d'or : croix pattées et fleurs de lys en alternance
+        const fleurs = [-0.4, -0.2, 0, 0.2, 0.4];
+        fleurs.forEach((fx, i) => {
+          const x = cw * fx, s = w * (i % 2 ? 0.1 : 0.13), y = bandTop + ch * 0.01;
+          c.fillStyle = goldG(x - s, y - s * 2, x + s, y);
+          c.strokeStyle = '#5a3a03'; c.lineWidth = Math.max(0.4, w * 0.01);
+          if (i % 2) { // la fleur de lys
+            c.beginPath();
+            c.moveTo(x, y - s * 1.9); c.bezierCurveTo(x + s * 0.45, y - s * 1.3, x + s * 0.3, y - s * 0.6, x, y - s * 0.35);
+            c.bezierCurveTo(x - s * 0.3, y - s * 0.6, x - s * 0.45, y - s * 1.3, x, y - s * 1.9); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(x + s * 0.1, y - s * 0.5); c.bezierCurveTo(x + s * 0.9, y - s * 1.4, x + s * 1.2, y - s * 0.6, x + s * 0.7, y - s * 0.3); c.lineTo(x + s * 0.1, y - s * 0.3); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(x - s * 0.1, y - s * 0.5); c.bezierCurveTo(x - s * 0.9, y - s * 1.4, x - s * 1.2, y - s * 0.6, x - s * 0.7, y - s * 0.3); c.lineTo(x - s * 0.1, y - s * 0.3); c.fill(); c.stroke();
+            c.fillRect(x - s * 0.5, y - s * 0.4, s, s * 0.22);
+          } else { // la croix pattée, sertie
+            c.beginPath();
+            c.moveTo(x - s * 0.22, y); c.lineTo(x - s * 0.15, y - s * 0.6); c.lineTo(x - s * 0.7, y - s * 0.45); c.lineTo(x - s * 0.7, y - s * 1.05); c.lineTo(x - s * 0.15, y - s * 0.9);
+            c.lineTo(x - s * 0.25, y - s * 1.6); c.lineTo(x + s * 0.25, y - s * 1.6); c.lineTo(x + s * 0.15, y - s * 0.9); c.lineTo(x + s * 0.7, y - s * 1.05); c.lineTo(x + s * 0.7, y - s * 0.45);
+            c.lineTo(x + s * 0.15, y - s * 0.6); c.lineTo(x + s * 0.22, y); c.closePath(); c.fill(); c.stroke();
+            if (w >= 24) stone(x, y - s * 0.78, s * 0.2, i === 2 ? SAPH : RUBY);
+          }
         });
-        // perles au bout des pointes
-        const pr = Math.max(0.7, w * 0.06);
-        tips.forEach(([x, y]) => {
-          const pg = c.createRadialGradient(x - pr * 0.35, y - pr * 0.35, 0.2, x, y, pr);
-          pg.addColorStop(0, '#ffffff');
-          pg.addColorStop(1, '#c7c2b4');
-          c.fillStyle = pg;
-          circle(c, x, y, pr);
-          c.fill();
-        });
-        // croix au sommet
-        if (w >= 30) {
-          c.fillStyle = '#f2c230';
-          const cs = w * 0.07;
-          c.fillRect(-cs * 0.2, tipY - cs * 2.1, cs * 0.4, cs * 1.4);
-          c.fillRect(-cs * 0.6, tipY - cs * 1.7, cs * 1.2, cs * 0.4);
+        // le bandeau d'or, serti de pierres alternées, entre deux rangs de perles
+        c.fillStyle = goldG(0, bandTop, 0, bandBot); c.fillRect(-cw / 2, bandTop, cw, bandBot - bandTop);
+        c.strokeStyle = '#5a3a03'; c.lineWidth = Math.max(0.5, w * 0.015); c.strokeRect(-cw / 2, bandTop, cw, bandBot - bandTop);
+        const my = (bandTop + bandBot) / 2, jr = (bandBot - bandTop) * 0.28;
+        [[-0.38, SAPH], [-0.19, EMER, 1], [0, RUBY, 1.35], [0.19, EMER, 1], [0.38, SAPH]].forEach(([fx, cols, ov]) => stone(cw * fx, my, jr, cols, ov));
+        if (fine) {
+          [-0.285, -0.095, 0.095, 0.285].forEach((fx) => { stone(cw * fx, my - jr * 0.9, jr * 0.32, DIAM); stone(cw * fx, my + jr * 0.9, jr * 0.32, DIAM); });
+          for (let k = 0; k < 22; k++) { const x = -cw / 2 + cw * (k + 0.5) / 22; pearl(x, bandTop, w * 0.018); }
         }
+        // le bandeau d'hermine : fourrure blanche mouchetée de queues noires
+        const erm = new Path2D();
+        erm.moveTo(-cw / 2 - w * 0.03, ermTop);
+        erm.quadraticCurveTo(0, ermTop + ch * 0.04, cw / 2 + w * 0.03, ermTop);
+        erm.quadraticCurveTo(cw / 2 + w * 0.08, (ermTop + ermBot) / 2, cw / 2 + w * 0.03, ermBot);
+        erm.quadraticCurveTo(0, ermBot + ch * 0.05, -cw / 2 - w * 0.03, ermBot);
+        erm.quadraticCurveTo(-cw / 2 - w * 0.08, (ermTop + ermBot) / 2, -cw / 2 - w * 0.03, ermTop);
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.save(); c.translate(w * 0.02, w * 0.03); c.fill(erm); c.restore();
+        let g = c.createLinearGradient(0, ermTop, 0, ermBot + ch * 0.05);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#efeae0'); g.addColorStop(1, '#a8a092');
+        c.fillStyle = g; c.fill(erm);
+        if (fine) {
+          c.save(); c.clip(erm);
+          c.strokeStyle = 'rgba(150, 140, 125, 0.4)'; c.lineWidth = Math.max(0.3, w * 0.006);
+          for (let k = 0; k < 70; k++) { const x = -cw / 2 + (k / 70) * cw, y = ermTop + ((k * 37) % 17) / 17 * (ermBot - ermTop); c.beginPath(); c.moveTo(x, y); c.lineTo(x + w * 0.01, y + w * 0.03); c.stroke(); }
+          for (let k = 0; k < 9; k++) { // les mouchetures d'hermine
+            const x = -cw * 0.44 + k * cw * 0.11, y = (ermTop + ermBot) / 2 + (k % 2 ? -1 : 1) * ch * 0.035, s = w * 0.035;
+            c.fillStyle = '#111';
+            c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x + s * 0.5, y, x, y + s * 0.9); c.quadraticCurveTo(x - s * 0.5, y, x, y - s); c.fill();
+            circle(c, x - s * 0.5, y - s * 0.8, s * 0.22); c.fill(); circle(c, x + s * 0.5, y - s * 0.8, s * 0.22); c.fill(); circle(c, x, y - s * 1.15, s * 0.22); c.fill();
+          }
+          c.restore();
+        }
+        c.strokeStyle = 'rgba(90, 80, 65, 0.6)'; c.lineWidth = Math.max(0.5, w * 0.01); c.stroke(erm);
+        c.lineCap = 'butt';
       }
 
-      // ===== Pierres précieuses =====
-      function gemPoly(c, pts, fill) {
-        c.beginPath();
-        c.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
-        c.closePath();
-        c.fillStyle = fill;
-        c.fill();
-      }
-      function octagon(hw, hh, k) {
-        return [[-hw + k, -hh], [hw - k, -hh], [hw, -hh + k], [hw, hh - k], [hw - k, hh], [-hw + k, hh], [-hw, hh - k], [-hw, -hh + k]];
-      }
+      // ===== Pierres précieuses : vues de dessus, taillées comme chez le joaillier =====
+      // table, facettes étoile, bezels en cerf-volant, facettes de rondiste ; à travers la table,
+      // le pavillon renvoie des flèches noires, un « nœud papillon » sombre et des éclats (le feu du diamant)
+      function polyPath(c, P) { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.closePath(); }
+      function pRand(seed) { let s = (seed >>> 0) || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+      function radialG(c, x, y, r, cols) { const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r); cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); return g; }
+      const PLAT = ['#ffffff', '#d9dee6', '#8a93a3', '#3e4552'];
+      function metalG(c, x0, y0, x1, y1, cols) { const g = c.createLinearGradient(x0, y0, x1, y1); cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); return g; }
       function gemGlint(c, x, y, s) {
         c.save();
+        const h = c.createRadialGradient(x, y, 0, x, y, s * 0.9); h.addColorStop(0, 'rgba(255, 255, 255, 0.55)'); h.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = h; circle(c, x, y, s * 0.9); c.fill();
         c.fillStyle = 'rgba(255, 255, 255, 0.95)';
         c.beginPath();
-        c.moveTo(x, y - s); c.lineTo(x + s * 0.18, y - s * 0.18); c.lineTo(x + s, y); c.lineTo(x + s * 0.18, y + s * 0.18);
-        c.lineTo(x, y + s); c.lineTo(x - s * 0.18, y + s * 0.18); c.lineTo(x - s, y); c.lineTo(x - s * 0.18, y - s * 0.18);
-        c.closePath();
-        c.fill();
+        c.moveTo(x, y - s); c.lineTo(x + s * 0.12, y - s * 0.12); c.lineTo(x + s, y); c.lineTo(x + s * 0.12, y + s * 0.12);
+        c.lineTo(x, y + s); c.lineTo(x - s * 0.12, y + s * 0.12); c.lineTo(x - s, y); c.lineTo(x - s * 0.12, y - s * 0.12);
+        c.closePath(); c.fill();
         c.restore();
       }
+      function shadeFor(nx, ny) { return -0.6 * nx - 0.8 * ny; } // lumière en haut à gauche
+      const lumOf = (h) => { const v = parseInt(h.slice(1), 16); return ((v >> 16) + ((v >> 8) & 255) + (v & 255)) / 765; };
+      function facetedStone(c, pts, tableK, g, gw, rnd) {
+        const [L, M, D] = g.c;
+        const n = pts.length, m = n >> 1;
+        const fine = gw >= 12;
+        const clear = g.tex === 'clear';
+        const dir = (p) => { const l = Math.hypot(p[0], p[1]) || 1; return [p[0] / l, p[1] / l]; };
+        const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+        const G = pts;
+        const T = []; for (let j = 0; j < m; j++) { const p = G[(2 * j + 1) % n]; T.push([p[0] * tableK, p[1] * tableK]); }
+        const S = []; for (let j = 0; j < m; j++) { const mid = lerp(T[j], T[(j + 1) % m], 0.5); S.push(lerp(mid, G[(2 * j + 2) % n], 0.48)); }
+        const tone = (bright) => {
+          if (bright > 0.85) { c.fillStyle = L; c.fill(); c.fillStyle = 'rgba(255, 255, 255, 0.7)'; c.fill(); }
+          else if (bright > 0.42) { c.fillStyle = L; c.fill(); }
+          else if (bright > 0.02) { c.fillStyle = M; c.fill(); }
+          else if (bright > -0.38) { c.fillStyle = D; c.fill(); }
+          else { c.fillStyle = D; c.fill(); c.fillStyle = 'rgba(0, 0, 0, 0.7)'; c.fill(); }
+        };
+        const light = (cx, cy, tiltK) => { const [nx, ny] = dir([cx, cy]); return shadeFor(nx, ny) * 0.42 * tiltK + (rnd() - 0.5) * 1.5; };
+        polyPath(c, G); c.fillStyle = D; c.fill();
+        const edges = [];
+        const facet = (P, tiltK) => {
+          let cx = 0, cy = 0; for (const p of P) { cx += p[0]; cy += p[1]; } cx /= P.length; cy /= P.length;
+          polyPath(c, P); tone(light(cx, cy, tiltK)); edges.push(P);
+        };
+        for (let j = 0; j < m; j++) {
+          const jn = (j + 1) % m, jp = (j - 1 + m) % m;
+          const g1 = G[(2 * j + 1) % n], g2 = G[(2 * j + 2) % n], g3 = G[(2 * j + 3) % n];
+          facet([S[j], g1, g2], 1.3); facet([S[j], g2, g3], 1.3);
+          facet([T[j], S[jp], g1, S[j]], 1.0);
+          facet([T[j], T[jn], S[j]], 0.7);
+        }
+        polyPath(c, T);
+        const tg = c.createLinearGradient(-gw * 0.3, -gw * 0.3, gw * 0.3, gw * 0.3); tg.addColorStop(0, L); tg.addColorStop(0.45, M); tg.addColorStop(1, D);
+        c.fillStyle = tg; c.fill();
+        if (fine) {
+          c.save(); polyPath(c, T); c.clip();
+          const R = gw;
+          const kk = Math.min(2 * m, 16);
+          for (let k = 0; k < kk; k++) {
+            const a0 = (k / kk) * TAU - Math.PI / 2, a1 = ((k + 1) / kk) * TAU - Math.PI / 2, am = (a0 + a1) / 2;
+            c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a0) * R, Math.sin(a0) * R); c.lineTo(Math.cos(a1) * R, Math.sin(a1) * R); c.closePath();
+            const v = rnd();
+            c.fillStyle = v < 0.3 ? 'rgba(0, 0, 0, 0.42)' : v < 0.55 ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)'; c.fill();
+            if (k % 2 === 0) { c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(am - 0.16) * R * 0.32, Math.sin(am - 0.16) * R * 0.32); c.lineTo(Math.cos(am) * R, Math.sin(am) * R); c.lineTo(Math.cos(am + 0.16) * R * 0.32, Math.sin(am + 0.16) * R * 0.32); c.closePath(); c.fillStyle = 'rgba(0, 0, 0, 0.66)'; c.fill(); }
+          }
+          const xs = G.map((p) => Math.abs(p[0])), ys = G.map((p) => Math.abs(p[1])), ex = Math.max(...xs), ey = Math.max(...ys);
+          if (Math.abs(ex - ey) / Math.max(ex, ey) > 0.08) { // le nœud papillon des pierres allongées
+            c.save(); c.rotate(ex < ey ? 0 : Math.PI / 2);
+            c.fillStyle = 'rgba(0, 0, 0, 0.45)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-R, -R * 0.3); c.lineTo(-R, R * 0.3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(0, 0); c.lineTo(R, -R * 0.3); c.lineTo(R, R * 0.3); c.closePath(); c.fill();
+            c.restore();
+          }
+          const cg = c.createRadialGradient(0, 0, 0, 0, 0, gw * 0.12); cg.addColorStop(0, 'rgba(0, 0, 0, 0.55)'); cg.addColorStop(1, 'rgba(0, 0, 0, 0)'); c.fillStyle = cg; circle(c, 0, 0, gw * 0.12); c.fill();
+          c.strokeStyle = 'rgba(255, 255, 255, 0.14)'; c.lineWidth = Math.max(0.3, gw * 0.004);
+          for (let k = 0; k < kk; k++) { const a = (k / kk) * TAU - Math.PI / 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * R, Math.sin(a) * R); c.stroke(); }
+          for (let k = 0; k < m; k++) { c.beginPath(); c.moveTo(T[k][0] * 0.55, T[k][1] * 0.55); c.lineTo(T[(k + 1) % m][0] * 0.55, T[(k + 1) % m][1] * 0.55); c.stroke(); }
+          c.fillStyle = 'rgba(255, 255, 255, 0.22)'; c.beginPath(); c.moveTo(T[m - 1][0], T[m - 1][1]); c.lineTo(T[0][0], T[0][1]); c.lineTo(lerp(T[0], T[1], 0.4)[0] * 0.5, lerp(T[0], T[1], 0.4)[1] * 0.5); c.lineTo(T[m - 1][0] * 0.5, T[m - 1][1] * 0.5); c.closePath(); c.fill();
+          sparkle(c, gw, rnd, clear && lumOf(M) >= 0.6);
+          c.restore();
+        }
+        if (fine) { c.strokeStyle = 'rgba(255, 255, 255, 0.24)'; c.lineWidth = Math.max(0.3, gw * 0.006); for (const P of edges) { polyPath(c, P); c.stroke(); } }
+        polyPath(c, T); c.strokeStyle = 'rgba(255, 255, 255, 0.55)'; c.lineWidth = Math.max(0.3, gw * 0.008); c.stroke();
+        polyPath(c, G); c.strokeStyle = 'rgba(0, 0, 0, 0.5)'; c.lineWidth = Math.max(0.4, gw * 0.014); c.stroke();
+      }
+      // les éclats dans la pierre : le « feu » multicolore d'une pierre blanche, des éclairs blancs dans une pierre de couleur
+      function sparkle(c, gw, rnd, fire) {
+        const cols = fire ? ['rgba(255, 70, 70, 0.55)', 'rgba(70, 190, 255, 0.55)', 'rgba(255, 220, 60, 0.55)', 'rgba(120, 255, 120, 0.5)', 'rgba(200, 120, 255, 0.5)'] : ['rgba(255, 255, 255, 0.5)', 'rgba(255, 255, 255, 0.25)'];
+        for (let k = 0; k < 7; k++) {
+          c.fillStyle = cols[k % cols.length];
+          const fx = (rnd() - 0.5) * gw * 0.5, fy = (rnd() - 0.5) * gw * 0.4, fr = Math.max(0.5, gw * (0.012 + rnd() * 0.02));
+          c.beginPath(); c.moveTo(fx, fy - fr * 1.6); c.lineTo(fx + fr, fy); c.lineTo(fx, fy + fr * 1.6); c.lineTo(fx - fr, fy); c.closePath(); c.fill();
+        }
+      }
+      function ovalPts(rx, ry, n) { const P = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU - Math.PI / 2; P.push([Math.cos(a) * rx, Math.sin(a) * ry]); } return P; }
+      function cushionPts(r, n) { const P = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU - Math.PI / 2 + Math.PI / n; const sq = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))); const rr = r * (0.72 + 0.28 * Math.min(1.25, sq) * 0.82); P.push([Math.cos(a) * rr, Math.sin(a) * rr]); } return P; }
+      function pearPts(r, n) { // une goutte, pointe en haut
+        const P = [];
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * TAU - Math.PI / 2;
+          const sy = Math.sin(a);
+          const w = sy < 0 ? 0.72 * Math.pow(Math.cos(a), 1) * (1 + 0.55 * sy) + 0.72 * Math.cos(a) * 0 : 0.72 * Math.cos(a);
+          P.push([w * r, sy * r * (sy < 0 ? 1.08 : 0.82) + r * 0.08]);
+        }
+        return P;
+      }
+      function heartPts(r, n) { // un cœur, centré sur son milieu
+        const P = [];
+        for (let k = 0; k < n; k++) {
+          const t = (k / n) * TAU + Math.PI; // départ au creux du haut
+          const x = 16 * Math.pow(Math.sin(t), 3);
+          const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          P.push([x / 17 * r, (y + 2.5) / 17 * r]);
+        }
+        return P;
+      }
+      // taille « émeraude » (à degrés) : des gradins parallèles au rondiste ; à travers la table,
+      // le « couloir des miroirs » : des rectangles qui alternent ombre et lumière
+      function octPts(hw, hh, k) { return [[-hw + k, -hh], [hw - k, -hh], [hw, -hh + k], [hw, hh - k], [hw - k, hh], [-hw + k, hh], [-hw, hh - k], [-hw, -hh + k]]; }
+      function stepStone(c, hw, hh, g, gw, rnd) {
+        const [L, M, D] = g.c;
+        const fine = gw >= 12;
+        const k0 = Math.min(hw, hh) * 0.36;
+        const rings = [1, 0.86, 0.74, 0.62].map((s) => octPts(hw * s, hh * (s - (1 - s) * 0.25), k0 * s));
+        const N = [[0, -1], [0.7, -0.7], [1, 0], [0.7, 0.7], [0, 1], [-0.7, 0.7], [-1, 0], [-0.7, -0.7]];
+        polyPath(c, rings[0]); c.fillStyle = D; c.fill();
+        for (let r = 0; r < rings.length - 1; r++) {
+          const A = rings[r], B = rings[r + 1];
+          for (let i = 0; i < 8; i++) {
+            const j = (i + 1) % 8;
+            const P = [A[i], A[j], B[j], B[i]];
+            const s = shadeFor(N[(i + 1) % 8][0], N[(i + 1) % 8][1]) * (0.6 - r * 0.12) + (rnd() - 0.5) * 0.9;
+            polyPath(c, P);
+            c.fillStyle = s > 0.45 ? L : s > 0 ? M : D; c.fill();
+            if (s > 0.8) { c.fillStyle = 'rgba(255, 255, 255, 0.55)'; c.fill(); }
+            else if (s < -0.5) { c.fillStyle = 'rgba(0, 0, 0, 0.55)'; c.fill(); }
+            if (fine) { c.strokeStyle = 'rgba(255, 255, 255, 0.22)'; c.lineWidth = Math.max(0.3, gw * 0.005); c.stroke(); }
+          }
+        }
+        const Tb = rings[rings.length - 1];
+        polyPath(c, Tb);
+        const tg = c.createLinearGradient(-hw * 0.6, -hh * 0.6, hw * 0.6, hh * 0.6); tg.addColorStop(0, L); tg.addColorStop(0.5, M); tg.addColorStop(1, D);
+        c.fillStyle = tg; c.fill();
+        if (fine) {
+          c.save(); polyPath(c, Tb); c.clip();
+          for (let q = 0; q < 6; q++) { // le couloir des miroirs
+            const s = 0.95 - q * 0.15;
+            polyPath(c, octPts(hw * 0.62 * s, hh * 0.52 * s, k0 * 0.62 * s));
+            c.fillStyle = q % 2 ? `rgba(255, 255, 255, ${0.12 + rnd() * 0.12})` : `rgba(0, 0, 0, ${0.12 + rnd() * 0.12})`; c.fill();
+          }
+          c.strokeStyle = 'rgba(255, 255, 255, 0.2)'; c.lineWidth = Math.max(0.3, gw * 0.004);
+          for (const p of Tb) { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] * 0.15, p[1] * 0.15); c.stroke(); }
+          if (g.jardin) { // le « jardin » de l'émeraude : de fines inclusions, comme de la mousse
+            c.strokeStyle = 'rgba(220, 255, 235, 0.35)'; c.lineWidth = Math.max(0.3, gw * 0.006);
+            for (let q = 0; q < 6; q++) { let x = (rnd() - 0.5) * hw, y = (rnd() - 0.5) * hh; c.beginPath(); c.moveTo(x, y); for (let z = 0; z < 3; z++) { x += (rnd() - 0.5) * hw * 0.25; y += (rnd() - 0.5) * hh * 0.25; c.lineTo(x, y); } c.stroke(); }
+          }
+          c.fillStyle = 'rgba(255, 255, 255, 0.28)'; // le reflet d'une fenêtre en biais
+          c.beginPath(); c.moveTo(-hw * 0.5, -hh * 0.6); c.lineTo(-hw * 0.18, -hh * 0.6); c.lineTo(-hw * 0.5, hh * 0.1); c.lineTo(-hw * 0.65, hh * 0.1); c.closePath(); c.fill();
+          sparkle(c, gw * 0.8, rnd, false);
+          c.restore();
+        }
+        polyPath(c, Tb); c.strokeStyle = 'rgba(255, 255, 255, 0.55)'; c.lineWidth = Math.max(0.3, gw * 0.008); c.stroke();
+        polyPath(c, rings[0]); c.strokeStyle = 'rgba(0, 0, 0, 0.5)'; c.lineWidth = Math.max(0.4, gw * 0.014); c.stroke();
+      }
+      // l'opale : un cabochon laiteux où dansent des éclats de toutes les couleurs (le « jeu de couleurs »), serti d'or
+      function opalStone(c, rx, ry, g, gw, rnd) {
+        const [L, M, D] = g.c;
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.beginPath(); c.ellipse(rx * 0.06, ry * 0.1, rx * 1.1, ry * 1.12, 0, 0, TAU); c.fill();
+        c.fillStyle = metalG(c, -rx, -ry, rx, ry, ['#fff4c0', '#e2b23a', '#a8740c', '#5a3a05']); c.beginPath(); c.ellipse(0, 0, rx * 1.1, ry * 1.12, 0, 0, TAU); c.fill();
+        if (gw >= 16) { for (let k = 0; k < 26; k++) { const a = (k / 26) * TAU; c.fillStyle = radialG(c, Math.cos(a) * rx * 1.05, Math.sin(a) * ry * 1.06, rx * 0.05, ['#fffbe0', '#e0b23a', '#7a5206']); circle(c, Math.cos(a) * rx * 1.05, Math.sin(a) * ry * 1.06, rx * 0.04); c.fill(); } }
+        const S = new Path2D(); S.ellipse(0, 0, rx, ry, 0, 0, TAU);
+        c.fillStyle = radialG(c, 0, 0, rx * 1.05, [L, M, D]); c.fill(S);
+        c.save(); c.clip(S);
+        if (gw >= 8) {
+          c.globalCompositeOperation = 'lighter';
+          const n = gw >= 30 ? 60 : 22;
+          for (let k = 0; k < n; k++) { // des éclats de couleur pure, en écailles, qui changent selon l'angle
+            const x = (rnd() - 0.5) * rx * 1.9, y = (rnd() - 0.5) * ry * 1.9, s = rx * (0.06 + rnd() * 0.12);
+            const hue = [130, 160, 190, 210, 280, 20, 45, 330][Math.floor(rnd() * 8)];
+            const ang = rnd() * Math.PI;
+            const P = []; const nn = 4 + Math.floor(rnd() * 3); for (let j = 0; j < nn; j++) { const a = (j / nn) * TAU + rnd() * 0.5; const e = j % 2 ? 0.45 : 1; P.push([x + Math.cos(a + ang) * s * e * 1.4, y + Math.sin(a + ang) * s * e]); }
+            polyPath(c, P);
+            const gg = c.createLinearGradient(x - s, y - s, x + s, y + s);
+            gg.addColorStop(0, `hsla(${hue}, 100%, 58%, 0.85)`); gg.addColorStop(1, `hsla(${(hue + 40) % 360}, 100%, 45%, 0.25)`);
+            c.fillStyle = gg; c.fill();
+          }
+          c.globalCompositeOperation = 'source-over';
+        }
+        const dome = c.createRadialGradient(-rx * 0.35, -ry * 0.45, 0, -rx * 0.35, -ry * 0.45, rx * 0.8);
+        dome.addColorStop(0, 'rgba(255, 255, 255, 0.75)'); dome.addColorStop(0.35, 'rgba(255, 255, 255, 0.15)'); dome.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = dome; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        const rim = c.createRadialGradient(0, 0, rx * 0.7, 0, 0, rx * 1.02); rim.addColorStop(0, 'rgba(0, 0, 10, 0)'); rim.addColorStop(1, 'rgba(0, 0, 10, 0.55)');
+        c.fillStyle = rim; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        c.restore();
+        c.fillStyle = 'rgba(255, 255, 255, 0.85)'; c.beginPath(); c.ellipse(-rx * 0.4, -ry * 0.5, rx * 0.2, ry * 0.09, -0.4, 0, TAU); c.fill();
+      }
+      // un petit brillant rond, pour l'entourage et le pavé
+      function miniDiamond(c, x, y, r) {
+        c.fillStyle = radialG(c, x, y, r, ['#ffffff', '#f2f6fc', '#b8c4d8', '#55627a']); circle(c, x, y, r); c.fill();
+        if (r >= 1.6) {
+          c.strokeStyle = 'rgba(255, 255, 255, 0.55)'; c.lineWidth = Math.max(0.3, r * 0.12);
+          c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k / 8) * TAU; c.moveTo(x + Math.cos(a) * r * 0.45, y + Math.sin(a) * r * 0.45); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.stroke();
+          c.fillStyle = 'rgba(0, 0, 0, 0.35)'; circle(c, x + r * 0.15, y + r * 0.15, r * 0.25); c.fill();
+          c.fillStyle = 'rgba(255, 255, 255, 0.9)'; circle(c, x - r * 0.3, y - r * 0.3, r * 0.22); c.fill();
+        }
+        c.strokeStyle = 'rgba(60, 70, 90, 0.6)'; c.lineWidth = Math.max(0.3, r * 0.1); circle(c, x, y, r); c.stroke();
+      }
+      // des griffes de métal qui tiennent la pierre
+      function prongs(c, pts, r, cols) {
+        for (const [x, y] of pts) {
+          c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.beginPath(); c.ellipse(x + r * 0.2, y + r * 0.25, r, r * 1.15, 0, 0, TAU); c.fill();
+          c.fillStyle = radialG(c, x, y, r * 1.1, cols); c.beginPath(); c.ellipse(x, y, r, r * 1.15, 0, 0, TAU); c.fill();
+        }
+      }
+      const GOLD4 = ['#fff6c4', '#f0c040', '#a8740c', '#5a3a05'];
       function artGem(c, value, w, tilt) {
-        const gem = gemFor(value);
-        const [L, M, D] = gem.c;
-        // gemmes ramenées à l'échelle des pièces ; les tailles « émeraude » (octogones pleins) un peu plus petites
-        const gw = w * gem.size * GEM_SCALE * (gem.cut === 'step' ? 0.85 : 1);
-        const hw = gw / 2;
-        const edgeLine = 'rgba(255, 255, 255, 0.5)';
+        const g = gemFor(value);
+        const gw = w * g.size * GEM_SCALE;
+        const r = gw * 0.46;
+        const ky = 0.62 + 0.38 * tilt;
+        const rnd = pRand(Math.round(value) * 7 + 13);
         c.save();
-        c.scale(1, 0.55 + 0.45 * tilt);
-        if (gem.cut === 'brilliant') {
-          const ch = gw * 0.26;
-          const ph = gw * 0.52;
-          const tw = gw * 0.28;
-          const g2 = tw * 0.35;
-          c.translate(0, -(ph - ch) / 2);
-          // pavillon : 6 facettes en éventail
-          const pav = [-hw, -hw * 0.62, -g2, g2, hw * 0.62, hw];
-          const shades = [M, D, L, M, D];
-          for (let k = 0; k < 5; k++) gemPoly(c, [[pav[k], 0], [pav[k + 1], 0], [0, ph]], shades[k]);
-          // reflets internes
-          gemPoly(c, [[-g2 * 0.6, 0], [g2 * 0.2, 0], [0, ph * 0.7]], 'rgba(255, 255, 255, 0.35)');
-          gemPoly(c, [[hw * 0.3, 0], [hw * 0.5, 0], [0, ph * 0.9]], 'rgba(255, 255, 255, 0.12)');
-          // couronne : facettes étoile
-          gemPoly(c, [[-hw, 0], [-tw, -ch], [-tw * 1.45, -ch * 0.35]], M);
-          gemPoly(c, [[-hw, 0], [-tw * 1.45, -ch * 0.35], [-g2, 0]], L);
-          gemPoly(c, [[-tw, -ch], [-g2, 0], [-tw * 1.45, -ch * 0.35]], D);
-          const table = c.createLinearGradient(-tw, -ch, tw, 0);
-          table.addColorStop(0, '#ffffff');
-          table.addColorStop(0.5, L);
-          table.addColorStop(1, M);
-          gemPoly(c, [[-tw, -ch], [tw, -ch], [g2, 0], [-g2, 0]], table);
-          gemPoly(c, [[hw, 0], [tw, -ch], [tw * 1.45, -ch * 0.35]], D);
-          gemPoly(c, [[hw, 0], [tw * 1.45, -ch * 0.35], [g2, 0]], M);
-          gemPoly(c, [[tw, -ch], [g2, 0], [tw * 1.45, -ch * 0.35]], L);
-          c.strokeStyle = edgeLine;
-          c.lineWidth = Math.max(0.5, gw * 0.015);
-          c.beginPath();
-          c.moveTo(-hw, 0); c.lineTo(-tw, -ch); c.lineTo(tw, -ch); c.lineTo(hw, 0); c.lineTo(0, ph); c.closePath();
-          c.moveTo(-hw, 0); c.lineTo(hw, 0);
-          for (let k = 1; k < 5; k++) { c.moveTo(pav[k], 0); c.lineTo(0, ph); }
-          c.moveTo(-tw, -ch); c.lineTo(-g2, 0);
-          c.moveTo(tw, -ch); c.lineTo(g2, 0);
-          c.moveTo(-tw, -ch); c.lineTo(-tw * 1.45, -ch * 0.35); c.lineTo(-g2, 0);
-          c.moveTo(tw, -ch); c.lineTo(tw * 1.45, -ch * 0.35); c.lineTo(g2, 0);
-          c.stroke();
-          if (gw >= 20) gemGlint(c, -tw * 0.45, -ch * 0.6, gw * 0.12);
-        } else if (gem.cut === 'step') {
-          const hh = gw * 0.36;
-          const k = gw * 0.13;
-          gemPoly(c, octagon(hw, hh, k), D);
-          gemPoly(c, octagon(hw * 0.86, hh * 0.82, k * 0.85), M);
-          gemPoly(c, octagon(hw * 0.7, hh * 0.62, k * 0.66), D);
-          gemPoly(c, octagon(hw * 0.6, hh * 0.52, k * 0.56), M);
-          const tg = c.createLinearGradient(-hw * 0.5, -hh * 0.4, hw * 0.5, hh * 0.4);
-          tg.addColorStop(0, '#ffffff');
-          tg.addColorStop(0.45, L);
-          tg.addColorStop(1, M);
-          gemPoly(c, octagon(hw * 0.46, hh * 0.38, k * 0.42), tg);
-          // reflet en bande sur la table
-          gemPoly(c, [[-hw * 0.3, -hh * 0.38], [-hw * 0.12, -hh * 0.38], [hw * 0.05, hh * 0.38], [-hw * 0.13, hh * 0.38]], 'rgba(255, 255, 255, 0.3)');
-          c.strokeStyle = edgeLine;
-          c.lineWidth = Math.max(0.5, gw * 0.015);
-          const o = octagon(hw, hh, k);
-          const inn = octagon(hw * 0.46, hh * 0.38, k * 0.42);
-          c.beginPath();
-          for (let i = 0; i < 8; i++) { c.moveTo(o[i][0], o[i][1]); c.lineTo(inn[i][0], inn[i][1]); }
-          c.stroke();
-          if (gw >= 20) gemGlint(c, -hw * 0.3, -hh * 0.25, gw * 0.11);
-        } else {
-          const ry = gw * 0.36;
-          const g = c.createRadialGradient(-hw * 0.3, -ry * 0.35, gw * 0.04, 0, 0, hw * 1.05);
-          g.addColorStop(0, L);
-          g.addColorStop(0.55, M);
-          g.addColorStop(1, D);
-          c.fillStyle = g;
-          c.beginPath();
-          c.ellipse(0, 0, hw, ry, 0, 0, TAU);
-          c.fill();
-          [['#f472b6', -0.32, 0.05], ['#34d399', 0.22, 0.15], ['#60a5fa', 0.02, -0.2], ['#facc15', 0.36, -0.12], ['#a78bfa', -0.1, 0.32], ['#fb923c', 0.15, 0.36], ['#22d3ee', -0.4, -0.15]].forEach(([col, ox, oy]) => {
-            c.globalAlpha = 0.5;
-            c.fillStyle = col;
-            c.beginPath();
-            c.ellipse(ox * hw, oy * ry * 2, hw * 0.2, ry * 0.18, ox, 0, TAU);
-            c.fill();
-          });
-          c.globalAlpha = 1;
-          c.fillStyle = 'rgba(255, 255, 255, 0.75)';
-          c.beginPath();
-          c.ellipse(-hw * 0.35, -ry * 0.45, hw * 0.22, ry * 0.14, -0.3, 0, TAU);
-          c.fill();
-          c.strokeStyle = 'rgba(0, 0, 0, 0.25)';
-          c.lineWidth = Math.max(0.5, gw * 0.015);
-          c.beginPath();
-          c.ellipse(0, 0, hw, ry, 0, 0, TAU);
-          c.stroke();
+        c.lineJoin = 'round';
+        c.scale(1, ky);
+        const shadow = (P) => { c.save(); c.translate(r * 0.06, r * 0.1); polyPath(c, P); c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.fill(); c.restore(); };
+        const glints = (a, b) => { if (gw >= 20) { gemGlint(c, a[0] * r, a[1] * r, gw * 0.12); if (b) gemGlint(c, b[0] * r, b[1] * r, gw * 0.07); } };
+        switch (g.cut) {
+          case 'opal': opalStone(c, r * 1.0, r * 0.78, g, gw, rnd); break;
+          case 'step': {
+            const hw = r * 1.08, hh = r * 0.76;
+            shadow(octPts(hw, hh, Math.min(hw, hh) * 0.36));
+            if (gw >= 16) prongs(c, [[-hw * 0.86, -hh * 0.86], [hw * 0.86, -hh * 0.86], [-hw * 0.86, hh * 0.86], [hw * 0.86, hh * 0.86]], r * 0.09, GOLD4);
+            stepStone(c, hw, hh, g, gw, rnd);
+            glints([-0.45, -0.38], [0.5, 0.3]);
+            break;
+          }
+          case 'pear': { const P = pearPts(r * 1.05, 20); shadow(P); facetedStone(c, P, 0.5, g, gw, rnd); glints([-0.25, 0.05], [0.25, 0.45]); break; }
+          case 'heart': {
+            const P = heartPts(r * 1.15, 24); shadow(P);
+            facetedStone(c, P, 0.5, g, gw, rnd);
+            if (gw >= 16) prongs(c, [[0, P[0][1] + r * 0.02], [P[12][0], P[12][1] - r * 0.02], [-r * 0.98, -r * 0.35], [r * 0.98, -r * 0.35]], r * 0.07, PLAT);
+            glints([-0.45, -0.3], [0.3, 0.2]);
+            break;
+          }
+          case 'oval': { const P = ovalPts(r * 0.8, r * 1.04, 16); shadow(P); facetedStone(c, P, 0.55, g, gw, rnd); glints([-0.25, -0.45]); break; }
+          case 'cushion': { const P = cushionPts(r * 1.02, 16); shadow(P); facetedStone(c, P, 0.55, g, gw, rnd); glints([-0.3, -0.4], [0.35, 0.3]); break; }
+          case 'halo': { // le grand diamant bleu, coussin entouré de seize diamants blancs, monté en pendentif de platine
+            const P = cushionPts(r * 0.74, 32).map(([x, y]) => [x * 1.06, y * 0.96]);
+            const hr = r * 0.95, dr = r * 0.135;
+            c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.beginPath(); c.ellipse(r * 0.07, r * 0.1, hr + dr * 1.2, hr * 0.92 + dr * 1.2, 0, 0, TAU); c.fill();
+            const by = -(hr * 0.92 + dr * 2.1); // la bélière
+            c.strokeStyle = metalG(c, -r * 0.15, by - r * 0.15, r * 0.15, by + r * 0.1, PLAT); c.lineWidth = Math.max(0.8, r * 0.05);
+            c.beginPath(); c.ellipse(0, by, r * 0.1, r * 0.13, 0, 0, TAU); c.stroke();
+            c.fillStyle = metalG(c, -hr, -hr, hr, hr, PLAT); c.beginPath(); c.ellipse(0, 0, hr + dr * 1.15, hr * 0.92 + dr * 1.15, 0, 0, TAU); c.fill(); // la monture de platine, juste derrière l'entourage
+            c.strokeStyle = 'rgba(40, 46, 60, 0.55)'; c.lineWidth = Math.max(0.4, r * 0.015); c.stroke();
+            if (gw >= 16) miniDiamond(c, 0, by + r * 0.2, dr * 0.75);
+            for (let k = 0; k < 16; k++) { const a = (k / 16) * TAU + Math.PI / 16; miniDiamond(c, Math.cos(a) * hr, Math.sin(a) * hr * 0.92, dr); }
+            facetedStone(c, P, 0.52, g, gw, rnd);
+            const glow = c.createRadialGradient(r * 0.15, r * 0.2, 0, r * 0.15, r * 0.2, r * 0.6); glow.addColorStop(0, 'rgba(110, 170, 255, 0.35)'); glow.addColorStop(1, 'rgba(110, 170, 255, 0)');
+            c.save(); polyPath(c, P); c.clip(); c.fillStyle = glow; c.fillRect(-r, -r, r * 2, r * 2); c.restore();
+            glints([-0.3, -0.3], [0.32, 0.2]);
+            break;
+          }
+          default: { // brillant rond, 57 facettes
+            const P = ovalPts(r, r, 16); shadow(P);
+            facetedStone(c, P, 0.5, g, gw, rnd);
+            glints([-0.3, -0.4], [0.35, 0.2]);
+          }
         }
         c.restore();
       }
+
 
       // ---------- Texture « tas de pièces » répétée à l'intérieur de la dune ----------
       // Deux textures : « fine » pour la masse (réglée par « Grain de la masse ») et « intermédiaire »
