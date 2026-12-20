@@ -293,6 +293,8 @@
     .egy-legend summary { cursor: pointer; color: #fde68a; font-weight: 700; }
     #egyLegend { display: block; width: 100%; height: 86px; margin-top: 6px; cursor: default; }
     .egy-legend p { margin-top: 4px; }
+    /* tooltips wrap and stay inside the vault */
+    .stack-tooltip { white-space: normal; width: max-content; max-width: 380px; line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -5274,7 +5276,22 @@
       }
       SPRITE_EXTENT.accent = 0.9;
       function typeLabelFor(v, kind) { return kind === 'accent' ? ARR.accentName : typeLabelFor0(v, kind); }
-      function handlePointerMove(cx, cy) {
+      function clampTip() { // keep the tooltip inside the vault, whatever its length and wherever the pointer is
+        if (!stackTooltip || stackTooltip.style.display === 'none' || !stackTooltip.innerHTML) return;
+        const box = stackTooltip.parentElement.getBoundingClientRect();
+        stackTooltip.style.maxWidth = Math.max(160, Math.min(380, box.width - 16)) + 'px';
+        const r = stackTooltip.getBoundingClientRect();
+        let left = parseFloat(stackTooltip.style.left) || 0;
+        if (r.right > box.right - 6) left -= r.right - (box.right - 6);
+        else if (r.left < box.left + 6) left += box.left + 6 - r.left;
+        stackTooltip.style.left = left + 'px';
+        let top = parseFloat(stackTooltip.style.top) || 0;
+        if (r.top < box.top + 6) top += box.top + 6 - r.top; // too high: drop it down
+        else if (r.bottom > box.bottom - 6) top -= r.bottom - (box.bottom - 6);
+        stackTooltip.style.top = top + 'px';
+      }
+      function handlePointerMove(cx, cy) { handlePointerMoveRaw(cx, cy); clampTip(); }
+      function handlePointerMoveRaw(cx, cy) {
         handlePointerMove0(cx, cy);
         const it = state.hoveredItem;
         if (it && it.accent) stackTooltip.innerHTML = `<strong>${ARR.accentName}</strong><br>${ARR.accentNote}`;
@@ -6097,56 +6114,101 @@
         state.lyingLid = { key, img: side, H };
         return state.lyingLid;
       }
-      // a lion's head in profile, Tutankhamun's couch style: gilded, a ruff of lapis-inlaid locks, kohl-lined eyes with tear marks
+      // a lion's head in profile, in the manner of the gilded couch heads of Tutankhamun's tomb: a long, calm feline face
+      // in burnished gold, eyes of crystal and obsidian rimmed with kohl, and a mane carved as rows of flame-shaped locks
+      // around a band of inlaid lapis, turquoise and carnelian
       function lionHeadP(c, x, y, s, dir, gold) {
         c.save();
         c.translate(x, y); c.scale(dir, 1);
-        // the ruff
-        const N = 13;
-        for (let k = 0; k < N; k++) {
-          const a = Math.PI * 0.35 + (k / (N - 1)) * Math.PI * 1.45;
-          const ax = -s * 0.12 + Math.cos(a) * s * 0.42, ay = Math.sin(a) * s * 0.46;
-          const bx = -s * 0.12 + Math.cos(a) * s * 0.78, by = Math.sin(a) * s * 0.8;
-          c.fillStyle = k % 2 ? '#1e3a8a' : '#d9a826';
-          c.beginPath(); c.moveTo(ax + Math.sin(a) * s * 0.11, ay - Math.cos(a) * s * 0.11);
-          c.quadraticCurveTo(bx + Math.sin(a) * s * 0.12, by - Math.cos(a) * s * 0.12, bx, by);
-          c.quadraticCurveTo(bx - Math.sin(a) * s * 0.02, by + Math.cos(a) * s * 0.02, ax - Math.sin(a) * s * 0.11, ay + Math.cos(a) * s * 0.11);
-          c.closePath(); c.fill();
-          c.strokeStyle = k % 2 ? '#e8b923' : '#7a5206'; c.lineWidth = Math.max(0.8, s * 0.02); c.stroke();
+        c.lineJoin = 'round'; c.lineCap = 'round';
+        const G = (x0, y0, x1, y1, stops) => { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach((col, i) => g.addColorStop(i / (stops.length - 1), col)); return g; };
+        const burnished = G(-s * 0.3, -s * 0.5, s * 0.4, s * 0.45, ['#fff2b0', '#e8bd42', '#c08a14', '#7a5206']);
+        const dark = 'rgba(70, 38, 0, 0.75)';
+        // ---- the mane: three rows of carved flame-shaped locks, from the outside in ----
+        const mx = -s * 0.16, my = s * 0.04;
+        const lock = (ax, ay, ang, L, W, fill) => {
+          c.save(); c.translate(ax, ay); c.rotate(ang);
+          c.beginPath(); c.moveTo(0, -W); c.bezierCurveTo(L * 0.45, -W * 1.05, L * 0.8, -W * 0.5, L, 0); c.bezierCurveTo(L * 0.75, W * 0.35, L * 0.4, W * 0.95, 0, W); c.closePath();
+          c.fillStyle = fill; c.fill();
+          c.strokeStyle = dark; c.lineWidth = Math.max(0.6, s * 0.012); c.stroke();
+          c.strokeStyle = 'rgba(90, 50, 0, 0.55)'; c.lineWidth = Math.max(0.4, s * 0.008);
+          c.beginPath(); c.moveTo(L * 0.1, 0); c.quadraticCurveTo(L * 0.55, -W * 0.25, L * 0.85, 0); c.stroke(); // the incised line down the lock
+          c.fillStyle = 'rgba(255, 248, 210, 0.55)'; c.beginPath(); c.ellipse(L * 0.35, -W * 0.45, L * 0.22, W * 0.18, -0.15, 0, TAU); c.fill(); // the gleam
+          c.restore();
+        };
+        c.fillStyle = G(-s * 0.7, -s * 0.6, s * 0.2, s * 0.7, ['#c8901c', '#8a5e0a', '#5a3a04']); // the body of the mane, under the locks
+        c.beginPath(); c.ellipse(mx - s * 0.02, my + s * 0.02, s * 0.6, s * 0.66, 0, 0, TAU); c.fill();
+        const rows = [[0.7, 17, 0.24, 0.07], [0.58, 15, 0.22, 0.068], [0.46, 13, 0.2, 0.065]];
+        rows.forEach(([R, n, L, W], ri) => {
+          for (let k = 0; k < n; k++) {
+            const a = Math.PI * 0.42 + (k / (n - 1)) * Math.PI * 1.32 + (ri % 2) * 0.06; // round the back of the head, from under the jaw to above the brow
+            const ax = mx + Math.cos(a) * s * (R - L * 0.75), ay = my + Math.sin(a) * s * (R - L * 0.75) * 1.08;
+            const d = a - 0.5; // the locks sweep back and down, like the carved manes of the couch lions
+            const fill = G(ax, ay, ax + Math.cos(d) * s * L, ay + Math.sin(d) * s * L, ri === 0 ? ['#d9a62a', '#a8740e', '#6b4705'] : ['#f6d670', '#d4a028', '#8a5e0a']);
+            lock(ax, ay, d, s * L, s * W, fill);
+          }
+        });
+        // the inlaid band where the mane meets the face: lapis, gold, turquoise, gold, carnelian…
+        const band = ['#1e3a8a', '#e8b923', '#1fa39a', '#e8b923', '#b83a1e', '#e8b923'];
+        for (let k = 0; k < 22; k++) {
+          const a = Math.PI * 0.5 + (k / 21) * Math.PI * 1.18;
+          const r0 = s * 0.33, r1 = s * 0.4, bx = -s * 0.06, by = s * 0.03;
+          const a0 = a - 0.04, a1 = a + 0.04;
+          c.fillStyle = band[k % band.length];
+          c.beginPath(); c.moveTo(bx + Math.cos(a0) * r0, by + Math.sin(a0) * r0 * 1.12); c.lineTo(bx + Math.cos(a0) * r1, by + Math.sin(a0) * r1 * 1.12); c.lineTo(bx + Math.cos(a1) * r1, by + Math.sin(a1) * r1 * 1.12); c.lineTo(bx + Math.cos(a1) * r0, by + Math.sin(a1) * r0 * 1.12); c.closePath(); c.fill();
         }
-        // the ear
-        c.fillStyle = gold; c.beginPath(); c.ellipse(-s * 0.08, -s * 0.42, s * 0.12, s * 0.17, -0.3, 0, TAU); c.fill();
-        c.fillStyle = '#6b4705'; c.beginPath(); c.ellipse(-s * 0.06, -s * 0.4, s * 0.05, s * 0.1, -0.3, 0, TAU); c.fill();
-        // the head: brow, flat nose, square muzzle, jaw
-        c.fillStyle = gold;
-        c.beginPath();
-        c.moveTo(-s * 0.2, -s * 0.36);
-        c.quadraticCurveTo(s * 0.18, -s * 0.42, s * 0.3, -s * 0.2);   // forehead to the stern brow
-        c.lineTo(s * 0.55, -s * 0.06);                                // the bridge of the nose
-        c.quadraticCurveTo(s * 0.62, s * 0.02, s * 0.58, s * 0.12);   // nose tip
-        c.lineTo(s * 0.56, s * 0.24);                                 // upper lip
-        c.quadraticCurveTo(s * 0.45, s * 0.36, s * 0.22, s * 0.36);   // chin
-        c.quadraticCurveTo(-s * 0.05, s * 0.36, -s * 0.22, s * 0.18); // jaw
-        c.closePath(); c.fill();
-        c.strokeStyle = 'rgba(80, 45, 0, 0.75)'; c.lineWidth = Math.max(0.8, s * 0.025); c.stroke();
-        // modelling: a highlight on the brow and muzzle
-        c.fillStyle = 'rgba(255, 250, 210, 0.45)';
-        c.beginPath(); c.ellipse(s * 0.2, -s * 0.26, s * 0.16, s * 0.05, 0.25, 0, TAU); c.fill();
-        c.beginPath(); c.ellipse(s * 0.47, s * 0.02, s * 0.08, s * 0.035, 0.5, 0, TAU); c.fill();
-        // the eye: blue glass, kohl line and the tear mark running down the cheek
-        c.fillStyle = '#f4ead0';
-        c.beginPath(); c.moveTo(s * 0.12, -s * 0.13); c.quadraticCurveTo(s * 0.24, -s * 0.21, s * 0.36, -s * 0.12); c.quadraticCurveTo(s * 0.24, -s * 0.07, s * 0.12, -s * 0.13); c.fill();
-        c.fillStyle = '#1a3fb0'; c.beginPath(); c.arc(s * 0.26, -s * 0.135, s * 0.04, 0, TAU); c.fill();
-        c.fillStyle = '#000'; c.beginPath(); c.arc(s * 0.265, -s * 0.135, s * 0.018, 0, TAU); c.fill();
-        c.strokeStyle = '#13265e'; c.lineWidth = Math.max(1, s * 0.035);
-        c.beginPath(); c.moveTo(s * 0.4, -s * 0.15); c.lineTo(s * 0.28, -s * 0.2); c.lineTo(s * 0.05, -s * 0.15); c.stroke();     // a frowning brow line
-        c.beginPath(); c.moveTo(s * 0.14, -s * 0.11); c.quadraticCurveTo(s * 0.1, s * 0.02, s * 0.16, s * 0.12); c.stroke();      // the tear mark
-        // nostril, mouth, whisker dots, a fang
-        c.fillStyle = '#3a2203'; c.beginPath(); c.ellipse(s * 0.55, s * 0.08, s * 0.035, s * 0.02, 0.4, 0, TAU); c.fill();
-        c.strokeStyle = '#3a2203'; c.lineWidth = Math.max(1, s * 0.03);
-        c.beginPath(); c.moveTo(s * 0.55, s * 0.25); c.quadraticCurveTo(s * 0.4, s * 0.22, s * 0.28, s * 0.27); c.stroke();
-        c.fillStyle = '#fff6dc'; c.beginPath(); c.moveTo(s * 0.47, s * 0.245); c.lineTo(s * 0.5, s * 0.33); c.lineTo(s * 0.53, s * 0.25); c.fill();
-        c.fillStyle = '#5a3504'; for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(s * (0.36 + (k % 2) * 0.07), s * (0.13 + Math.floor(k / 2) * 0.05), s * 0.012, 0, TAU); c.fill(); }
+        c.strokeStyle = '#7a5206'; c.lineWidth = Math.max(0.6, s * 0.012);
+        c.beginPath(); c.ellipse(-s * 0.06, s * 0.03, s * 0.4, s * 0.448, 0, Math.PI * 0.46, Math.PI * 1.72); c.stroke();
+        // ---- the ear: small, rounded, laid back against the mane ----
+        c.save(); c.translate(-s * 0.08, -s * 0.36); c.rotate(-0.55);
+        c.fillStyle = burnished; c.beginPath(); c.moveTo(-s * 0.09, s * 0.04); c.quadraticCurveTo(-s * 0.08, -s * 0.15, s * 0.0, -s * 0.16); c.quadraticCurveTo(s * 0.08, -s * 0.15, s * 0.09, s * 0.04); c.closePath(); c.fill();
+        c.strokeStyle = dark; c.lineWidth = Math.max(0.6, s * 0.014); c.stroke();
+        c.strokeStyle = 'rgba(90, 50, 0, 0.7)'; c.lineWidth = Math.max(0.5, s * 0.012); c.beginPath(); c.moveTo(-s * 0.04, s * 0.02); c.quadraticCurveTo(-s * 0.03, -s * 0.09, s * 0.0, -s * 0.1); c.quadraticCurveTo(s * 0.03, -s * 0.09, s * 0.04, s * 0.02); c.stroke();
+        c.restore();
+        // ---- the head: a long, calm profile ----
+        const H = new Path2D();
+        H.moveTo(-s * 0.24, -s * 0.3);
+        H.bezierCurveTo(-s * 0.05, -s * 0.44, s * 0.2, -s * 0.4, s * 0.32, -s * 0.26);  // the crown of the head to the brow
+        H.quadraticCurveTo(s * 0.4, -s * 0.2, s * 0.5, -s * 0.12);                       // the long bridge of the nose
+        H.quadraticCurveTo(s * 0.62, -s * 0.07, s * 0.63, s * 0.02);                      // the rounded tip of the nose
+        H.quadraticCurveTo(s * 0.63, s * 0.08, s * 0.58, s * 0.1);                        // under the nose
+        H.quadraticCurveTo(s * 0.6, s * 0.17, s * 0.56, s * 0.22);                        // the full upper lip
+        H.quadraticCurveTo(s * 0.5, s * 0.27, s * 0.42, s * 0.27);                        // the corner of the mouth
+        H.quadraticCurveTo(s * 0.4, s * 0.34, s * 0.3, s * 0.35);                         // the chin
+        H.bezierCurveTo(s * 0.1, s * 0.37, -s * 0.12, s * 0.3, -s * 0.24, s * 0.14);      // the line of the jaw
+        H.closePath();
+        c.fillStyle = burnished; c.fill(H);
+        c.save(); c.clip(H);
+        c.fillStyle = 'rgba(90, 50, 0, 0.35)'; c.beginPath(); c.ellipse(s * 0.05, s * 0.3, s * 0.35, s * 0.12, -0.1, 0, TAU); c.fill(); // shadow under the jaw
+        c.fillStyle = 'rgba(255, 250, 215, 0.5)';
+        c.beginPath(); c.ellipse(s * 0.38, -s * 0.2, s * 0.17, s * 0.035, 0.45, 0, TAU); c.fill(); // the gleam down the nose
+        c.beginPath(); c.ellipse(s * 0.08, -s * 0.33, s * 0.16, s * 0.04, -0.15, 0, TAU); c.fill(); // on the crown
+        c.beginPath(); c.ellipse(s * 0.12, s * 0.06, s * 0.1, s * 0.06, -0.3, 0, TAU); c.fill(); // on the cheekbone
+        c.strokeStyle = 'rgba(110, 66, 6, 0.5)'; c.lineWidth = Math.max(0.5, s * 0.01); // the carved fur of the cheek
+        for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(-s * 0.16 + k * s * 0.04, s * (0.0 + k * 0.05)); c.quadraticCurveTo(s * 0.0 + k * s * 0.04, s * (0.06 + k * 0.05), s * 0.06 + k * s * 0.05, s * (0.02 + k * 0.06)); c.stroke(); }
+        c.restore();
+        c.strokeStyle = dark; c.lineWidth = Math.max(0.8, s * 0.02); c.stroke(H);
+        // the muzzle: a soft swelling, the whisker pad dotted with little pits
+        c.strokeStyle = 'rgba(100, 58, 4, 0.7)'; c.lineWidth = Math.max(0.6, s * 0.014);
+        c.beginPath(); c.moveTo(s * 0.52, s * 0.0); c.bezierCurveTo(s * 0.4, s * 0.0, s * 0.34, s * 0.12, s * 0.42, s * 0.24); c.stroke();
+        c.fillStyle = '#6b4705'; for (let k = 0; k < 6; k++) { c.beginPath(); c.arc(s * (0.45 + (k % 3) * 0.04), s * (0.09 + Math.floor(k / 3) * 0.05), Math.max(0.5, s * 0.009), 0, TAU); c.fill(); }
+        // the nostril and the closed mouth, a calm line
+        c.fillStyle = '#3a2203'; c.beginPath(); c.moveTo(s * 0.6, s * 0.03); c.quadraticCurveTo(s * 0.56, s * 0.06, s * 0.53, s * 0.04); c.quadraticCurveTo(s * 0.56, s * 0.01, s * 0.6, s * 0.03); c.fill();
+        c.strokeStyle = '#3a2203'; c.lineWidth = Math.max(0.8, s * 0.018);
+        c.beginPath(); c.moveTo(s * 0.58, s * 0.1); c.lineTo(s * 0.57, s * 0.15); c.stroke(); // the philtrum
+        c.beginPath(); c.moveTo(s * 0.57, s * 0.2); c.quadraticCurveTo(s * 0.5, s * 0.25, s * 0.38, s * 0.24); c.stroke();
+        // the eye: crystal and obsidian, rimmed with kohl, the line drawn back toward the ear; the brow carved above; a fine tear line below
+        c.fillStyle = '#1b2f6e'; c.beginPath(); c.moveTo(s * 0.13, -s * 0.13); c.quadraticCurveTo(s * 0.25, -s * 0.24, s * 0.38, -s * 0.15); c.quadraticCurveTo(s * 0.26, -s * 0.06, s * 0.13, -s * 0.13); c.closePath(); c.fill();
+        c.fillStyle = '#fbf4e0'; c.beginPath(); c.moveTo(s * 0.16, -s * 0.135); c.quadraticCurveTo(s * 0.26, -s * 0.21, s * 0.35, -s * 0.15); c.quadraticCurveTo(s * 0.26, -s * 0.09, s * 0.16, -s * 0.135); c.closePath(); c.fill();
+        c.fillStyle = '#c89a3a'; c.beginPath(); c.arc(s * 0.285, -s * 0.15, s * 0.035, 0, TAU); c.fill(); // the amber iris
+        c.fillStyle = '#0a0a0a'; c.beginPath(); c.ellipse(s * 0.29, -s * 0.15, s * 0.012, s * 0.03, 0, 0, TAU); c.fill(); // the slit pupil
+        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(s * 0.3, -s * 0.165, Math.max(0.5, s * 0.01), 0, TAU); c.fill();
+        c.strokeStyle = '#13265e'; c.lineWidth = Math.max(1, s * 0.022);
+        c.beginPath(); c.moveTo(s * 0.13, -s * 0.13); c.quadraticCurveTo(s * 0.02, -s * 0.15, -s * 0.07, -s * 0.12); c.stroke(); // the kohl line, drawn back
+        c.strokeStyle = 'rgba(110, 66, 6, 0.85)'; c.lineWidth = Math.max(0.8, s * 0.018);
+        c.beginPath(); c.moveTo(s * 0.08, -s * 0.22); c.quadraticCurveTo(s * 0.24, -s * 0.3, s * 0.4, -s * 0.2); c.stroke(); // the carved brow
+        c.strokeStyle = 'rgba(19, 38, 94, 0.6)'; c.lineWidth = Math.max(0.6, s * 0.012);
+        c.beginPath(); c.moveTo(s * 0.17, -s * 0.1); c.quadraticCurveTo(s * 0.15, -s * 0.02, s * 0.2, s * 0.05); c.stroke(); // the tear line
         c.restore();
       }
       // In 3D the king lies in state across the front of the tomb, head to the left, on a gilded lion couch
