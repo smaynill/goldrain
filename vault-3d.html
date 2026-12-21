@@ -252,6 +252,10 @@
     .seo-article details p { margin: 8px 0 0; }
     .seo-article .more { margin-top: 16px; font-size: 0.88rem; }
     .seo-article .more a { color: #f5c242; }
+    /* gem and mixed modes: the chips show icons only (the name and value are in the tooltip) */
+    .denom-chip.icon-only { padding: 3px 6px; gap: 2px; }
+    .denom-chip.icon-only .chip-ico { margin-right: 0; }
+    .denom-chip .gem-ico { width: 22px; height: 20px; object-fit: contain; vertical-align: -5px; }
   </style>
 </head>
 <body>
@@ -5051,6 +5055,20 @@
         mixed: { btn: '🪙💎 Mixed ↻',  label: 'Coins + Gems', toast: '🪙💎 Mixed mode: a coin toss for every item!' }
       };
 
+      // a gem drawn as a small, sharp icon for its chip (same size for every stone)
+      const GEM_CHIP_ICONS = new Map();
+      function gemChipIcon(v) {
+        if (GEM_CHIP_ICONS.has(v)) return GEM_CHIP_ICONS.get(v);
+        const k = 3, cv = document.createElement('canvas');
+        cv.width = 22 * k; cv.height = 20 * k;
+        const c = cv.getContext('2d');
+        c.scale(k, k); c.translate(11, 10);
+        const g = gemFor(v);
+        try { drawItemArt(c, 'gem', 27 / Math.max(0.6, g.size), 1, 'gold', v); } catch (e) { /* the chip keeps its text */ }
+        const url = cv.toDataURL();
+        GEM_CHIP_ICONS.set(v, url);
+        return url;
+      }
       function applyMode() {
         const gems = state.mode === 'gems';
         const mixed = state.mode === 'mixed';
@@ -5059,17 +5077,23 @@
           if (v < 0 || state.mode === 'coins') {
             chip.innerHTML = chip.dataset.coinHtml;
             chip.title = chip.dataset.coinTitle;
+            chip.classList.remove('icon-only');
+            chip.removeAttribute('aria-label');
             return;
           }
           const g = gemFor(v);
-          const dot = `<span class="style-dot" style="background: linear-gradient(135deg, ${g.c[0]}, ${g.c[1]} 55%, ${g.c[2]});"></span>`;
+          // icons only: the name and the value are in the tooltip
+          const gemImg = `<img class="chip-ico gem-ico" alt="" src="${gemChipIcon(v)}">`;
+          const coinImg = (chip.dataset.coinHtml.match(/<img[^>]*>/) || [''])[0];
           if (gems) {
-            chip.innerHTML = `${dot} ${g.name} · ${formatMoney(v)}`;
-            chip.title = `${g.name} — ${formatMoney(v)}`;
+            chip.innerHTML = gemImg;
+            chip.title = `${g.name}: ${formatMoney(v)}`;
           } else {
-            chip.innerHTML = `${chip.dataset.coinHtml} / ${dot} ${g.name}`;
-            chip.title = `${chip.dataset.coinTitle} or ${g.name} (at random)`;
+            chip.innerHTML = coinImg + gemImg;
+            chip.title = `${chip.dataset.coinTitle} · or, at random, ${g.name}`;
           }
+          chip.classList.add('icon-only');
+          chip.setAttribute('aria-label', chip.title);
         });
         denomLabel.textContent = MODE_INFO[state.mode].label;
         btnMode.textContent = MODE_INFO[state.mode].btn;

@@ -292,6 +292,25 @@
     .deva-legend .digits span { background: rgba(255, 178, 26, 0.12); border: 1px solid rgba(255, 178, 26, 0.4); border-radius: 6px; padding: 3px 0; line-height: 1.15; }
     .deva-legend .digits b { display: block; font-size: 1.35rem; color: #fff1a8; font-family: "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Noto Sans Devanagari", "Mangal", sans-serif; }
     .deva-legend p { margin-top: 6px; }
+    /* gem and mixed modes: the chips show icons only (the name and value are in the tooltip) */
+    .denom-chip.icon-only { padding: 3px 6px; gap: 2px; }
+    .denom-chip.icon-only .chip-ico { margin-right: 0; }
+    .denom-chip .gem-ico { width: 22px; height: 20px; object-fit: contain; vertical-align: -5px; }
+    /* the numerals sit beside the amount, and their legend opens as a panel: the counter stays as short as in the classic vault */
+    .counter-card.cc { display: grid; grid-template-columns: 46% minmax(0, 1fr) auto; column-gap: 14px; align-items: center; position: relative; }
+    .counter-card.cc > .counter-header { grid-column: 1 / -1; }
+    .counter-card.cc > .counter-value { grid-column: 1; margin: 2px 0 6px; white-space: nowrap; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+    .counter-card.cc > [class$="-row"] { grid-column: 2 / -1; margin: 0 !important; min-width: 0; }
+    .counter-card.cc > .progress-track { grid-column: 1 / 3; }
+    .counter-card.cc > details { grid-column: 3; margin: 0 !important; font-size: 0.78rem; max-width: 240px; text-align: right; }
+    .counter-card.cc > details > summary { line-height: 1.2; }
+    .counter-card.cc .legend-pop { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; text-align: left;
+      background: rgba(12, 18, 31, 0.97); border: 1px solid var(--border-brass, #8c6a2b); border-radius: 10px; padding: 12px 16px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6); }
+    @media (max-width: 560px) {
+      .counter-card.cc { grid-template-columns: minmax(0, 1fr); }
+      .counter-card.cc > * { grid-column: 1 / -1 !important; }
+      .counter-card.cc > details { max-width: none; text-align: left; }
+    }
   </style>
 </head>
 <body>
@@ -2227,34 +2246,77 @@
       // a faceted stone: an outline (the girdle), a table inside it, and a ring of facets between them, each lit by its slope
       function facetedStone(c, pts, tableK, g, gw, rnd, crown) {
         const [L, M, D] = g.c;
-        const n = pts.length;
-        const T = pts.map(([x, y]) => [x * tableK, y * tableK - (crown || 0)]);
-        polyPath(c, pts); c.fillStyle = M; c.fill();
-        for (let k = 0; k < n; k++) { // the crown facets
-          const a = pts[k], b = pts[(k + 1) % n], ta = T[k], tb = T[(k + 1) % n];
-          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, len = Math.hypot(mx, my) || 1;
-          const s = shadeFor(mx / len, my / len);
-          c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(tb[0], tb[1]); c.lineTo(ta[0], ta[1]); c.closePath();
-          c.fillStyle = s > 0.3 ? L : s > -0.2 ? M : D; c.fill();
-          if (s > 0.55) { c.fillStyle = 'rgba(255, 255, 255, 0.35)'; c.fill(); }
-          if (gw >= 16) { // the star facets split each one in two
-            const mid = [(ta[0] + tb[0]) / 2, (ta[1] + tb[1]) / 2];
-            c.beginPath(); c.moveTo(mx, my); c.lineTo(mid[0], mid[1]); c.strokeStyle = 'rgba(255, 255, 255, 0.18)'; c.lineWidth = Math.max(0.3, gw * 0.006); c.stroke();
-          }
+        const n = pts.length, m = n >> 1;
+        const lift = crown || 0;
+        const fine = gw >= 12;
+        const clear = g.tex === 'clear';
+        const dir = (p) => { const l = Math.hypot(p[0], p[1]) || 1; return [p[0] / l, p[1] / l]; };
+        const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+        const G = pts;
+        const T = []; for (let j = 0; j < m; j++) { const p = G[(2 * j + 1) % n]; T.push([p[0] * tableK, p[1] * tableK - lift]); } // the table, its corners facing the bezels
+        const S = []; for (let j = 0; j < m; j++) { const mid = lerp(T[j], T[(j + 1) % m], 0.5); S.push(lerp(mid, G[(2 * j + 2) % n], 0.48)); } // the tips of the star facets
+        const tone = (k, bright) => { // paint a facet: from black through the stone's colours to a white flash
+          if (bright > 0.85) { c.fillStyle = L; c.fill(); c.fillStyle = 'rgba(255, 255, 255, 0.7)'; c.fill(); }
+          else if (bright > 0.42) { c.fillStyle = L; c.fill(); }
+          else if (bright > 0.02) { c.fillStyle = M; c.fill(); }
+          else if (bright > -0.38) { c.fillStyle = D; c.fill(); }
+          else { c.fillStyle = D; c.fill(); c.fillStyle = 'rgba(0, 0, 0, 0.7)'; c.fill(); }
+          void k;
+        };
+        const light = (cx, cy, tiltK) => { const [nx, ny] = dir([cx, cy]); return shadeFor(nx, ny) * 0.42 * tiltK + (rnd() - 0.5) * 1.5; }; // a little of the slope, a lot of what each facet happens to reflect
+        polyPath(c, G); c.fillStyle = D; c.fill();
+        const edges = [];
+        const facet = (P, tiltK) => {
+          let cx = 0, cy = 0; for (const p of P) { cx += p[0]; cy += p[1]; } cx /= P.length; cy /= P.length;
+          polyPath(c, P); tone(0, light(cx, cy, tiltK)); edges.push(P);
+        };
+        for (let j = 0; j < m; j++) {
+          const jn = (j + 1) % m, jp = (j - 1 + m) % m;
+          const g1 = G[(2 * j + 1) % n], g2 = G[(2 * j + 2) % n], g3 = G[(2 * j + 3) % n];
+          facet([S[j], g1, g2], 1.3); facet([S[j], g2, g3], 1.3);    // the upper-girdle facets, steep, along the edge
+          facet([T[j], S[jp], g1, S[j]], 1.0);                         // the bezel, a kite
+          facet([T[j], T[jn], S[j]], 0.7);                             // the star facet, nearly flat
         }
-        polyPath(c, T); // the table: a window into the stone, lit from within
-        const tg = c.createLinearGradient(T[0][0], -Math.abs(T[0][1]) * 1.4, -T[0][0], Math.abs(T[0][1]) * 1.4);
-        tg.addColorStop(0, L); tg.addColorStop(0.5, M); tg.addColorStop(1, D);
+        // the table: a window onto the pavilion
+        polyPath(c, T);
+        const tg = c.createLinearGradient(-gw * 0.3, -gw * 0.3, gw * 0.3, gw * 0.3); tg.addColorStop(0, L); tg.addColorStop(0.45, M); tg.addColorStop(1, D);
         c.fillStyle = tg; c.fill();
-        if (gw >= 14) { // the pavilion facets seen through the table, and the fire
+        if (fine) {
           c.save(); polyPath(c, T); c.clip();
-          c.strokeStyle = 'rgba(255, 255, 255, 0.22)'; c.lineWidth = Math.max(0.3, gw * 0.006);
-          for (let k = 0; k < n; k++) { c.beginPath(); c.moveTo(0, -(crown || 0)); c.lineTo(T[k][0], T[k][1]); c.stroke(); }
-          if (g.tex === 'clear') { for (let k = 0; k < 4; k++) { const col = ['rgba(255, 80, 80, 0.35)', 'rgba(80, 200, 255, 0.35)', 'rgba(255, 230, 80, 0.35)', 'rgba(140, 255, 140, 0.3)'][k]; c.fillStyle = col; circle(c, (rnd() - 0.5) * gw * 0.3, (rnd() - 0.5) * gw * 0.2, gw * 0.04); c.fill(); } }
+          const cx = 0, cy = -lift * 0.5, R = gw;
+          // the pavilion mains, seen through the table: black arrows pointing at the culet, between them red light thrown back
+          const kk = Math.min(2 * m, 16);
+          for (let k = 0; k < kk; k++) {
+            const a0 = (k / kk) * TAU - Math.PI / 2, a1 = ((k + 1) / kk) * TAU - Math.PI / 2, am = (a0 + a1) / 2;
+            c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R); c.lineTo(cx + Math.cos(a1) * R, cy + Math.sin(a1) * R); c.closePath();
+            const v = rnd();
+            c.fillStyle = v < 0.3 ? 'rgba(0, 0, 0, 0.42)' : v < 0.55 ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)'; c.fill();
+            if (k % 2 === 0) { c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(am - 0.16) * R * 0.32, cy + Math.sin(am - 0.16) * R * 0.32); c.lineTo(cx + Math.cos(am) * R, cy + Math.sin(am) * R); c.lineTo(cx + Math.cos(am + 0.16) * R * 0.32, cy + Math.sin(am + 0.16) * R * 0.32); c.closePath(); c.fillStyle = 'rgba(0, 0, 0, 0.66)'; c.fill(); } // a black arrow
+          }
+          // the bow-tie: a band of darkness across the middle of long stones (ovals, cushions), and a dark culet
+          const xs = G.map((p) => Math.abs(p[0])), ys = G.map((p) => Math.abs(p[1])), ex = Math.max(...xs), ey = Math.max(...ys);
+          if (Math.abs(ex - ey) / Math.max(ex, ey) > 0.08 || n <= 12) {
+            const ang = ex < ey ? 0 : Math.PI / 2;
+            c.save(); c.translate(cx, cy); c.rotate(ang);
+            c.fillStyle = 'rgba(0, 0, 0, 0.45)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-R, -R * 0.3); c.lineTo(-R, R * 0.3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(0, 0); c.lineTo(R, -R * 0.3); c.lineTo(R, R * 0.3); c.closePath(); c.fill();
+            c.restore();
+          }
+          const cg = c.createRadialGradient(cx, cy, 0, cx, cy, gw * 0.12); cg.addColorStop(0, 'rgba(0, 0, 0, 0.55)'); cg.addColorStop(1, 'rgba(0, 0, 0, 0)'); c.fillStyle = cg; circle(c, cx, cy, gw * 0.12); c.fill();
+          // the facet lines of the pavilion, fine and bright
+          c.strokeStyle = 'rgba(255, 255, 255, 0.14)'; c.lineWidth = Math.max(0.3, gw * 0.004);
+          for (let k = 0; k < kk; k++) { const a = (k / kk) * TAU - Math.PI / 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke(); }
+          for (let k = 0; k < m; k++) { const p = T[k]; c.beginPath(); c.moveTo(p[0] * 0.55, p[1] * 0.55 + cy * 0.45); c.lineTo(T[(k + 1) % m][0] * 0.55, T[(k + 1) % m][1] * 0.55 + cy * 0.45); c.stroke(); }
+          // the reflection of a window on the table, and the fire of a clear stone
+          c.fillStyle = 'rgba(255, 255, 255, 0.22)'; c.beginPath(); c.moveTo(T[m - 1][0], T[m - 1][1]); c.lineTo(T[0][0], T[0][1]); c.lineTo(lerp(T[0], T[1], 0.4)[0] * 0.5, lerp(T[0], T[1], 0.4)[1] * 0.5); c.lineTo(T[m - 1][0] * 0.5, T[m - 1][1] * 0.5); c.closePath(); c.fill();
+          const lum = (h) => { const v = parseInt(h.slice(1), 16); return ((v >> 16) + ((v >> 8) & 255) + (v & 255)) / 765; };
+          if (clear && lum(M) < 0.6) { for (let k = 0; k < 6; k++) { c.fillStyle = k % 2 ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.25)'; const fx = (rnd() - 0.5) * gw * 0.5, fy = (rnd() - 0.5) * gw * 0.4, fr = Math.max(0.5, gw * (0.01 + rnd() * 0.015)); c.beginPath(); c.moveTo(fx, fy - fr * 1.6); c.lineTo(fx + fr, fy); c.lineTo(fx, fy + fr * 1.6); c.lineTo(fx - fr, fy); c.closePath(); c.fill(); } } // a coloured stone sparkles white
+          else if (clear) { const fire = ['rgba(255, 70, 70, 0.55)', 'rgba(70, 190, 255, 0.55)', 'rgba(255, 220, 60, 0.55)', 'rgba(120, 255, 120, 0.5)', 'rgba(200, 120, 255, 0.5)']; for (let k = 0; k < 7; k++) { c.fillStyle = fire[k % 5]; const fx = (rnd() - 0.5) * gw * 0.5, fy = (rnd() - 0.5) * gw * 0.4, fr = Math.max(0.5, gw * (0.012 + rnd() * 0.02)); c.beginPath(); c.moveTo(fx, fy - fr * 1.6); c.lineTo(fx + fr, fy); c.lineTo(fx, fy + fr * 1.6); c.lineTo(fx - fr, fy); c.closePath(); c.fill(); } }
           c.restore();
         }
-        polyPath(c, pts); c.strokeStyle = 'rgba(0, 0, 0, 0.35)'; c.lineWidth = Math.max(0.4, gw * 0.012); c.stroke();
-        polyPath(c, T); c.strokeStyle = 'rgba(255, 255, 255, 0.4)'; c.lineWidth = Math.max(0.3, gw * 0.008); c.stroke();
+        // the facet edges: bright hairlines, the geometry of the cut
+        if (fine) { c.strokeStyle = 'rgba(255, 255, 255, 0.24)'; c.lineWidth = Math.max(0.3, gw * 0.006); for (const P of edges) { polyPath(c, P); c.stroke(); } }
+        polyPath(c, T); c.strokeStyle = 'rgba(255, 255, 255, 0.55)'; c.lineWidth = Math.max(0.3, gw * 0.008); c.stroke();
+        polyPath(c, G); c.strokeStyle = 'rgba(0, 0, 0, 0.5)'; c.lineWidth = Math.max(0.4, gw * 0.014); c.stroke();
       }
       function ovalPts(rx, ry, n) { const P = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU - Math.PI / 2; P.push([Math.cos(a) * rx, Math.sin(a) * ry]); } return P; }
       function cushionPts(r, n) { const P = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU - Math.PI / 2 + Math.PI / n; const sq = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))); const rr = r * (0.72 + 0.28 * Math.min(1.25, sq) * 0.82); P.push([Math.cos(a) * rr, Math.sin(a) * rr]); } return P; }
@@ -2312,7 +2374,7 @@
         c.fillStyle = 'rgba(255, 255, 255, 0.5)'; c.fillRect(-w * 0.8, -r * 0.2, w * 0.15, r * 0.9);
         polyPath(c, P); c.strokeStyle = 'rgba(80, 90, 110, 0.6)'; c.lineWidth = Math.max(0.4, gw * 0.012); c.stroke();
       }
-      function artGem(c, value, w, tilt) {
+      function artGemBase(c, value, w, tilt) {
         const g = gemFor(value);
         const [L, M, D] = g.c;
         const gw = w * g.size * GEM_SCALE;
@@ -7794,6 +7856,20 @@
         mixed: { btn: '🪙💎 Mix ↻',  label: 'Treasures + Jewels', toast: '🪙💎 Mixed mode: a toss of a rupee for every item!' }
       };
 
+      // a gem drawn as a small, sharp icon for its chip (same size for every stone)
+      const GEM_CHIP_ICONS = new Map();
+      function gemChipIcon(v) {
+        if (GEM_CHIP_ICONS.has(v)) return GEM_CHIP_ICONS.get(v);
+        const k = 3, cv = document.createElement('canvas');
+        cv.width = 22 * k; cv.height = 20 * k;
+        const c = cv.getContext('2d');
+        c.scale(k, k); c.translate(11, 10);
+        const g = gemFor(v);
+        try { drawItemArt(c, 'gem', 27 / Math.max(0.6, g.size), 1, 'gold', v); } catch (e) { /* the chip keeps its text */ }
+        const url = cv.toDataURL();
+        GEM_CHIP_ICONS.set(v, url);
+        return url;
+      }
       function applyMode() {
         const gems = state.mode === 'gems';
         const mixed = state.mode === 'mixed';
@@ -7802,17 +7878,23 @@
           if (v < 0 || state.mode === 'coins') {
             chip.innerHTML = chip.dataset.coinHtml;
             chip.title = chip.dataset.coinTitle;
+            chip.classList.remove('icon-only');
+            chip.removeAttribute('aria-label');
             return;
           }
           const g = gemFor(v);
-          const dot = `<span class="style-dot" style="background: linear-gradient(135deg, ${g.c[0]}, ${g.c[1]} 55%, ${g.c[2]});"></span>`;
+          // icons only: the name and the value are in the tooltip
+          const gemImg = `<img class="chip-ico gem-ico" alt="" src="${gemChipIcon(v)}">`;
+          const coinImg = (chip.dataset.coinHtml.match(/<img[^>]*>/) || [''])[0];
           if (gems) {
-            chip.innerHTML = `${dot} ${g.name} · ${formatMoney(v)}`;
-            chip.title = `${g.name} — ${formatMoney(v)}`;
+            chip.innerHTML = gemImg;
+            chip.title = `${g.name}: ${formatMoney(v)}`;
           } else {
-            chip.innerHTML = `${chip.dataset.coinHtml} / ${dot} ${g.name}`;
-            chip.title = `${chip.dataset.coinTitle} or ${g.name} (at random)`;
+            chip.innerHTML = coinImg + gemImg;
+            chip.title = `${chip.dataset.coinTitle} · or, at random, ${g.name}`;
           }
+          chip.classList.add('icon-only');
+          chip.setAttribute('aria-label', chip.title);
         });
         denomLabel.textContent = MODE_INFO[state.mode].label;
         btnMode.textContent = MODE_INFO[state.mode].btn;
@@ -7879,6 +7961,265 @@
         recalculateTarget(false);
         requestAnimationFrame(animate);
       }
+      // ===================== GEM KIT : stones polished as a jeweller would show them =====================
+      // shared by the editions: cabochons with depth (light that goes in, glows and comes back out),
+      // pearls with orient, drilled beads, tumbled pebbles, gold settings, and the textures of each stone
+      function gkRand(seed) { let s = (seed >>> 0) || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+      function gkPoly(c, P) { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.closePath(); }
+      function gkRad(c, x, y, r, cols, ox, oy) {
+        const g = c.createRadialGradient(x + r * (ox === undefined ? -0.35 : ox), y + r * (oy === undefined ? -0.4 : oy), r * 0.04, x, y, r);
+        cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); return g;
+      }
+      function gkLin(c, x0, y0, x1, y1, cols) { const g = c.createLinearGradient(x0, y0, x1, y1); cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); return g; }
+      const GK_GOLD = ['#fff6c8', '#f2c43a', '#b07c10', '#5a3a04'];
+      function gkHexA(h, a) { const v = parseInt(h.slice(1), 16); return `rgba(${v >> 16}, ${(v >> 8) & 255}, ${v & 255}, ${a})`; }
+      function gkGlint(c, x, y, s) {
+        c.save();
+        const h = c.createRadialGradient(x, y, 0, x, y, s); h.addColorStop(0, 'rgba(255, 255, 255, 0.6)'); h.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = h; c.beginPath(); c.arc(x, y, s, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + s * 0.1, y - s * 0.1); c.lineTo(x + s, y); c.lineTo(x + s * 0.1, y + s * 0.1);
+        c.lineTo(x, y + s); c.lineTo(x - s * 0.1, y + s * 0.1); c.lineTo(x - s, y); c.lineTo(x - s * 0.1, y - s * 0.1); c.closePath(); c.fill();
+        c.restore();
+      }
+      // a smooth irregular outline (pebbles, baroque pearls, amber)
+      function gkBlob(rx, ry, n, rnd, amp) {
+        const pts = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU, q = 1 - amp / 2 + rnd() * amp; pts.push([Math.cos(a) * rx * q, Math.sin(a) * ry * q]); }
+        const P = new Path2D(); const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        const m0 = mid(pts[n - 1], pts[0]); P.moveTo(m0[0], m0[1]);
+        for (let k = 0; k < n; k++) { const m = mid(pts[k], pts[(k + 1) % n]); P.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]); }
+        P.closePath(); return P;
+      }
+      // the inside of the stone: bands, veins, flecks, clouds…
+      function gkTexture(c, tex, rx, ry, rnd, gw, cols) {
+        const r = Math.max(rx, ry), lw = (k) => Math.max(0.35, r * k);
+        const [L, M, D] = cols;
+        switch (tex) {
+          case 'band': case 'agate': case 'malachite': { // concentric bands, wavy, off-centre: malachite, agate
+            const cx = rx * (0.15 + rnd() * 0.3), cy = ry * (0.2 + rnd() * 0.3), n = gw >= 24 ? 14 : 8;
+            for (let k = n; k >= 1; k--) {
+              const f = k / n, wob = 0.06 + rnd() * 0.05;
+              c.beginPath();
+              for (let j = 0; j <= 40; j++) {
+                const a = (j / 40) * TAU, q = 1 + Math.sin(a * 3 + k) * wob + Math.sin(a * 5 + k * 2) * wob * 0.5;
+                const x = cx + Math.cos(a) * rx * 1.5 * f * q, y = cy + Math.sin(a) * ry * 1.2 * f * q;
+                if (j === 0) c.moveTo(x, y); else c.lineTo(x, y);
+              }
+              c.closePath();
+              c.fillStyle = k % 2 ? gkHexA(D, 0.3 + rnd() * 0.25) : gkHexA(L, 0.22 + rnd() * 0.2); c.fill();
+            }
+            break;
+          }
+          case 'vein': case 'whitevein': { // the spider-web matrix of turquoise (brown), the white veins of sodalite
+            c.strokeStyle = tex === 'vein' ? 'rgba(70, 45, 20, 0.6)' : 'rgba(255, 255, 255, 0.6)';
+            for (let k = 0; k < 7; k++) {
+              c.lineWidth = lw(0.012 + rnd() * 0.02);
+              c.beginPath(); let x = (rnd() * 2 - 1) * rx, y = (rnd() * 2 - 1) * ry; c.moveTo(x, y);
+              for (let j = 0; j < 5; j++) { x += (rnd() - 0.5) * rx * 0.6; y += (rnd() - 0.5) * ry * 0.6; c.lineTo(x, y); if (rnd() < 0.3) { c.moveTo(x, y); c.lineTo(x + (rnd() - 0.5) * rx * 0.4, y + (rnd() - 0.5) * ry * 0.4); c.moveTo(x, y); } }
+              c.stroke();
+            }
+            break;
+          }
+          case 'fleck': case 'pyrite': { // lapis: gold flecks of pyrite and clouds of white calcite
+            for (let k = 0; k < 3; k++) { const x = (rnd() * 2 - 1) * rx * 0.7, y = (rnd() * 2 - 1) * ry * 0.7, q = r * (0.2 + rnd() * 0.2); const g = c.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, 'rgba(220, 230, 255, 0.3)'); g.addColorStop(1, 'rgba(220, 230, 255, 0)'); c.fillStyle = g; c.fillRect(x - q, y - q, q * 2, q * 2); }
+            for (let k = 0; k < (gw >= 24 ? 30 : 14); k++) {
+              const x = (rnd() * 2 - 1) * rx * 0.9, y = (rnd() * 2 - 1) * ry * 0.9, q = Math.max(0.35, r * (0.012 + rnd() * 0.025));
+              c.fillStyle = rnd() < 0.7 ? 'rgba(255, 222, 120, 0.95)' : 'rgba(255, 250, 220, 0.9)';
+              c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y); c.lineTo(x, y + q * 0.8); c.lineTo(x - q * 0.9, y); c.closePath(); c.fill();
+            }
+            break;
+          }
+          case 'speck': case 'mottle': { // jasper: darker spots and paler clouds
+            for (let k = 0; k < 12; k++) { const x = (rnd() * 2 - 1) * rx * 0.85, y = (rnd() * 2 - 1) * ry * 0.85, q = r * (0.05 + rnd() * 0.12); const g = c.createRadialGradient(x, y, 0, x, y, q); const col = k % 3 ? gkHexA(D, 0.45) : gkHexA(L, 0.35); g.addColorStop(0, col); g.addColorStop(1, gkHexA(k % 3 ? D : L, 0)); c.fillStyle = g; c.fillRect(x - q, y - q, q * 2, q * 2); }
+            break;
+          }
+          case 'gloss': { // obsidian: the curved ripples of a conchoidal break
+            c.strokeStyle = 'rgba(200, 210, 230, 0.22)';
+            for (let k = 1; k < 5; k++) { c.lineWidth = lw(0.02); c.beginPath(); c.arc(-rx * 0.6, ry * 0.5, r * 0.32 * k, -1.3, 0.2); c.stroke(); }
+            break;
+          }
+          case 'jade': { // soft clouds and the felted fibres of nephrite
+            for (let k = 0; k < 5; k++) { const x = (rnd() * 2 - 1) * rx * 0.8, y = (rnd() * 2 - 1) * ry * 0.8, q = r * (0.25 + rnd() * 0.3); const g = c.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, k % 2 ? 'rgba(255, 255, 240, 0.35)' : gkHexA(D, 0.18)); g.addColorStop(1, 'rgba(255, 255, 240, 0)'); c.fillStyle = g; c.fillRect(x - q, y - q, q * 2, q * 2); }
+            if (gw >= 24) { c.strokeStyle = 'rgba(255, 255, 255, 0.08)'; c.lineWidth = lw(0.008); for (let k = 0; k < 20; k++) { const x = (rnd() * 2 - 1) * rx, y = (rnd() * 2 - 1) * ry; c.beginPath(); c.moveTo(x, y); c.lineTo(x + r * 0.2, y + r * 0.05); c.stroke(); } }
+            break;
+          }
+          case 'amber': case 'resin': { // amber: honey light, little bubbles, golden « sun spangles », sometimes an insect
+            for (let k = 0; k < (gw >= 24 ? 5 : 2); k++) { // the spangles: flat golden discs inside the resin
+              const x = (rnd() * 2 - 1) * rx * 0.6, y = (rnd() * 2 - 1) * ry * 0.6, q = r * (0.06 + rnd() * 0.08);
+              c.fillStyle = 'rgba(255, 230, 140, 0.55)'; c.beginPath(); c.ellipse(x, y, q, q * 0.6, rnd() * 3, 0, TAU); c.fill();
+              c.strokeStyle = 'rgba(255, 250, 210, 0.6)'; c.lineWidth = lw(0.008); c.stroke();
+            }
+            for (let k = 0; k < 7; k++) { c.fillStyle = 'rgba(255, 250, 220, 0.55)'; c.beginPath(); c.arc((rnd() * 2 - 1) * rx * 0.7, (rnd() * 2 - 1) * ry * 0.7, Math.max(0.3, r * (0.01 + rnd() * 0.02)), 0, TAU); c.fill(); }
+            if (gw >= 40 && rnd() < 0.6) { // a tiny insect caught long ago
+              const x = rx * 0.2, y = ry * 0.15, s = r * 0.12;
+              c.strokeStyle = 'rgba(50, 20, 0, 0.7)'; c.fillStyle = 'rgba(50, 20, 0, 0.75)'; c.lineWidth = lw(0.008);
+              c.beginPath(); c.ellipse(x, y, s * 0.6, s * 0.25, 0.4, 0, TAU); c.fill();
+              for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(x + k * s * 0.25, y); c.lineTo(x + k * s * 0.4, y + s * 0.6); c.moveTo(x + k * s * 0.25, y); c.lineTo(x + k * s * 0.5, y - s * 0.5); c.stroke(); }
+              c.fillStyle = 'rgba(255, 255, 255, 0.25)'; c.beginPath(); c.ellipse(x - s * 0.2, y - s * 0.35, s * 0.4, s * 0.15, -0.6, 0, TAU); c.fill();
+            }
+            break;
+          }
+          case 'streak': { // amazonite: white streaks in a grid (the twinning of microcline)
+            c.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            for (let k = 0; k < 9; k++) { c.lineWidth = lw(0.01 + rnd() * 0.02); const y = (rnd() * 2 - 1) * ry; c.beginPath(); c.moveTo(-rx, y); c.lineTo(rx, y + ry * 0.15); c.stroke(); }
+            c.strokeStyle = 'rgba(0, 60, 50, 0.18)'; c.lineWidth = lw(0.01);
+            for (let k = 0; k < 5; k++) { const x = (rnd() * 2 - 1) * rx; c.beginPath(); c.moveTo(x, -ry); c.lineTo(x + rx * 0.2, ry); c.stroke(); }
+            break;
+          }
+          case 'opal': { // fire opal: a glow from inside, and a few flashes of play of colour
+            const g = c.createRadialGradient(rx * 0.1, ry * 0.1, 0, 0, 0, r); g.addColorStop(0, 'rgba(255, 240, 160, 0.55)'); g.addColorStop(1, 'rgba(255, 240, 160, 0)'); c.fillStyle = g; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+            c.globalCompositeOperation = 'lighter';
+            for (let k = 0; k < (gw >= 24 ? 14 : 6); k++) { const x = (rnd() * 2 - 1) * rx * 0.7, y = (rnd() * 2 - 1) * ry * 0.7, q = r * (0.05 + rnd() * 0.08), hue = [90, 140, 190, 300][k % 4]; c.fillStyle = `hsla(${hue}, 100%, 60%, 0.5)`; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q * 1.3, y); c.lineTo(x, y + q * 0.7); c.lineTo(x - q, y); c.closePath(); c.fill(); }
+            c.globalCompositeOperation = 'source-over';
+            break;
+          }
+          default: break;
+        }
+      }
+      // a polished dome of stone. o: { translucent, path, tex, glow }
+      function gkCab(c, rx, ry, g, gw, rnd, o) {
+        o = o || {};
+        const [L, M, D] = g.c;
+        const S = o.path || (() => { const p = new Path2D(); p.ellipse(0, 0, rx, ry, 0, 0, TAU); return p; })();
+        const r = Math.max(rx, ry);
+        const tr = o.translucent !== undefined ? o.translucent : (g.tex === 'clear' || g.tex === 'amber' || g.tex === 'resin' || g.tex === 'opal');
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.save(); c.translate(rx * 0.06, ry * 0.12); c.fill(S); c.restore(); // contact shadow
+        c.fillStyle = gkRad(c, 0, 0, r * 1.05, tr ? [L, M, M, D] : [L, M, D], -0.3, -0.38); c.fill(S);
+        c.save(); c.clip(S);
+        if (gw >= 9) gkTexture(c, o.tex || g.tex, rx, ry, rnd, gw, g.c);
+        if (tr) { // the light that went in at the top comes out glowing at the bottom (the « fire » of a cabochon)
+          const gl = c.createRadialGradient(rx * 0.28, ry * 0.38, 0, rx * 0.28, ry * 0.38, r * 0.75);
+          gl.addColorStop(0, gkHexA(L, 0.75)); gl.addColorStop(0.5, gkHexA(L, 0.2)); gl.addColorStop(1, gkHexA(L, 0));
+          c.fillStyle = gl; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        } else { // an opaque stone: a soft, broad sheen
+          const sh = c.createRadialGradient(-rx * 0.25, -ry * 0.3, 0, -rx * 0.25, -ry * 0.3, r * 0.8);
+          sh.addColorStop(0, 'rgba(255, 255, 255, 0.28)'); sh.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          c.fillStyle = sh; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        }
+        // the edge turns darker as the dome curves away
+        const rim = c.createRadialGradient(0, 0, r * 0.55, 0, 0, r * 1.02);
+        rim.addColorStop(0, 'rgba(0, 0, 0, 0)'); rim.addColorStop(1, `rgba(0, 0, 0, ${tr ? 0.4 : 0.32})`);
+        c.fillStyle = rim; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        // the reflection of a window, curved by the dome
+        if (gw >= 12) {
+          c.save(); c.translate(-rx * 0.36, -ry * 0.42); c.rotate(-0.5);
+          const wx = rx * 0.26, wy = ry * 0.14;
+          c.fillStyle = 'rgba(255, 255, 255, 0.82)';
+          c.beginPath(); c.ellipse(0, 0, wx, wy, 0, 0, TAU); c.fill();
+          if (gw >= 28) { c.strokeStyle = gkHexA(M, 0.3); c.lineWidth = Math.max(0.4, wy * 0.18); c.beginPath(); c.moveTo(-wx, 0); c.lineTo(wx, 0); c.moveTo(0, -wy); c.lineTo(0, wy); c.stroke(); }
+          c.restore();
+        } else { c.fillStyle = 'rgba(255, 255, 255, 0.7)'; c.beginPath(); c.ellipse(-rx * 0.35, -ry * 0.4, rx * 0.2, ry * 0.12, -0.5, 0, TAU); c.fill(); }
+        // a thin crescent of reflected light along the lower edge
+        c.strokeStyle = `rgba(255, 255, 255, ${tr ? 0.35 : 0.2})`; c.lineWidth = Math.max(0.4, r * 0.04);
+        c.beginPath(); c.ellipse(0, 0, rx * 0.86, ry * 0.84, 0, 0.35, 1.9); c.stroke();
+        c.restore();
+        c.strokeStyle = gkHexA(D, 0.8); c.lineWidth = Math.max(0.4, r * 0.025); c.stroke(S);
+        if (gw >= 22 && tr) gkGlint(c, -rx * 0.3, -ry * 0.45, gw * 0.1);
+      }
+      // a pearl: soft white lustre, a rose overtone on one side and a green one on the other, a mirror-sharp window
+      function gkPearl(c, r, g, gw, rnd, baroque) {
+        const [L, M, D] = g.c;
+        const S = baroque ? gkBlob(r * 0.95, r * 1.05, 8, rnd, 0.18) : (() => { const p = new Path2D(); p.arc(0, 0, r, 0, TAU); return p; })();
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.save(); c.translate(r * 0.08, r * 0.14); c.fill(S); c.restore();
+        c.fillStyle = gkRad(c, 0, 0, r * 1.05, ['#ffffff', L, M, D], -0.32, -0.36); c.fill(S);
+        c.save(); c.clip(S);
+        let o = c.createLinearGradient(-r, r, r, -r);
+        o.addColorStop(0, 'rgba(255, 170, 190, 0.32)'); o.addColorStop(0.45, 'rgba(255, 255, 255, 0)'); o.addColorStop(0.7, 'rgba(170, 255, 225, 0.18)'); o.addColorStop(1, 'rgba(160, 200, 255, 0.22)');
+        c.fillStyle = o; c.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+        if (gw >= 20) { c.strokeStyle = 'rgba(255, 255, 255, 0.18)'; c.lineWidth = Math.max(0.4, r * 0.03); for (let k = 1; k < 4; k++) { c.beginPath(); c.arc(-r * 0.1, -r * 0.1, r * (0.3 + k * 0.18), 0.3, 1.6); c.stroke(); } }
+        const rim = c.createRadialGradient(0, 0, r * 0.45, 0, 0, r * 1.05); rim.addColorStop(0, 'rgba(90, 80, 70, 0)'); rim.addColorStop(1, 'rgba(90, 80, 70, 0.55)');
+        c.fillStyle = rim; c.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+        c.fillStyle = 'rgba(255, 255, 255, 0.95)'; // the window, sharp: pearls are mirror-bright
+        c.save(); c.translate(-r * 0.34, -r * 0.38); c.rotate(-0.6); c.beginPath(); c.ellipse(0, 0, r * 0.2, r * 0.1, 0, 0, TAU); c.fill(); c.restore();
+        c.fillStyle = 'rgba(255, 255, 255, 0.35)'; c.beginPath(); c.ellipse(r * 0.35, r * 0.42, r * 0.22, r * 0.08, -0.6, 0, TAU); c.fill();
+        c.restore();
+        c.strokeStyle = 'rgba(120, 105, 90, 0.5)'; c.lineWidth = Math.max(0.4, r * 0.02); c.stroke(S);
+      }
+      // a drilled round bead, polished; ang = direction of the hole
+      function gkBead(c, r, g, gw, rnd, ang) {
+        gkCab(c, r, r * 0.96, g, gw, rnd);
+        const a = ang === undefined ? 0 : ang;
+        const hx = Math.cos(a) * r * 0.9, hy = Math.sin(a) * r * 0.86;
+        c.fillStyle = gkHexA(g.c[2], 0.9); c.beginPath(); c.ellipse(hx, hy, r * 0.09, r * 0.15, a, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(0, 0, 0, 0.7)'; c.beginPath(); c.ellipse(hx + Math.cos(a) * r * 0.02, hy, r * 0.05, r * 0.09, a, 0, TAU); c.fill();
+      }
+      // a tumbled pebble: rounded, with soft flat planes from the polishing
+      function gkTumble(c, r, g, gw, rnd) {
+        const S = gkBlob(r * 1.08, r * 0.88, 9, rnd, 0.24);
+        gkCab(c, r * 1.08, r * 0.88, g, gw, rnd, { path: S });
+        if (gw >= 14) {
+          c.save(); c.clip(S);
+          for (let k = 0; k < 4; k++) { // the polished planes catch the light differently
+            const a = rnd() * TAU, x = Math.cos(a) * r * 0.5, y = Math.sin(a) * r * 0.4;
+            c.fillStyle = Math.cos(a + 2.2) > 0 ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)';
+            c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a + 1) * r, y + Math.sin(a + 1) * r); c.lineTo(x + Math.cos(a - 0.4) * r, y + Math.sin(a - 0.4) * r); c.closePath(); c.fill();
+          }
+          c.restore();
+        }
+      }
+      // a gold setting around an oval: style 'egypt' (cloisonné collar), 'china' (a ring of seed pearls), 'plain' (beaded wire)
+      function gkSetting(c, rx, ry, gw, style, rnd) {
+        const R = Math.max(rx, ry);
+        const ox = rx * (style === 'egypt' ? 1.42 : 1.2), oy = ry * (style === 'egypt' ? 1.44 : 1.22);
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.beginPath(); c.ellipse(R * 0.06, R * 0.1, ox, oy, 0, 0, TAU); c.fill();
+        c.fillStyle = gkLin(c, -ox, -oy, ox, oy, GK_GOLD); c.beginPath(); c.ellipse(0, 0, ox, oy, 0, 0, TAU); c.fill();
+        c.strokeStyle = '#4a2f03'; c.lineWidth = Math.max(0.5, R * 0.025); c.stroke();
+        if (style === 'egypt' && gw >= 14) { // a collar of cloisons: lapis, gold, carnelian, gold, turquoise…
+          const inl = ['#1e3a8a', '#b83a1e', '#1fa39a'];
+          const n = 24;
+          for (let k = 0; k < n; k++) {
+            const a0 = (k / n) * TAU + 0.02, a1 = ((k + 1) / n) * TAU - 0.02;
+            const p = (a, f) => [Math.cos(a) * rx * f, Math.sin(a) * ry * (f + 0.02)];
+            gkPoly(c, [p(a0, 1.14), p(a0, 1.34), p(a1, 1.34), p(a1, 1.14)]);
+            c.fillStyle = gkRad(c, 0, 0, R * 1.4, ['#ffffff', inl[k % 3], inl[k % 3]], -0.6, -0.7); c.fill();
+          }
+          c.strokeStyle = '#f2c43a'; c.lineWidth = Math.max(0.4, R * 0.03);
+          for (const f of [1.14, 1.34]) { c.beginPath(); c.ellipse(0, 0, rx * f, ry * (f + 0.02), 0, 0, TAU); c.stroke(); }
+          for (let k = 0; k < n; k++) { const a = (k / n) * TAU; c.beginPath(); c.moveTo(Math.cos(a) * rx * 1.14, Math.sin(a) * ry * 1.16); c.lineTo(Math.cos(a) * rx * 1.34, Math.sin(a) * ry * 1.36); c.stroke(); }
+        } else if (style === 'china' && gw >= 14) { // seed pearls all round
+          const n = 20;
+          for (let k = 0; k < n; k++) { const a = (k / n) * TAU, x = Math.cos(a) * rx * 1.11, y = Math.sin(a) * ry * 1.12, q = R * 0.065; c.fillStyle = gkRad(c, x, y, q, ['#ffffff', '#f2ece2', '#a89a88']); c.beginPath(); c.arc(x, y, q, 0, TAU); c.fill(); }
+        } else if (gw >= 14) { // a beaded wire
+          const n = 26;
+          for (let k = 0; k < n; k++) { const a = (k / n) * TAU, x = Math.cos(a) * rx * 1.1, y = Math.sin(a) * ry * 1.11, q = R * 0.04; c.fillStyle = gkRad(c, x, y, q, ['#fffbe0', '#e8b83a', '#7a5206']); c.beginPath(); c.arc(x, y, q, 0, TAU); c.fill(); }
+        }
+        // the bezel lip that holds the stone
+        c.strokeStyle = gkLin(c, -rx, -ry, rx, ry, ['#5a3a04', '#b07c10', '#fff6c8']); c.lineWidth = Math.max(0.6, R * 0.07);
+        c.beginPath(); c.ellipse(0, 0, rx * 1.03, ry * 1.03, 0, 0, TAU); c.stroke();
+        void rnd;
+      }
+
+      // ===== The polished stones (beads, pearls, jade, cabochons) with the depth of the gem kit; the cut stones stay as they are =====
+      function artGem(c, value, w, tilt) {
+        const g = gemFor(value);
+        if (!{ bead: 1, pearl: 1, pebble: 1, cab: 1 }[g.cut]) { artGemBase(c, value, w, tilt); return; }
+        const gw = w * g.size * GEM_SCALE;
+        const r = gw * 0.46;
+        const ky = 0.62 + 0.38 * tilt;
+        const rnd = gkRand(Math.round(value) * 7 + 13);
+        c.save();
+        c.lineJoin = 'round';
+        switch (g.cut) {
+          case 'bead': gkBead(c, r * 0.95, g, gw, rnd, 0); break;
+          case 'pearl': gkPearl(c, r, g, gw, rnd, false); break;
+          case 'pebble': { c.scale(1, ky); const S = gkBlob(r * 1.08, r * 0.88, 9, rnd, 0.2); gkCab(c, r * 1.08, r * 0.88, g, gw, rnd, { path: S, translucent: true }); break; }
+          case 'cab': {
+            c.scale(1, ky);
+            const rx = r * 0.92, ry = r * 0.74;
+            gkSetting(c, rx, ry, gw, 'plain', rnd);
+            gkCab(c, rx, ry, g, gw, rnd, { translucent: true });
+            if (/cat/i.test(g.name) && gw >= 10) { // chatoyancy: the bright « eye » that runs across a cat's-eye
+              c.save(); c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, TAU); c.clip();
+              const e = c.createLinearGradient(-rx * 0.22, 0, rx * 0.22, 0);
+              e.addColorStop(0, 'rgba(255, 255, 230, 0)'); e.addColorStop(0.5, 'rgba(255, 255, 230, 0.85)'); e.addColorStop(1, 'rgba(255, 255, 230, 0)');
+              c.fillStyle = e; c.beginPath(); c.ellipse(0, 0, rx * 0.22, ry, 0, 0, TAU); c.fill(); c.restore();
+            }
+            break;
+          }
+        }
+        c.restore();
+      }
+
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
     })();
@@ -7941,6 +8282,23 @@
         if (document.visibilityState === 'visible' && want) acquire(); // the browser drops the lock when the tab is hidden
       });
       sync();
+    })();
+  </script>
+  <script>
+    /* the numerals' legend: everything but its title goes into a floating panel */
+    (function () {
+      document.querySelectorAll('.counter-card').forEach(function (card) {
+        var row = Array.prototype.find.call(card.children, function (e) { return /-row$/.test(e.className); });
+        if (!row) return;
+        card.classList.add('cc');
+        Array.prototype.forEach.call(card.querySelectorAll(':scope > details'), function (d) {
+          var pop = document.createElement('div'); pop.className = 'legend-pop';
+          Array.prototype.slice.call(d.childNodes).forEach(function (n) { if (n.nodeName !== 'SUMMARY') pop.appendChild(n); });
+          d.appendChild(pop);
+          document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+        });
+        window.dispatchEvent(new Event('resize')); // redraw the numerals at their new width
+      });
     })();
   </script>
 </body>
