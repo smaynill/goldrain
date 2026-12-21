@@ -2707,6 +2707,7 @@
             if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.88 : 0.8)) { v = 1; kind = 'coin'; }
             else if (kind === 'gem' && v >= 500 && Math.random() < 0.75) s *= 0.5;
           }
+          if (BURST_ALWAYS[kind]) { v = 1; kind = 'coin'; } // bags of gold are never buried whole: inside the pile they are only coins
           const rot = (Math.random() - 0.5) * (kind === 'coin' ? 0.9 : 1.6);
           const tilt = 0.45 + Math.random() * 0.55;
           const style = pickRandomCoinStyle();
@@ -3346,7 +3347,7 @@
       function addSampledItem(x, z, v, geom) {
         const kind = itemKind(v);
         if (kind === 'dust') return; // pas d'objet en surface : la poussière est déjà dans le grain du tas
-        if (state.lookCoins && (BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.65 : 0.8)) {
+        if (state.lookCoins && (BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && (BURST_ALWAYS[kind] || Math.random() < (kind === 'bill' ? 0.65 : 0.8))) { // bags always burst
           const it = addItemXZ(x, z, 1, 'coin', pickRandomCoinStyle(), geom);
           it.from = v;
           it.fromKind = kind;
