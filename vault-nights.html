@@ -8263,6 +8263,7 @@
 
       // ===== The polished stones (beads, pearls, jade, cabochons) with the depth of the gem kit; the cut stones stay as they are =====
       function artGem(c, value, w, tilt) {
+        if (typeof lxGem === 'function' && lxGem(c, value, w, tilt)) return; // the great cut stones, rendered with more care (lux module)
         const g = gemFor(value);
         if (!{ bead: 1, pearl: 1, pebble: 1, cab: 1 }[g.cut]) { artGemBase(c, value, w, tilt); return; }
         const gw = w * g.size * GEM_SCALE;
@@ -8292,6 +8293,217 @@
         c.restore();
       }
 
+      // ===== The great cut stones, rendered with the care of the great spinel of the Tsars: many facets, deep colour, fire, and a setting worthy of them =====
+      // (1001 Nights: the Darya-i-Noor in its frame of diamonds and rubies under the lion and sun; India: a Golconda diamond in a Mughal kundan setting)
+      function lxRad(c, x, y, r, cols) { const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.05, x, y, r); cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); return g; }
+      function lxMix(a, b, t) { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16); const ch = (s) => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t); return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`; }
+      function lxBrill(c, x, y, r) { // a tiny brilliant: eight facets of light and shadow around a bright table
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.beginPath(); c.arc(x + r * 0.12, y + r * 0.15, r, 0, TAU); c.fill();
+        for (let k = 0; k < 8; k++) {
+          const a0 = (k / 8) * TAU, a1 = ((k + 1) / 8) * TAU, v = Math.cos(a0 + 0.4 + Math.PI * 0.75);
+          c.fillStyle = v > 0.5 ? '#ffffff' : v > 0 ? '#dfeeff' : v > -0.5 ? '#9ab0cc' : '#4a5a74';
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a0) * r, y + Math.sin(a0) * r); c.lineTo(x + Math.cos(a1) * r, y + Math.sin(a1) * r); c.closePath(); c.fill();
+        }
+        c.fillStyle = 'rgba(255, 255, 255, 0.85)'; c.beginPath(); c.arc(x, y, r * 0.42, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(120, 80, 10, 0.8)'; c.lineWidth = Math.max(0.3, r * 0.18); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
+      }
+      function lxCabSet(c, x, y, rx, ry, cols) { // a little cabochon set in a gold collet (kundan)
+        c.fillStyle = metalGrad(c, x - rx * 1.4, y - ry * 1.4, x + rx * 1.4, y + ry * 1.4, METAL.gold); c.beginPath(); c.ellipse(x, y, rx * 1.35, ry * 1.35, 0, 0, TAU); c.fill();
+        const g = c.createRadialGradient(x - rx * 0.3, y - ry * 0.35, 0, x, y, Math.max(rx, ry)); g.addColorStop(0, cols[0]); g.addColorStop(0.5, cols[1]); g.addColorStop(1, cols[2]);
+        c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255, 255, 255, 0.75)'; c.beginPath(); c.ellipse(x - rx * 0.35, y - ry * 0.4, rx * 0.3, ry * 0.18, -0.5, 0, TAU); c.fill();
+      }
+      // a table-cut diamond, as the old Indian cutters made them: a broad, flat table, steps of facets falling away on every side, the steps seen again through the table
+      function lxStepTable(c, hw, hh, g, gw, rnd, tint) {
+        const [L, M, D] = g.c;
+        const cut = Math.min(hw, hh) * 0.3;
+        const ring = (s) => [[-hw * s + cut * s, -hh * s], [hw * s - cut * s, -hh * s], [hw * s, -hh * s + cut * s], [hw * s, hh * s - cut * s], [hw * s - cut * s, hh * s], [-hw * s + cut * s, hh * s], [-hw * s, hh * s - cut * s], [-hw * s, -hh * s + cut * s]];
+        const S = [1, 0.9, 0.81, 0.73, 0.66]; // the girdle, three steps, the table
+        const R0 = ring(1);
+        c.fillStyle = 'rgba(0, 0, 0, 0.4)'; c.save(); c.translate(gw * 0.03, gw * 0.04); polyPath(c, R0); c.fill(); c.restore();
+        const LX = -0.62, LY = -0.78; // the light comes from the upper left
+        const edges = [];
+        for (let k = 0; k < S.length - 1; k++) {
+          const A = ring(S[k]), B = ring(S[k + 1]);
+          for (let e = 0; e < 8; e++) {
+            const e2 = (e + 1) % 8;
+            const P = [A[e], A[e2], B[e2], B[e]];
+            const mx = (A[e][0] + A[e2][0]) / 2, my = (A[e][1] + A[e2][1]) / 2, l = Math.hypot(mx, my) || 1;
+            const v = (mx / l) * LX + (my / l) * LY; // which way the step faces
+            const b = v * (0.6 - k * 0.1) + (rnd() - 0.5) * 1.3 + (k % 2 ? -0.2 : 0.1); // and what it happens to throw back
+            polyPath(c, P);
+            c.fillStyle = b > 0.75 ? '#ffffff' : b > 0.35 ? L : b > 0 ? M : b > -0.4 ? D : lxMix(D, '#141c2c', 0.55);
+            c.fill();
+            if (b > 0.85) { c.fillStyle = 'rgba(255, 255, 255, 0.6)'; c.fill(); }
+            if (b < -0.75) { c.fillStyle = 'rgba(20, 30, 50, 0.45)'; c.fill(); }
+            if (tint) { c.fillStyle = tint; c.fill(); }
+            edges.push(P);
+          }
+        }
+        // the table: almost clear, with the steps of the pavilion seen through it, a window of light, a few sparks of fire
+        const T = ring(S[S.length - 1]);
+        polyPath(c, T);
+        const tg = c.createLinearGradient(-hw, -hh, hw, hh); tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.4, L); tg.addColorStop(1, M);
+        c.fillStyle = tg; c.fill();
+        if (tint) { c.fillStyle = tint; c.fill(); }
+        c.save(); polyPath(c, T); c.clip();
+        if (gw >= 14) {
+          [0.55, 0.42, 0.3].forEach((s, k) => { polyPath(c, ring(s)); c.strokeStyle = k % 2 ? 'rgba(255, 255, 255, 0.45)' : 'rgba(60, 80, 110, 0.28)'; c.lineWidth = Math.max(0.4, gw * 0.012); c.stroke(); });
+          for (let e = 0; e < 8; e++) { const p = ring(0.66)[e]; c.strokeStyle = 'rgba(60, 80, 110, 0.18)'; c.lineWidth = Math.max(0.3, gw * 0.005); c.beginPath(); c.moveTo(p[0] * 0.3 / 0.66, p[1] * 0.3 / 0.66); c.lineTo(p[0], p[1]); c.stroke(); } // the corners of the steps below
+          c.fillStyle = 'rgba(60, 80, 110, 0.14)'; polyPath(c, ring(0.18)); c.fill(); // the small culet
+          c.fillStyle = 'rgba(255, 255, 255, 0.4)'; c.beginPath(); c.moveTo(-hw * 0.7, -hh * 0.66); c.lineTo(-hw * 0.25, -hh * 0.66); c.lineTo(-hw * 0.55, hh * 0.1); c.lineTo(-hw * 0.75, hh * 0.1); c.closePath(); c.fill(); // the window
+          const fire = ['rgba(255, 70, 90, 0.5)', 'rgba(70, 180, 255, 0.5)', 'rgba(255, 210, 60, 0.5)', 'rgba(110, 240, 130, 0.45)', 'rgba(190, 110, 255, 0.45)'];
+          for (let k = 0; k < 8; k++) { const x = (rnd() - 0.5) * hw * 1.2, y = (rnd() - 0.5) * hh * 1.2, s = gw * (0.005 + rnd() * 0.007); c.fillStyle = fire[k % fire.length]; c.beginPath(); c.moveTo(x, y - s * 2); c.lineTo(x + s, y); c.lineTo(x, y + s * 2); c.lineTo(x - s, y); c.closePath(); c.fill(); }
+        }
+        c.restore();
+        if (gw >= 12) { c.strokeStyle = 'rgba(255, 255, 255, 0.4)'; c.lineWidth = Math.max(0.3, gw * 0.004); for (const P of edges) { polyPath(c, P); c.stroke(); } }
+        polyPath(c, T); c.strokeStyle = 'rgba(255, 255, 255, 0.85)'; c.lineWidth = Math.max(0.4, gw * 0.008); c.stroke();
+        polyPath(c, R0); c.strokeStyle = 'rgba(40, 50, 70, 0.6)'; c.lineWidth = Math.max(0.4, gw * 0.01); c.stroke();
+        return R0;
+      }
+      // the Darya-i-Noor in its Qajar frame: a border of small diamonds in gold, a ruby at each corner, the lion and sun above
+      function lxDarya(c, r, g, gw, rnd) {
+        const hw = r * 1.0, hh = r * 0.66;
+        const F = (s, d) => { const cut = Math.min(hw, hh) * 0.3; return [[-hw * s + cut, -hh * s - d], [hw * s - cut, -hh * s - d], [hw * s + d, -hh * s + cut], [hw * s + d, hh * s - cut], [hw * s - cut, hh * s + d], [-hw * s + cut, hh * s + d], [-hw * s - d, hh * s - cut], [-hw * s - d, -hh * s + cut]]; };
+        const fr = r * 0.2;
+        // the crest: the lion and sun of Persia, rising from the top of the frame
+        if (gw >= 14) {
+          const cy = -hh - fr * 1.9, sr = r * 0.2;
+          c.fillStyle = metalGrad(c, -sr * 2, cy - sr * 2, sr * 2, cy + sr, METAL.gold);
+          for (let k = 0; k < 16; k++) { const a = (k / 16) * TAU; c.beginPath(); c.moveTo(Math.cos(a - 0.12) * sr, cy + Math.sin(a - 0.12) * sr); c.lineTo(Math.cos(a) * sr * (k % 2 ? 1.5 : 1.85), cy + Math.sin(a) * sr * (k % 2 ? 1.5 : 1.85)); c.lineTo(Math.cos(a + 0.12) * sr, cy + Math.sin(a + 0.12) * sr); c.fill(); } // the rays
+          c.beginPath(); c.arc(0, cy, sr, 0, TAU); c.fill();
+          c.strokeStyle = 'rgba(110, 66, 4, 0.6)'; c.lineWidth = Math.max(0.4, sr * 0.06); c.beginPath(); c.arc(0, cy, sr * 0.75, 0, TAU); c.stroke(); // a ring chased in the disc of the sun
+          // the lion, walking before the sun, a sword raised
+          c.fillStyle = metalGrad(c, -sr * 2, cy, sr * 2, cy + sr * 1.6, METAL.gold);
+          const ly = cy + sr * 1.15;
+          c.beginPath(); c.ellipse(0, ly, sr * 1.2, sr * 0.38, 0, 0, TAU); c.fill(); // the body
+          c.beginPath(); c.arc(-sr * 1.15, ly - sr * 0.35, sr * 0.42, 0, TAU); c.fill(); // the head and mane
+          for (const x of [-0.8, -0.4, 0.5, 0.9]) c.fillRect(x * sr, ly, sr * 0.16, sr * 0.55); // the legs
+          c.strokeStyle = metalGrad(c, sr, ly - sr, sr * 1.8, ly, METAL.gold); c.lineWidth = Math.max(0.5, sr * 0.14); c.beginPath(); c.moveTo(sr * 1.15, ly - sr * 0.1); c.quadraticCurveTo(sr * 1.8, ly - sr * 0.6, sr * 1.5, ly - sr * 0.9); c.stroke(); // the tail
+          c.strokeStyle = '#e8eef6'; c.lineWidth = Math.max(0.5, sr * 0.1); c.beginPath(); c.moveTo(-sr * 0.9, ly - sr * 0.2); c.lineTo(-sr * 0.4, ly - sr * 1.3); c.stroke(); // the sword
+          c.fillStyle = metalGrad(c, -r * 0.2, -hh - fr * 1.2, r * 0.2, -hh, METAL.gold); c.beginPath(); c.moveTo(-r * 0.22, -hh - fr * 0.6); c.quadraticCurveTo(0, -hh - fr * 1.5, r * 0.22, -hh - fr * 0.6); c.closePath(); c.fill(); // the mount joining crest and frame
+        }
+        // the frame: gold, a border of small diamonds all round
+        c.fillStyle = 'rgba(0, 0, 0, 0.4)'; c.save(); c.translate(r * 0.06, r * 0.08); polyPath(c, F(1, fr * 1.15)); c.fill(); c.restore();
+        polyPath(c, F(1, fr * 1.1)); c.fillStyle = metalGrad(c, -hw - fr, -hh - fr, hw + fr, hh + fr, METAL.gold); c.fill();
+        polyPath(c, F(1, fr * 1.1)); c.strokeStyle = '#5a3a04'; c.lineWidth = Math.max(0.5, r * 0.015); c.stroke();
+        if (gw >= 12) {
+          const O = F(1, fr * 0.55), per = []; let len = 0;
+          for (let k = 0; k < 8; k++) { const a = O[k], b = O[(k + 1) % 8], d = Math.hypot(b[0] - a[0], b[1] - a[1]); per.push([a, b, d]); len += d; }
+          const n = Math.max(16, Math.round(len / (fr * 0.95)));
+          for (let i = 0; i < n; i++) {
+            let t = (i / n) * len, k = 0; while (t > per[k][2]) { t -= per[k][2]; k++; }
+            const [a, b, d] = per[k], x = a[0] + (b[0] - a[0]) * t / d, y = a[1] + (b[1] - a[1]) * t / d;
+            lxBrill(c, x, y, fr * 0.4);
+          }
+          for (const [x, y] of [[-hw - fr * 0.55, -hh - fr * 0.55], [hw + fr * 0.55, -hh - fr * 0.55], [-hw - fr * 0.55, hh + fr * 0.55], [hw + fr * 0.55, hh + fr * 0.55]]) lxCabSet(c, x * 0.93, y * 0.9, fr * 0.42, fr * 0.42, ['#ffd0d8', '#d01030', '#4a0010']); // the four rubies
+        }
+        lxStepTable(c, hw, hh, g, gw, rnd, 'rgba(255, 150, 180, 0.16)');
+        const glow = c.createRadialGradient(hw * 0.3, hh * 0.3, 0, hw * 0.3, hh * 0.3, hw * 0.8); glow.addColorStop(0, 'rgba(255, 170, 200, 0.3)'); glow.addColorStop(1, 'rgba(255, 170, 200, 0)'); // the pink that the stone throws back
+        c.save(); polyPath(c, F(1, 0)); c.clip(); c.fillStyle = glow; c.fillRect(-hw, -hh, hw * 2, hh * 2); c.restore();
+        if (gw >= 20) { gemGlint(c, -hw * 0.5, -hh * 0.45, gw * 0.12); gemGlint(c, hw * 0.55, hh * 0.25, gw * 0.08); gemGlint(c, -hw - fr * 0.5, hh * 0.2, gw * 0.05); }
+      }
+      // a great Golconda diamond in a Mughal setting: kundan gold set with rubies and emeralds, a band of enamel, a fringe of seed pearls with emerald drops
+      function lxGolconda(c, r, g, gw, rnd) {
+        const hw = r * 0.98, hh = r * 0.7;
+        const F = (s, d) => { const cut = Math.min(hw, hh) * 0.3; return [[-hw * s + cut, -hh * s - d], [hw * s - cut, -hh * s - d], [hw * s + d, -hh * s + cut], [hw * s + d, hh * s - cut], [hw * s - cut, hh * s + d], [-hw * s + cut, hh * s + d], [-hw * s - d, hh * s - cut], [-hw * s - d, -hh * s + cut]]; };
+        const fr = r * 0.24;
+        // the pearl fringe, hanging below the frame, each string ending in a little emerald drop
+        if (gw >= 14) {
+          const n = 9;
+          for (let i = 0; i < n; i++) {
+            const x = -hw * 0.8 + (i / (n - 1)) * hw * 1.6, y0 = hh + fr * 0.9, L = r * (0.22 + 0.12 * Math.sin(Math.PI * i / (n - 1)));
+            c.strokeStyle = 'rgba(200, 170, 110, 0.8)'; c.lineWidth = Math.max(0.3, r * 0.008); c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + L); c.stroke();
+            for (let k = 0; k < 3; k++) { const py = y0 + (k + 0.5) * L / 3.2; c.fillStyle = radial(c, x - r * 0.01, py - r * 0.01, r * 0.035, ['#ffffff', '#f2ece2', '#a89a88']); c.beginPath(); c.arc(x, py, r * 0.03, 0, TAU); c.fill(); }
+            const dy = y0 + L + r * 0.03; c.fillStyle = radial(c, x - r * 0.015, dy - r * 0.02, r * 0.06, ['#c8ffd8', '#10a050', '#03401c']); c.beginPath(); c.moveTo(x, dy - r * 0.05); c.quadraticCurveTo(x + r * 0.045, dy + r * 0.01, x, dy + r * 0.06); c.quadraticCurveTo(x - r * 0.045, dy + r * 0.01, x, dy - r * 0.05); c.fill();
+          }
+        }
+        // the frame of gold, its outer rim set with rubies and emeralds in kundan
+        c.fillStyle = 'rgba(0, 0, 0, 0.4)'; c.save(); c.translate(r * 0.06, r * 0.08); polyPath(c, F(1, fr * 1.15)); c.fill(); c.restore();
+        polyPath(c, F(1, fr * 1.1)); c.fillStyle = metalGrad(c, -hw - fr, -hh - fr, hw + fr, hh + fr, METAL.gold); c.fill();
+        polyPath(c, F(1, fr * 1.1)); c.strokeStyle = '#5a3a04'; c.lineWidth = Math.max(0.5, r * 0.015); c.stroke();
+        if (gw >= 12) {
+          // a band of enamel (meenakari): white ground with red poppies and green leaves
+          polyPath(c, F(1, fr * 0.32)); c.fillStyle = '#f4f0e6'; c.fill();
+          const E = F(1, fr * 0.16);
+          for (let k = 0; k < 8; k++) { const a = E[k], b = E[(k + 1) % 8], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(d / (fr * 0.6))); for (let j = 0; j < n; j++) { const t = (j + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; c.fillStyle = j % 2 ? '#1a8a4a' : '#c81e2a'; c.beginPath(); c.arc(x, y, fr * (j % 2 ? 0.08 : 0.11), 0, TAU); c.fill(); } }
+          polyPath(c, F(1, fr * 0.32)); c.strokeStyle = metalGrad(c, -hw, 0, hw, 0, METAL.gold); c.lineWidth = Math.max(0.4, r * 0.012); c.stroke();
+          // the kundan stones round the outer rim: rubies and emeralds, and diamonds at the corners
+          const O = F(1, fr * 0.75), per = []; let len = 0;
+          for (let k = 0; k < 8; k++) { const a = O[k], b = O[(k + 1) % 8], d = Math.hypot(b[0] - a[0], b[1] - a[1]); per.push([a, b, d]); len += d; }
+          const n = Math.max(12, Math.round(len / (fr * 1.05)));
+          for (let i = 0; i < n; i++) {
+            let t = (i / n) * len, k = 0; while (t > per[k][2]) { t -= per[k][2]; k++; }
+            const [a, b, d] = per[k], x = a[0] + (b[0] - a[0]) * t / d, y = a[1] + (b[1] - a[1]) * t / d;
+            if (i % 3 === 2) lxBrill(c, x, y, fr * 0.26);
+            else lxCabSet(c, x, y, fr * 0.24, fr * 0.2, i % 3 === 0 ? ['#ffd0d8', '#d01030', '#4a0010'] : ['#c8ffd8', '#10a050', '#03401c']);
+          }
+        }
+        // a little gold loop at the top, on a cord of red silk, as the Mughals wore their jewels on the turban
+        if (gw >= 14) { c.strokeStyle = '#a01818'; c.lineWidth = Math.max(0.6, r * 0.03); c.beginPath(); c.moveTo(-r * 0.3, -hh - fr * 2.6); c.quadraticCurveTo(0, -hh - fr * 1.2, r * 0.3, -hh - fr * 2.6); c.stroke(); c.fillStyle = metalGrad(c, -r * 0.1, -hh - fr * 2, r * 0.1, -hh - fr, METAL.gold); c.beginPath(); c.ellipse(0, -hh - fr * 1.45, r * 0.08, r * 0.1, 0, 0, TAU); c.fill(); }
+        lxStepTable(c, hw, hh, g, gw, rnd, null);
+        if (gw >= 20) { gemGlint(c, -hw * 0.5, -hh * 0.45, gw * 0.12); gemGlint(c, hw * 0.55, hh * 0.25, gw * 0.08); gemGlint(c, hw + fr * 0.4, -hh * 0.3, gw * 0.05); }
+      }
+      // a faceted stone held in a gold collet with granulation and four claws, like the great spinel of the Tsars
+      function lxCollet(c, P, r, gw) {
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.save(); c.translate(r * 0.08, r * 0.1); polyPath(c, P); c.fill(); c.restore();
+        c.save(); c.scale(1.12, 1.12); polyPath(c, P); c.restore(); c.fillStyle = metalGrad(c, -r, -r, r, r, METAL.gold); c.fill();
+        if (gw >= 16) granules(c, 0, 0, r * 1.14, 30, r * 0.035, METAL.gold);
+      }
+      function lxClaws(c, P, r) {
+        const n = P.length, idx = [Math.round(n * 0.125), Math.round(n * 0.375), Math.round(n * 0.625), Math.round(n * 0.875)];
+        for (const i of idx) { const [x, y] = P[i % n]; c.fillStyle = metalGrad(c, x - r * 0.1, y - r * 0.1, x + r * 0.1, y + r * 0.1, METAL.gold); c.beginPath(); c.ellipse(x * 0.97, y * 0.97, r * 0.09, r * 0.07, Math.atan2(y, x), 0, TAU); c.fill(); c.fillStyle = 'rgba(255, 255, 230, 0.7)'; c.beginPath(); c.arc(x * 0.95 - r * 0.02, y * 0.95 - r * 0.02, r * 0.025, 0, TAU); c.fill(); }
+      }
+      function lxGem(c, value, w, tilt) {
+        const g = gemFor(value);
+        const cuts = { table: 1, brilliant: 1, cushion: 1, oval: 1, rose: 1, engraved: typeof engravedSpinel === 'function' ? 1 : 0 };
+        if (!cuts[g.cut] || typeof facetedStone !== 'function') return false;
+        const gw = w * g.size * GEM_SCALE, r = gw * 0.46, ky = 0.62 + 0.38 * tilt;
+        const rnd = pRand(Math.round(value) * 7 + 13);
+        const [, M] = g.c;
+        const fireGlow = (P, col) => { const gl = c.createRadialGradient(r * 0.25, r * 0.3, 0, r * 0.25, r * 0.3, r * 0.75); gl.addColorStop(0, col); gl.addColorStop(1, 'rgba(0, 0, 0, 0)'); c.save(); polyPath(c, P); c.clip(); c.fillStyle = gl; c.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4); c.restore(); };
+        const hexA = (h, a) => { const v = parseInt(h.slice(1), 16); return `rgba(${v >> 16}, ${(v >> 8) & 255}, ${v & 255}, ${a})`; };
+        c.save(); c.lineJoin = 'round'; c.scale(1, ky);
+        if (g.cut === 'table') { // the frame makes the jewel larger than the stone: shrink it to keep the same footprint
+          c.scale(0.74, 0.74); if (/Darya/i.test(g.name)) { c.translate(0, r * 0.18); lxDarya(c, r, g, gw, rnd); } else { c.translate(0, -r * 0.1); lxGolconda(c, r, g, gw, rnd); }
+        } else if (g.cut === 'brilliant') {
+          const P = ovalPts(r * 0.98, r * 0.98, 24);
+          lxCollet(c, P, r, gw); facetedStone(c, P, 0.52, g, gw, rnd); lxClaws(c, P, r);
+          if (gw >= 20) { gemGlint(c, -r * 0.3, -r * 0.42, gw * 0.12); gemGlint(c, r * 0.38, r * 0.22, gw * 0.07); }
+        } else if (g.cut === 'cushion') {
+          const P = cushionPts(r * 1.0, 28).map(([x, y]) => [x * 1.04, y * 0.96]);
+          lxCollet(c, P, r, gw); facetedStone(c, P, 0.5, g, gw, rnd); fireGlow(P, hexA(g.c[0], 0.32)); lxClaws(c, P, r);
+          if (gw >= 20) { gemGlint(c, -r * 0.32, -r * 0.4, gw * 0.11); gemGlint(c, r * 0.4, r * 0.25, gw * 0.06); }
+        } else if (g.cut === 'oval') {
+          const P = ovalPts(r * 0.8, r * 1.02, 22);
+          lxCollet(c, P, r * 0.9, gw); facetedStone(c, P, 0.55, g, gw, rnd); fireGlow(P, hexA(g.c[0], 0.3)); lxClaws(c, P, r * 0.9);
+          if (gw >= 20) gemGlint(c, -r * 0.25, -r * 0.45, gw * 0.1);
+        } else if (g.cut === 'engraved') { // the great engraved spinel, drilled and hung as the Mughals wore them: on a gold wire between two pearls, held by a gold mount with a pendant emerald
+          const R = r * 0.78;
+          c.strokeStyle = metalGrad(c, 0, -R * 1.6, 0, R * 1.6, METAL.gold); c.lineWidth = Math.max(0.6, R * 0.03);
+          c.beginPath(); c.moveTo(0, -R * 1.42); c.lineTo(0, R * 1.3); c.stroke(); // the wire through the drilled stone
+          for (const y of [-R * 1.18, R * 1.08]) { c.fillStyle = lxRad(c, -R * 0.03, y - R * 0.03, R * 0.12, ['#ffffff', '#f2ece2', '#a89a88']); c.beginPath(); c.arc(0, y, R * 0.11, 0, TAU); c.fill(); } // the two pearls
+          c.fillStyle = metalGrad(c, -R * 0.1, -R * 1.5, R * 0.1, -R * 1.35, METAL.gold); c.beginPath(); c.ellipse(0, -R * 1.42, R * 0.08, R * 0.06, 0, 0, TAU); c.fill(); // the loop
+          const dy = R * 1.34; c.fillStyle = lxRad(c, -R * 0.03, dy - R * 0.02, R * 0.12, ['#c8ffd8', '#10a050', '#03401c']); c.beginPath(); c.moveTo(0, dy - R * 0.1); c.quadraticCurveTo(R * 0.09, dy + R * 0.02, 0, dy + R * 0.12); c.quadraticCurveTo(-R * 0.09, dy + R * 0.02, 0, dy - R * 0.1); c.fill(); // the emerald drop
+          engravedSpinel(c, R, g, gw, rnd);
+          const gl = c.createRadialGradient(R * 0.3, R * 0.35, 0, R * 0.3, R * 0.35, R * 0.8); gl.addColorStop(0, 'rgba(255, 60, 90, 0.3)'); gl.addColorStop(1, 'rgba(255, 60, 90, 0)'); c.fillStyle = gl; c.beginPath(); c.ellipse(0, 0, R * 1.0, R * 0.82, 0, 0, TAU); c.fill(); // the red fire spinel throws back
+          for (const d of [-1, 1]) { // the gold caps where the wire enters and leaves the stone, chased with petals, a ring of granules
+            const y = d * R * 0.82;
+            c.fillStyle = metalGrad(c, -R * 0.2, y - R * 0.1, R * 0.2, y + R * 0.1, METAL.gold);
+            c.beginPath(); c.ellipse(0, y, R * 0.2, R * 0.09, 0, d < 0 ? 0 : Math.PI, d < 0 ? Math.PI : TAU); c.fill();
+            for (let k = 0; k < 5; k++) { const a = (d < 0 ? 0.2 : Math.PI + 0.2) + k * 0.68; c.beginPath(); c.ellipse(Math.cos(a) * R * 0.17, y + Math.sin(a) * R * 0.08, R * 0.05, R * 0.03, a, 0, TAU); c.fill(); }
+            if (gw >= 18) { c.fillStyle = '#fff2b0'; for (let k = 0; k < 9; k++) { const a = (d < 0 ? 0 : Math.PI) + k * Math.PI / 8; c.beginPath(); c.arc(Math.cos(a) * R * 0.2, y + Math.sin(a) * R * 0.09, Math.max(0.3, R * 0.014), 0, TAU); c.fill(); } }
+          }
+          if (gw >= 20) { gemGlint(c, -R * 0.35, -R * 0.4, gw * 0.1); gemGlint(c, R * 0.4, R * 0.3, gw * 0.06); }
+        } else { // rose: a dome of triangular facets with no table, in a collet
+          const P = ovalPts(r * 0.95, r * 0.95, 18);
+          lxCollet(c, P, r * 0.95, gw); facetedStone(c, P, 0.22, g, gw, rnd); fireGlow(P, hexA(g.c[0], 0.3));
+          if (gw >= 20) gemGlint(c, -r * 0.3, -r * 0.4, gw * 0.1);
+        }
+        void M;
+        c.restore();
+        return true;
+      }
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
     })();

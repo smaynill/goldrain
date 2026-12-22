@@ -9198,6 +9198,7 @@
         if (gw >= 22) gkGlint(c, -R * 0.4, -R * 0.45, gw * 0.09);
       }
       function artGem(c, value, w, tilt) {
+        if (typeof lxGem === 'function' && lxGem(c, value, w, tilt)) return; // the great cut stones, rendered with more care (lux module)
         const g = gemFor(value);
         const gw = w * g.size * GEM_SCALE;
         const r = gw * 0.46;
@@ -9216,6 +9217,134 @@
         c.restore();
       }
 
+      // ===== The three great jewels of the Forbidden City, rendered with the care of the great spinel of the Tsars =====
+      // the sapphire: a star sapphire in a setting of gold filigree with petals of kingfisher feather, seed pearls and coral;
+      // the ruby: a cabochon glowing from within, in gold flames and pearls; the imperial jadeite: a bi disc carved with the « rice-grain » pattern
+      function lxRadial(c, x, y, r, cols) { const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.05, x, y, r); cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); return g; }
+      function lxQingSetting(c, rx, ry, gw, rnd, petal) {
+        const R = Math.max(rx, ry), fine = gw >= 14;
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.beginPath(); c.ellipse(R * 0.07, R * 0.1, rx * 1.75, ry * 1.75, 0, 0, TAU); c.fill();
+        // the petals around the stone: kingfisher blue (tian-tsui) for the sapphire, red gold for the ruby, each outlined in gold wire
+        const n = 12;
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * TAU, x = Math.cos(a) * rx * 1.42, y = Math.sin(a) * ry * 1.42;
+          c.save(); c.translate(x, y); c.rotate(a);
+          const pg = c.createLinearGradient(-R * 0.3, 0, R * 0.3, 0);
+          if (petal === 'kingfisher') { pg.addColorStop(0, '#0a3a7a'); pg.addColorStop(0.5, '#2a9ad8'); pg.addColorStop(1, '#0a5aa8'); } else { pg.addColorStop(0, '#8a3a06'); pg.addColorStop(0.5, '#f6b040'); pg.addColorStop(1, '#a85008'); }
+          c.fillStyle = pg; c.beginPath(); c.moveTo(-R * 0.2, 0); c.quadraticCurveTo(0, -R * 0.2, R * 0.3, 0); c.quadraticCurveTo(0, R * 0.2, -R * 0.2, 0); c.fill();
+          c.strokeStyle = metalGrad(c, -R * 0.3, 0, R * 0.3, 0, METAL.gold); c.lineWidth = Math.max(0.4, R * 0.025); c.stroke();
+          if (fine && petal === 'kingfisher') { c.strokeStyle = 'rgba(160, 230, 255, 0.55)'; c.lineWidth = Math.max(0.3, R * 0.01); for (let q = -2; q <= 2; q++) { c.beginPath(); c.moveTo(-R * 0.12, 0); c.lineTo(R * 0.22, q * R * 0.025); c.stroke(); } } // the sheen of the feather
+          c.restore();
+        }
+        // the filigree: ruyi cloud scrolls of twisted gold wire between the petals
+        if (fine) {
+          c.strokeStyle = metalGrad(c, -rx * 1.6, -ry * 1.6, rx * 1.6, ry * 1.6, METAL.gold); c.lineWidth = Math.max(0.4, R * 0.03); c.lineCap = 'round';
+          for (let k = 0; k < n; k++) {
+            const a = ((k + 0.5) / n) * TAU, x = Math.cos(a) * rx * 1.55, y = Math.sin(a) * ry * 1.55, s = R * 0.09;
+            c.save(); c.translate(x, y); c.rotate(a + Math.PI / 2);
+            c.beginPath(); c.arc(-s * 0.55, 0, s * 0.5, Math.PI * 0.1, Math.PI * 1.9); c.stroke(); c.beginPath(); c.arc(s * 0.55, 0, s * 0.5, Math.PI * 1.1, Math.PI * 0.9, true); c.stroke();
+            c.restore();
+          }
+          for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) { const x = Math.cos(a) * rx * 1.82, y = Math.sin(a) * ry * 1.82; c.fillStyle = lxRadial(c, x - R * 0.02, y - R * 0.02, R * 0.07, ['#ffc0b0', '#e0503a', '#7a1408']); c.beginPath(); c.arc(x, y, R * 0.065, 0, TAU); c.fill(); } // four beads of coral at the cardinal points
+        }
+        // the gold bezel with its ring of seed pearls
+        c.fillStyle = metalGrad(c, -rx * 1.2, -ry * 1.2, rx * 1.2, ry * 1.2, METAL.gold); c.beginPath(); c.ellipse(0, 0, rx * 1.22, ry * 1.22, 0, 0, TAU); c.fill();
+        c.strokeStyle = '#4a2f03'; c.lineWidth = Math.max(0.4, R * 0.02); c.stroke();
+        if (fine) { const m = 22; for (let k = 0; k < m; k++) { const a = (k / m) * TAU, x = Math.cos(a) * rx * 1.11, y = Math.sin(a) * ry * 1.12, q = R * 0.062; c.fillStyle = lxRadial(c, x - q * 0.3, y - q * 0.3, q, ['#ffffff', '#f2ece2', '#a89a88']); c.beginPath(); c.arc(x, y, q, 0, TAU); c.fill(); } }
+        c.strokeStyle = metalGrad(c, -rx, -ry, rx, ry, METAL.gold); c.lineWidth = Math.max(0.6, R * 0.07); c.beginPath(); c.ellipse(0, 0, rx * 1.03, ry * 1.03, 0, 0, TAU); c.stroke();
+        void rnd;
+      }
+      function lxStar(c, rx, ry, gw, a) { // the six-rayed star that floats on a star sapphire: needles of rutile catching the light
+        c.save(); c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, TAU); c.clip();
+        const cx = -rx * 0.18, cy = -ry * 0.22;
+        c.globalCompositeOperation = 'lighter';
+        for (let k = 0; k < 3; k++) {
+          const an = (k / 3) * Math.PI + 0.2;
+          const g = c.createLinearGradient(cx - Math.cos(an) * rx, cy - Math.sin(an) * rx, cx + Math.cos(an) * rx, cy + Math.sin(an) * rx);
+          g.addColorStop(0, 'rgba(230, 240, 255, 0)'); g.addColorStop(0.5, `rgba(235, 245, 255, ${a})`); g.addColorStop(1, 'rgba(230, 240, 255, 0)');
+          c.strokeStyle = g; c.lineWidth = Math.max(0.6, Math.max(rx, ry) * 0.06); c.lineCap = 'round';
+          c.beginPath(); c.moveTo(cx - Math.cos(an) * rx * 1.1, cy - Math.sin(an) * ry * 1.1); c.lineTo(cx + Math.cos(an) * rx * 1.1, cy + Math.sin(an) * ry * 1.1); c.stroke();
+        }
+        const h = c.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry) * 0.35); h.addColorStop(0, `rgba(255, 255, 255, ${a})`); h.addColorStop(1, 'rgba(255, 255, 255, 0)'); c.fillStyle = h; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        c.restore();
+        void gw;
+      }
+      function lxDeepCab(c, rx, ry, g, gw, rnd, fire) { // a cabochon with depth: the colour deepens to the rim, the light pools on the far side, silk shimmers inside
+        gkCab(c, rx, ry, g, gw, rnd, { translucent: true });
+        c.save(); c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, TAU); c.clip();
+        const gl = c.createRadialGradient(rx * 0.3, ry * 0.35, 0, rx * 0.3, ry * 0.35, Math.max(rx, ry) * 0.8); gl.addColorStop(0, fire); gl.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.globalCompositeOperation = 'lighter'; c.fillStyle = gl; c.fillRect(-rx, -ry, rx * 2, ry * 2); c.globalCompositeOperation = 'source-over';
+        if (gw >= 18) { c.strokeStyle = 'rgba(255, 255, 255, 0.08)'; c.lineWidth = Math.max(0.3, rx * 0.01); for (let k = 0; k < 18; k++) { const a = [0, Math.PI / 3, Math.PI * 2 / 3][k % 3], x = (rnd() - 0.5) * rx * 1.4, y = (rnd() - 0.5) * ry * 1.4, l = rx * (0.2 + rnd() * 0.3); c.beginPath(); c.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); } } // the silk: fine needles at sixty degrees
+        const rim = c.createRadialGradient(0, 0, Math.max(rx, ry) * 0.6, 0, 0, Math.max(rx, ry)); rim.addColorStop(0, 'rgba(0, 0, 0, 0)'); rim.addColorStop(1, 'rgba(0, 0, 20, 0.35)'); c.fillStyle = rim; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+        c.restore();
+      }
+      // the imperial jadeite: a bi disc carved all over with the « rice-grain » pattern (little raised spirals in rows), rimmed in gold, on a red silk cord with a knot, a bead and a tassel
+      function lxBi(c, R, g, gw, rnd) {
+        const [L, M, D] = g.c;
+        c.strokeStyle = '#a01818'; c.lineWidth = Math.max(0.8, R * 0.045); c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-R * 0.14, -R * 1.42); c.quadraticCurveTo(0, -R * 1.15, 0, -R * 0.86); c.moveTo(R * 0.14, -R * 1.42); c.quadraticCurveTo(0, -R * 1.15, 0, -R * 0.86); c.stroke();
+        if (gw >= 14) { // a knot of red silk (pan chang), and a bead of gold
+          c.strokeStyle = '#c42020'; c.lineWidth = Math.max(0.6, R * 0.03);
+          c.save(); c.translate(0, -R * 1.02); c.rotate(Math.PI / 4); c.strokeRect(-R * 0.07, -R * 0.07, R * 0.14, R * 0.14); c.beginPath(); c.moveTo(-R * 0.07, 0); c.lineTo(R * 0.07, 0); c.moveTo(0, -R * 0.07); c.lineTo(0, R * 0.07); c.stroke(); c.restore();
+          for (const d of [-1, 1]) { c.beginPath(); c.arc(d * R * 0.12, -R * 1.02, R * 0.05, 0, TAU); c.stroke(); }
+        }
+        c.fillStyle = lxRadial(c, -R * 0.02, -R * 0.9, R * 0.06, ['#fff6c8', '#e8b83a', '#7a5206']); c.beginPath(); c.arc(0, -R * 0.89, R * 0.05, 0, TAU); c.fill();
+        const S = new Path2D(); S.arc(0, 0, R * 0.85, 0, TAU); S.arc(0, 0, R * 0.27, 0, TAU, true);
+        c.fillStyle = 'rgba(0, 0, 0, 0.32)'; c.save(); c.translate(R * 0.06, R * 0.1); c.fill(S); c.restore();
+        c.fillStyle = gkRad(c, 0, 0, R * 0.9, [L, M, M, D], -0.3, -0.35); c.fill(S);
+        c.save(); c.clip(S);
+        gkTexture(c, 'jade', R * 0.85, R * 0.85, rnd, gw, g.c);
+        const gl = c.createRadialGradient(R * 0.3, R * 0.38, 0, R * 0.3, R * 0.38, R * 0.75); gl.addColorStop(0, gkHexA(L, 0.65)); gl.addColorStop(1, gkHexA(L, 0)); c.fillStyle = gl; c.fillRect(-R, -R, R * 2, R * 2); // the light through the stone
+        if (gw >= 18) { // the rice grains: rows of little raised spirals, each lit on one side and shadowed on the other
+          const rows = 4, s = R * 0.055;
+          for (let row = 0; row < rows; row++) {
+            const rr = R * (0.36 + row * 0.12), n = Math.round(TAU * rr / (s * 2.6));
+            for (let k = 0; k < n; k++) {
+              const a = (k / n) * TAU + row * 0.4, x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+              c.fillStyle = gkHexA(D, 0.45); c.beginPath(); c.arc(x + s * 0.22, y + s * 0.3, s, 0, TAU); c.fill();
+              c.fillStyle = gkRad(c, x, y, s, [L, M, M], -0.4, -0.4); c.beginPath(); c.arc(x, y, s, 0, TAU); c.fill();
+              c.strokeStyle = gkHexA(D, 0.55); c.lineWidth = Math.max(0.3, s * 0.18); c.beginPath(); c.arc(x, y, s * 0.55, 0.5, 5.2); c.stroke(); // the spiral
+              c.fillStyle = 'rgba(255, 255, 255, 0.55)'; c.beginPath(); c.arc(x - s * 0.35, y - s * 0.35, s * 0.22, 0, TAU); c.fill();
+            }
+          }
+          c.strokeStyle = gkHexA(D, 0.5); c.lineWidth = Math.max(0.4, R * 0.02);
+          c.beginPath(); c.arc(0, 0, R * 0.8, 0, TAU); c.stroke(); c.beginPath(); c.arc(0, 0, R * 0.31, 0, TAU); c.stroke();
+        }
+        const rim = c.createRadialGradient(0, 0, R * 0.5, 0, 0, R * 0.88); rim.addColorStop(0, 'rgba(0, 0, 0, 0)'); rim.addColorStop(1, 'rgba(0, 30, 10, 0.35)'); c.fillStyle = rim; c.fillRect(-R, -R, R * 2, R * 2);
+        c.fillStyle = 'rgba(255, 255, 255, 0.75)'; c.save(); c.translate(-R * 0.42, -R * 0.5); c.rotate(-0.7); c.beginPath(); c.ellipse(0, 0, R * 0.22, R * 0.07, 0, 0, TAU); c.fill(); c.restore();
+        c.restore();
+        // a rim of gold round the outer edge and the hole, as on the jades mounted for the Qianlong emperor
+        c.strokeStyle = metalGrad(c, -R, -R, R, R, METAL.gold); c.lineWidth = Math.max(0.8, R * 0.045);
+        c.beginPath(); c.arc(0, 0, R * 0.86, 0, TAU); c.stroke(); c.beginPath(); c.arc(0, 0, R * 0.26, 0, TAU); c.stroke();
+        if (gw >= 16) { c.fillStyle = '#fff2b0'; for (let k = 0; k < 36; k++) { const a = (k / 36) * TAU; c.beginPath(); c.arc(Math.cos(a) * R * 0.86, Math.sin(a) * R * 0.86, Math.max(0.35, R * 0.012), 0, TAU); c.fill(); } }
+        // the tassel below: a gold cap, a jade bead, a long skirt of red silk threads
+        c.strokeStyle = '#a01818'; c.lineWidth = Math.max(0.8, R * 0.045); c.beginPath(); c.moveTo(0, R * 0.88); c.lineTo(0, R * 1.02); c.stroke();
+        c.fillStyle = gkRad(c, 0, R * 1.04, R * 0.07, [L, M, D], -0.3, -0.3); c.beginPath(); c.arc(0, R * 1.05, R * 0.065, 0, TAU); c.fill();
+        c.fillStyle = gkLin(c, -R * 0.08, 0, R * 0.08, 0, GK_GOLD); c.fillRect(-R * 0.07, R * 1.11, R * 0.14, R * 0.05);
+        c.fillStyle = gkLin(c, 0, R * 1.16, 0, R * 1.5, ['#e03030', '#a01010', '#600808']);
+        c.beginPath(); c.moveTo(-R * 0.06, R * 1.16); c.lineTo(R * 0.06, R * 1.16); c.lineTo(R * 0.13, R * 1.52); c.lineTo(-R * 0.13, R * 1.52); c.closePath(); c.fill();
+        if (gw >= 16) { c.strokeStyle = 'rgba(80, 0, 0, 0.5)'; c.lineWidth = Math.max(0.3, R * 0.008); for (let k = -4; k <= 4; k++) { c.beginPath(); c.moveTo(k * R * 0.012, R * 1.17); c.lineTo(k * R * 0.03, R * 1.51); c.stroke(); } }
+        c.lineCap = 'butt';
+        if (gw >= 22) { gkGlint(c, -R * 0.42, -R * 0.48, gw * 0.09); gkGlint(c, R * 0.6, R * 0.55, gw * 0.06); }
+      }
+      function lxGem(c, value, w, tilt) {
+        const g = gemFor(value);
+        if (g.cut !== 'bezel' && g.cut !== 'carved') return false;
+        const gw = w * g.size * GEM_SCALE, r = gw * 0.46, ky = 0.62 + 0.38 * tilt;
+        const rnd = gkRand(Math.round(value) * 7 + 13);
+        c.save(); c.lineJoin = 'round'; c.scale(1, ky);
+        if (g.cut === 'carved') lxBi(c, r * 0.95, g, gw, rnd);
+        else {
+          const sapphire = /sapphire/i.test(g.name);
+          const rx = r * 0.66, ry = r * 0.54;
+          lxQingSetting(c, rx, ry, gw, rnd, sapphire ? 'kingfisher' : 'gold');
+          lxDeepCab(c, rx, ry, g, gw, rnd, sapphire ? 'rgba(90, 140, 255, 0.35)' : 'rgba(255, 60, 80, 0.45)');
+          if (sapphire && gw >= 12) lxStar(c, rx, ry, gw, 0.55);
+          if (gw >= 20) { gemGlint(c, -rx * 0.45, -ry * 0.5, gw * 0.1); gemGlint(c, rx * 1.4, -ry * 0.9, gw * 0.05); }
+        }
+        c.restore();
+        return true;
+      }
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
     })();
