@@ -2797,6 +2797,7 @@
       function jewelName(v) { return JEWEL_NAMES[jewelVariant(v)]; }
 
       function artJewel(c, p, w, tilt, value) {
+        if (typeof lxJewel === 'function' && lxJewel(c, p, w, tilt, value)) return;
         p = p || COIN_STYLES.gold;
         const SM = (m) => (p !== COIN_STYLES.gold && p.face ? { face: p.face, edge: p.edge, ring: p.ring } : m); // the chosen metal
         const k = jewelVariant(value);
@@ -9341,6 +9342,302 @@
           lxDeepCab(c, rx, ry, g, gw, rnd, sapphire ? 'rgba(90, 140, 255, 0.35)' : 'rgba(255, 60, 80, 0.45)');
           if (sapphire && gw >= 12) lxStar(c, rx, ry, gw, 0.55);
           if (gw >= 20) { gemGlint(c, -rx * 0.45, -ry * 0.5, gw * 0.1); gemGlint(c, rx * 1.4, -ry * 0.9, gw * 0.05); }
+        }
+        c.restore();
+        return true;
+      }
+      // ===== The jewels, drawn with the care of the great spinel of the Tsars: precious metal that catches the light, pearls with their orient, polished stones with depth, granulation, filigree and silk =====
+      function jwGoldA() { return ['#fff8d2', '#f7d35c', '#c99220', '#6e4504']; }
+      function jwSilverA() { return ['#ffffff', '#dfe5ee', '#9aa6b6', '#4a5566']; }
+      function jwFace(p, own) { return (p && p.face && p !== COIN_STYLES.gold) ? [p.face[0], p.face[1], p.face[2], p.edge || p.face[2]] : own; }
+      function jwMetal(c, x0, y0, x1, y1, f) { // polished metal: two bands of light, as on a curved surface
+        const g = c.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, f[1]); g.addColorStop(0.22, f[0]); g.addColorStop(0.42, f[1]); g.addColorStop(0.62, f[2]); g.addColorStop(0.8, f[1]); g.addColorStop(1, f[3]);
+        return g;
+      }
+      function jwEll(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.max(0.01, rx), Math.max(0.01, ry), rot || 0, 0, TAU); }
+      function jwGran(c, x, y, r, f) { // one granule of gold
+        if (r < 0.35) { c.fillStyle = f[1]; jwEll(c, x, y, r, r); c.fill(); return; }
+        const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
+        g.addColorStop(0, f[0]); g.addColorStop(0.45, f[1]); g.addColorStop(1, f[3]);
+        c.fillStyle = g; jwEll(c, x, y, r, r); c.fill();
+      }
+      function jwGlint(c, x, y, s) { if (s < 2) return; c.save(); c.fillStyle = 'rgba(255, 255, 255, 0.95)'; c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x, y, x + s * 0.28, y); c.quadraticCurveTo(x, y, x, y + s); c.quadraticCurveTo(x, y, x - s * 0.28, y); c.quadraticCurveTo(x, y, x, y - s); c.fill(); c.beginPath(); c.moveTo(x - s * 0.6, y); c.quadraticCurveTo(x, y, x, y - s * 0.2); c.quadraticCurveTo(x, y, x + s * 0.6, y); c.quadraticCurveTo(x, y, x, y + s * 0.2); c.quadraticCurveTo(x, y, x - s * 0.6, y); c.fill(); c.restore(); }
+      function jwPearl(c, x, y, r, rnd, tone) { // a pearl and its orient: a soft window of light, a rosy overtone, the green of the shadow side, light thrown back from below
+        const T = tone || ['#fffdf8', '#f3ebdd', '#cbbfae', '#8d8273'];
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; jwEll(c, x + r * 0.14, y + r * 0.2, r, r * 0.92); c.fill();
+        const g = c.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.05, x, y, r);
+        g.addColorStop(0, T[0]); g.addColorStop(0.4, T[1]); g.addColorStop(0.85, T[2]); g.addColorStop(1, T[3]);
+        c.fillStyle = g; jwEll(c, x, y, r, r); c.fill();
+        if (r < 1.6) return;
+        const pk = c.createRadialGradient(x + r * 0.35, y + r * 0.3, 0, x + r * 0.35, y + r * 0.3, r * 0.8);
+        pk.addColorStop(0, 'rgba(255, 175, 190, 0.32)'); pk.addColorStop(1, 'rgba(255, 175, 190, 0)');
+        c.fillStyle = pk; jwEll(c, x, y, r, r); c.fill();
+        const gr = c.createRadialGradient(x - r * 0.7, y + r * 0.2, 0, x - r * 0.7, y + r * 0.2, r * 0.7);
+        gr.addColorStop(0, 'rgba(170, 225, 205, 0.25)'); gr.addColorStop(1, 'rgba(170, 225, 205, 0)');
+        c.fillStyle = gr; jwEll(c, x, y, r, r); c.fill();
+        c.strokeStyle = 'rgba(255, 250, 240, 0.55)'; c.lineWidth = r * 0.12; c.beginPath(); c.arc(x, y, r * 0.8, Math.PI * 0.2, Math.PI * 0.75); c.stroke();
+        c.fillStyle = 'rgba(255, 255, 255, 0.95)'; jwEll(c, x - r * 0.33, y - r * 0.38, r * 0.26, r * 0.15, -0.6); c.fill();
+        if (r > 4) { c.fillStyle = 'rgba(255, 255, 255, 0.5)'; jwEll(c, x + r * 0.05, y - r * 0.55, r * 0.12, r * 0.06, -0.2); c.fill(); }
+      }
+      function jwBead(c, x, y, rx, ry, cols, tex) { // a polished bead: depth, a window of light, the glow of light passing through
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; jwEll(c, x + rx * 0.12, y + ry * 0.18, rx, ry); c.fill();
+        const g = c.createRadialGradient(x - rx * 0.3, y - ry * 0.35, Math.min(rx, ry) * 0.05, x, y, Math.max(rx, ry));
+        g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(0.85, cols[2]); g.addColorStop(1, cols[3] || cols[2]);
+        c.fillStyle = g; jwEll(c, x, y, rx, ry); c.fill();
+        if (tex && rx > 3) { c.save(); jwEll(c, x, y, rx, ry); c.clip(); tex(); c.restore(); }
+        if (rx < 1.6) return;
+        if (cols[4]) { const k = c.createRadialGradient(x + rx * 0.35, y + ry * 0.4, 0, x + rx * 0.35, y + ry * 0.4, rx * 0.7); k.addColorStop(0, cols[4]); k.addColorStop(1, gkHexA(cols[2], 0)); c.fillStyle = k; jwEll(c, x, y, rx, ry); c.fill(); }
+        c.fillStyle = 'rgba(255, 255, 255, 0.85)'; jwEll(c, x - rx * 0.36, y - ry * 0.42, rx * 0.28, ry * 0.15, -0.6); c.fill();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.35)'; c.lineWidth = Math.min(rx, ry) * 0.08; c.beginPath(); c.ellipse(x, y, rx * 0.8, ry * 0.8, 0, Math.PI * 0.15, Math.PI * 0.7); c.stroke();
+      }
+      function jwTone(b, L, M, D) { return b > 0.72 ? '#ffffff' : b > 0.3 ? L : b > -0.1 ? M : b > -0.5 ? D : lxMixJ(D, '#100810', 0.5); }
+      function lxMixJ(a, b, t) { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16); const ch = (s) => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t); return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`; }
+      function jwFacet(c, x, y, rx, ry, cols, rnd, fire) { // a faceted stone: bezel and star facets around a table that shows the pavilion below
+        const [L, M, D] = cols, n = rx > 6 ? 12 : 8;
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; jwEll(c, x + rx * 0.08, y + ry * 0.12, rx, ry); c.fill();
+        const G = [], T = [];
+        for (let k = 0; k < n; k++) { const a = (k / n) * TAU - Math.PI / 2; G.push([x + Math.cos(a) * rx, y + Math.sin(a) * ry]); const b = a + Math.PI / n; T.push([x + Math.cos(b) * rx * 0.56, y + Math.sin(b) * ry * 0.56]); }
+        const LA = Math.atan2(-0.78, -0.62);
+        const tri = (A, B, C, b) => { c.fillStyle = jwTone(b, L, M, D); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.lineTo(C[0], C[1]); c.closePath(); c.fill(); };
+        for (let k = 0; k < n; k++) {
+          const k1 = (k + 1) % n, km = (k + n - 1) % n;
+          const a = ((k + 0.5) / n) * TAU - Math.PI / 2;
+          const v = Math.cos(a - LA);
+          tri(G[k], G[k1], T[k], v * 0.7 + (rnd() - 0.5) * 0.9 - 0.1);
+          tri(T[km], G[k], T[k], -v * 0.5 + (rnd() - 0.5) * 1.0);
+        }
+        const tg = c.createRadialGradient(x - rx * 0.15, y - ry * 0.15, 0, x, y, rx * 0.6);
+        tg.addColorStop(0, M); tg.addColorStop(1, D);
+        c.fillStyle = tg; c.beginPath(); T.forEach((P, i) => (i ? c.lineTo(P[0], P[1]) : c.moveTo(P[0], P[1]))); c.closePath(); c.fill();
+        if (rx > 4) { // the pavilion seen through the table
+          for (let k = 0; k < n; k += 2) { const P = T[k], Q = T[(k + 1) % n]; c.fillStyle = (k / 2) % 2 ? gkHexA(L, 0.55) : 'rgba(0, 0, 0, 0.25)'; c.beginPath(); c.moveTo(x, y); c.lineTo(P[0], P[1]); c.lineTo(Q[0], Q[1]); c.closePath(); c.fill(); }
+          c.strokeStyle = 'rgba(255, 255, 255, 0.35)'; c.lineWidth = Math.max(0.3, rx * 0.02);
+          c.beginPath(); T.forEach((P, i) => (i ? c.lineTo(P[0], P[1]) : c.moveTo(P[0], P[1]))); c.closePath(); c.stroke();
+          c.fillStyle = 'rgba(255, 255, 255, 0.8)'; c.beginPath(); c.moveTo(T[n - 2][0], T[n - 2][1]); c.lineTo(T[n - 1][0], T[n - 1][1]); c.lineTo(x - rx * 0.12, y - ry * 0.1); c.closePath(); c.fill();
+        }
+        if (fire !== false && rx > 5) { const F = ['#ff5a6a', '#ffd23a', '#6aff9a', '#5ab8ff', '#ffffff']; for (let i = 0; i < 7; i++) { const a = rnd() * TAU, d = Math.sqrt(rnd()) * 0.85; c.fillStyle = F[i % 5]; jwEll(c, x + Math.cos(a) * rx * d, y + Math.sin(a) * ry * d, rx * 0.035, rx * 0.035); c.fill(); } }
+        c.strokeStyle = gkHexA(D, 0.9); c.lineWidth = Math.max(0.3, rx * 0.025); jwEll(c, x, y, rx, ry); c.stroke();
+        if (rx > 7) jwGlint(c, x - rx * 0.4, y - ry * 0.45, rx * 0.45);
+      }
+      function jwCollet(c, x, y, rx, ry, f, gran) { // a gold collet, its rim beaded with granules
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; jwEll(c, x + rx * 0.08, y + ry * 0.12, rx * 1.2, ry * 1.2); c.fill();
+        c.fillStyle = jwMetal(c, x - rx * 1.2, y - ry * 1.2, x + rx * 1.2, y + ry * 1.2, f); jwEll(c, x, y, rx * 1.2, ry * 1.2); c.fill();
+        c.strokeStyle = gkHexA(f[3].length === 7 ? f[3] : '#6e4504', 0.7); c.lineWidth = Math.max(0.3, rx * 0.04); jwEll(c, x, y, rx * 1.03, ry * 1.03); c.stroke();
+        if (gran && rx > 5) { const n = Math.max(10, Math.round(rx * 1.4)); for (let i = 0; i < n; i++) { const a = (i / n) * TAU; jwGran(c, x + Math.cos(a) * rx * 1.12, y + Math.sin(a) * ry * 1.12, rx * 0.065, f); } }
+      }
+      function jwClaws(c, x, y, rx, ry, f, n) {
+        for (let i = 0; i < (n || 4); i++) { const a = (i / (n || 4)) * TAU + Math.PI / 4; const px = x + Math.cos(a) * rx * 0.95, py = y + Math.sin(a) * ry * 0.95; c.fillStyle = jwMetal(c, px - rx * 0.15, py - rx * 0.15, px + rx * 0.15, py + rx * 0.15, f); jwEll(c, px, py, rx * 0.14, rx * 0.11, a); c.fill(); }
+      }
+      function jwTwist(c, P, w, f) { // a twisted wire of gold (or silver) along a path of points
+        if (P.length < 2) return;
+        const path = () => { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); };
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        c.strokeStyle = f[3]; c.lineWidth = w; path(); c.stroke();
+        c.strokeStyle = f[1]; c.lineWidth = w * 0.72; path(); c.stroke();
+        if (w < 1.4) return;
+        c.strokeStyle = f[0]; c.lineWidth = Math.max(0.35, w * 0.22);
+        let acc = 0; const step = w * 0.75;
+        for (let i = 1; i < P.length; i++) {
+          const dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          for (let s = acc; s < L; s += step) { const x = P[i - 1][0] + ux * s, y = P[i - 1][1] + uy * s; c.beginPath(); c.moveTo(x - uy * w * 0.3 - ux * w * 0.2, y + ux * w * 0.3 - uy * w * 0.2); c.lineTo(x + uy * w * 0.3 + ux * w * 0.2, y - ux * w * 0.3 + uy * w * 0.2); c.stroke(); }
+          acc = (acc + step - (L % step)) % step;
+        }
+      }
+      function jwCurve(x0, y0, cx, cy, x1, y1, n) { const P = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; P.push([u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]); } return P; }
+      function jwCord(c, P, w, col) { // a silk cord, its strands catching the light
+        const path = () => { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); };
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        c.strokeStyle = lxMixJ(col, '#000000', 0.45); c.lineWidth = w; path(); c.stroke();
+        c.strokeStyle = col; c.lineWidth = w * 0.65; path(); c.stroke();
+        if (w > 1.5) { c.setLineDash([w * 0.5, w * 0.7]); c.strokeStyle = lxMixJ(col, '#ffffff', 0.45); c.lineWidth = w * 0.25; path(); c.stroke(); c.setLineDash([]); }
+      }
+      function jwTassel(c, x, y, len, w, col, f) { // a gold cap and a silk tassel
+        const n = Math.max(5, Math.round(w * 3));
+        for (let i = 0; i < n; i++) { const dx = ((i / (n - 1)) - 0.5) * w * 1.6; c.strokeStyle = i % 3 === 0 ? lxMixJ(col, '#ffffff', 0.3) : i % 3 === 1 ? col : lxMixJ(col, '#000000', 0.35); c.lineWidth = Math.max(0.35, w * 0.16); c.beginPath(); c.moveTo(x + dx * 0.35, y); c.quadraticCurveTo(x + dx * 0.8, y + len * 0.5, x + dx, y + len); c.stroke(); }
+        c.fillStyle = jwMetal(c, x - w, y - w, x + w, y + w, f); jwEll(c, x, y, w * 0.55, w * 0.42); c.fill();
+        c.strokeStyle = col; c.lineWidth = Math.max(0.4, w * 0.18); c.beginPath(); c.moveTo(x - w * 0.42, y + w * 0.5); c.lineTo(x + w * 0.42, y + w * 0.5); c.stroke();
+      }
+      function jwChainLink(c, x, y, a, lw, lh, face, f) { // one link of a chain: face-on as a ring, edge-on as a bar
+        c.save(); c.translate(x, y); c.rotate(a);
+        if (face) {
+          c.strokeStyle = f[3]; c.lineWidth = lh * 0.42; jwEll(c, 0, 0, lw * 0.5, lh * 0.5); c.stroke();
+          c.strokeStyle = jwMetal(c, -lw * 0.5, -lh * 0.5, lw * 0.5, lh * 0.5, f); c.lineWidth = lh * 0.3; c.stroke();
+          if (lw > 3) { c.strokeStyle = 'rgba(255, 255, 240, 0.85)'; c.lineWidth = lh * 0.09; c.beginPath(); c.ellipse(0, 0, lw * 0.5, lh * 0.5, 0, Math.PI * 1.1, Math.PI * 1.55); c.stroke(); }
+        } else {
+          const g = c.createLinearGradient(0, -lh * 0.22, 0, lh * 0.22); g.addColorStop(0, f[0]); g.addColorStop(0.45, f[1]); g.addColorStop(1, f[3]);
+          c.fillStyle = g; c.beginPath(); c.roundRect(-lw * 0.6, -lh * 0.26, lw * 1.2, lh * 0.52, lh * 0.26); c.fill(); c.strokeStyle = f[3]; c.lineWidth = Math.max(0.3, lh * 0.06); c.stroke();
+        }
+        c.restore();
+      }
+      function jwBell(c, x, y, r, f, fine) { // a little bell (ghungroo): a sphere of metal, a slit, a loop
+        c.strokeStyle = f[2]; c.lineWidth = Math.max(0.4, r * 0.25); c.beginPath(); c.arc(x, y - r * 1.05, r * 0.3, 0, TAU); c.stroke();
+        const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
+        g.addColorStop(0, f[0]); g.addColorStop(0.4, f[1]); g.addColorStop(0.85, f[2]); g.addColorStop(1, f[3]);
+        c.fillStyle = g; jwEll(c, x, y, r, r); c.fill();
+        if (fine && r > 1.6) {
+          c.strokeStyle = 'rgba(20, 15, 10, 0.85)'; c.lineWidth = Math.max(0.35, r * 0.16); c.beginPath(); c.moveTo(x - r * 0.55, y + r * 0.35); c.quadraticCurveTo(x, y + r * 0.55, x + r * 0.55, y + r * 0.35); c.stroke();
+          c.strokeStyle = 'rgba(0, 0, 0, 0.25)'; c.lineWidth = Math.max(0.3, r * 0.07); c.beginPath(); c.moveTo(x - r, y); c.quadraticCurveTo(x, y - r * 0.25, x + r, y); c.stroke();
+          c.fillStyle = 'rgba(255, 255, 255, 0.9)'; jwEll(c, x - r * 0.38, y - r * 0.42, r * 0.22, r * 0.13, -0.6); c.fill();
+        }
+      }
+      function jwPetal(c, len, wid) { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(wid, -len * 0.2, wid * 0.9, -len * 0.85, 0, -len); c.bezierCurveTo(-wid * 0.9, -len * 0.85, -wid, -len * 0.2, 0, 0); c.closePath(); }
+      // ===== Emperor: the jewels of the Qing court =====
+      function lxJewel(c, p, w, tilt, value) {
+        const k = jewelVariant(value);
+        if (![3, 4, 5, 6, 7, 8].includes(k)) return false;
+        const R = w * 0.27, t = 0.35 + 0.65 * tilt, fine = w >= 18, big = w >= 60;
+        const F = jwFace(p, jwGoldA()), rnd = gkRand(value * 7919 + 13);
+        const JADE = ['#f4fff0', '#9fe3b2', '#2f9a5c', '#0d5a32'];
+        c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+        switch (k) {
+          case 3: { // a bangle of imperial jadeite, translucent and veined, bound with a band of gold
+            const ty = Math.max(0.42, t); c.scale(1, ty);
+            const ro = R * 0.92, ri = R * 0.64;
+            const ring = new Path2D(); ring.ellipse(0, 0, ro, ro, 0, 0, TAU); ring.moveTo(ri, 0); ring.ellipse(0, 0, ri, ri, 0, 0, TAU, true);
+            c.fillStyle = 'rgba(0, 0, 0, 0.32)'; c.save(); c.translate(R * 0.06, R * 0.1); c.fill(ring, 'evenodd'); c.restore();
+            c.fillStyle = gkLin(c, -ro, -ro, ro, ro, ['#dcf8d6', '#7fd89a', '#2a9a58', '#0f6236', '#0a4426']); c.fill(ring, 'evenodd');
+            c.save(); c.clip(ring, 'evenodd');
+            const gl = c.createRadialGradient(ro * 0.45, ro * 0.5, 0, ro * 0.45, ro * 0.5, ro * 0.7); gl.addColorStop(0, 'rgba(210, 255, 200, 0.6)'); gl.addColorStop(1, 'rgba(210, 255, 200, 0)'); c.fillStyle = gl; c.fillRect(-ro, -ro, ro * 2, ro * 2);
+            if (fine) {
+              for (let i = 0; i < 5; i++) { const a = rnd() * TAU, r0 = (ri + ro) / 2; c.strokeStyle = i % 2 ? 'rgba(8, 90, 40, 0.55)' : 'rgba(235, 255, 235, 0.35)'; c.lineWidth = R * (0.03 + rnd() * 0.05); c.beginPath(); c.arc(0, 0, r0 + (rnd() - 0.5) * (ro - ri) * 0.6, a, a + 0.5 + rnd() * 0.9); c.stroke(); }
+              for (let i = 0; i < 6; i++) { const a = rnd() * TAU, d = ri + (ro - ri) * rnd(); c.fillStyle = 'rgba(20, 140, 70, 0.45)'; jwEll(c, Math.cos(a) * d, Math.sin(a) * d, R * 0.07, R * 0.04, a); c.fill(); }
+            }
+            c.restore();
+            c.strokeStyle = 'rgba(5, 40, 20, 0.55)'; c.lineWidth = R * 0.05; c.beginPath(); c.arc(0, 0, ri, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+            c.strokeStyle = 'rgba(255, 255, 255, 0.85)'; c.lineWidth = R * 0.07; c.beginPath(); c.arc(0, 0, ro * 0.93, Math.PI * 1.08, Math.PI * 1.45); c.stroke();
+            c.strokeStyle = 'rgba(255, 255, 255, 0.4)'; c.lineWidth = R * 0.04; c.beginPath(); c.arc(0, 0, ri * 1.06, Math.PI * 0.15, Math.PI * 0.55); c.stroke();
+            // the gold band, chased with a ruyi cloud, set with a pearl
+            c.save(); c.rotate(0.35); c.translate((ro + ri) / 2, 0);
+            const bw = R * 0.2, bh = (ro - ri) * 1.25;
+            c.fillStyle = jwMetal(c, -bw, -bh, bw, bh, F); c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, bw * 0.3); c.fill();
+            if (fine) { c.strokeStyle = F[3]; c.lineWidth = Math.max(0.3, R * 0.02); c.beginPath(); c.moveTo(-bw * 0.32, -bh * 0.42); c.lineTo(-bw * 0.32, bh * 0.42); c.moveTo(bw * 0.32, -bh * 0.42); c.lineTo(bw * 0.32, bh * 0.42); c.stroke(); jwPearl(c, 0, 0, bw * 0.28, rnd); }
+            c.restore();
+            break;
+          }
+          case 4: { // a buyao: a gold hairpin with a flower of kingfisher feathers and pendants of pearls, coral and jade that sway as you walk
+            jwTwist(c, jwCurve(-R * 0.98, R * 0.8 * t, -R * 0.3, R * 0.15 * t, R * 0.3, -R * 0.28 * t, 12), Math.max(0.8, R * 0.1), F);
+            const hx = R * 0.4, hy = -R * 0.36 * t;
+            const drops = [[-0.32, 0.62, 'pearl'], [0.02, 0.86, 'coral'], [0.36, 0.6, 'jade']];
+            drops.forEach(([dx, len, kind]) => {
+              const x1 = hx + dx * R, y1 = hy + len * R;
+              if (fine) { const n = 7; for (let i = 1; i < n; i++) { const s = i / n; jwGran(c, hx + dx * R * s * 0.9, hy + R * 0.12 + (y1 - hy - R * 0.12) * s, Math.max(0.4, R * 0.028), F); } }
+              else { c.strokeStyle = F[2]; c.lineWidth = Math.max(0.4, R * 0.03); c.beginPath(); c.moveTo(hx, hy); c.lineTo(x1, y1); c.stroke(); }
+              if (fine) jwPearl(c, hx + dx * R * 0.5, hy + R * 0.12 + (y1 - hy) * 0.45, R * 0.05, rnd);
+              if (kind === 'pearl') jwPearl(c, x1, y1 + R * 0.06, R * 0.1, rnd);
+              else if (kind === 'coral') jwBead(c, x1, y1 + R * 0.06, R * 0.09, R * 0.09, ['#ffb0a0', '#e8463a', '#a01818', '#600a0a', 'rgba(255, 140, 120, 0.4)']);
+              else { c.save(); c.translate(x1, y1 + R * 0.02); c.beginPath(); c.moveTo(0, -R * 0.04); c.bezierCurveTo(R * 0.13, R * 0.08, R * 0.08, R * 0.2, 0, R * 0.2); c.bezierCurveTo(-R * 0.08, R * 0.2, -R * 0.13, R * 0.08, 0, -R * 0.04); c.fillStyle = gkRad(c, -R * 0.03, R * 0.06, R * 0.18, JADE); c.fill(); c.fillStyle = 'rgba(255,255,255,0.8)'; jwEll(c, -R * 0.03, R * 0.07, R * 0.025, R * 0.045, -0.3); c.fill(); c.restore(); }
+            });
+            // the flower: five petals of kingfisher feathers in gold filigree, a pearl at the heart
+            c.save(); c.translate(hx, hy);
+            for (let i = 0; i < 5; i++) {
+              c.save(); c.rotate((i / 5) * TAU + 0.3);
+              jwPetal(c, R * 0.36, R * 0.18);
+              const g = c.createLinearGradient(0, 0, 0, -R * 0.36); g.addColorStop(0, '#0a2c7a'); g.addColorStop(0.45, '#1c74d0'); g.addColorStop(0.8, '#3ec8f0'); g.addColorStop(1, '#a8f0ff');
+              c.fillStyle = g; c.fill();
+              if (fine) { c.save(); c.clip(); c.strokeStyle = 'rgba(160, 235, 255, 0.45)'; c.lineWidth = Math.max(0.3, R * 0.012); for (let j = -4; j <= 4; j++) { c.beginPath(); c.moveTo(0, -R * 0.04); c.quadraticCurveTo(j * R * 0.035, -R * 0.2, j * R * 0.05, -R * 0.36); c.stroke(); } c.restore(); }
+              jwPetal(c, R * 0.36, R * 0.18); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, R * 0.035); c.stroke();
+              if (fine) jwGran(c, 0, -R * 0.37, R * 0.035, F);
+              c.restore();
+            }
+            jwGran(c, 0, 0, R * 0.12, F);
+            jwPearl(c, 0, 0, R * 0.085, rnd);
+            c.restore();
+            break;
+          }
+          case 5: { // a pendant of white jade carved in relief with clouds, hung on a red cord with a knot and a tassel
+            const ty = Math.max(0.6, t);
+            jwCord(c, [[0, -R * 0.98], [0, -R * 0.5]], Math.max(0.7, R * 0.07), '#c81e24');
+            if (fine) { c.save(); c.translate(0, -R * 0.78); c.rotate(Math.PI / 4); c.strokeStyle = '#d42a2a'; c.lineWidth = Math.max(0.5, R * 0.045); c.strokeRect(-R * 0.09, -R * 0.09, R * 0.18, R * 0.18); c.beginPath(); c.moveTo(-R * 0.09, 0); c.lineTo(R * 0.09, 0); c.moveTo(0, -R * 0.09); c.lineTo(0, R * 0.09); c.stroke(); c.restore(); }
+            jwBead(c, 0, -R * 0.56, R * 0.07, R * 0.07, ['#ffb0a0', '#e8463a', '#a01818', '#600a0a']);
+            c.save(); c.translate(0, R * 0.02); c.scale(1, ty);
+            const S = new Path2D(); // a lobed ruyi-cloud outline
+            S.moveTo(0, -R * 0.5);
+            S.bezierCurveTo(R * 0.25, -R * 0.68, R * 0.62, -R * 0.5, R * 0.5, -R * 0.15);
+            S.bezierCurveTo(R * 0.72, R * 0.05, R * 0.6, R * 0.45, R * 0.3, R * 0.42);
+            S.bezierCurveTo(R * 0.18, R * 0.62, -R * 0.18, R * 0.62, -R * 0.3, R * 0.42);
+            S.bezierCurveTo(-R * 0.6, R * 0.45, -R * 0.72, R * 0.05, -R * 0.5, -R * 0.15);
+            S.bezierCurveTo(-R * 0.62, -R * 0.5, -R * 0.25, -R * 0.68, 0, -R * 0.5); S.closePath();
+            c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.save(); c.translate(R * 0.05, R * 0.07); c.fill(S); c.restore();
+            c.fillStyle = gkRad(c, -R * 0.15, -R * 0.2, R * 0.75, ['#fbfdf2', '#e4f0d4', '#b6d2a8', '#7ea47a']); c.fill(S);
+            c.save(); c.clip(S);
+            const gl = c.createRadialGradient(R * 0.25, R * 0.25, 0, R * 0.25, R * 0.25, R * 0.5); gl.addColorStop(0, 'rgba(255, 255, 235, 0.5)'); gl.addColorStop(1, 'rgba(255, 255, 235, 0)'); c.fillStyle = gl; c.fill(S);
+            if (fine) { // the cloud scrolls, carved in relief: shadow, then light
+              const scroll = (x, y, r, dir) => { c.beginPath(); for (let a = 0; a < 4.6; a += 0.25) { const rr = r * (1 - a / 5.2); const px = x + Math.cos(a * dir) * rr, py = y + Math.sin(a * dir) * rr; a ? c.lineTo(px, py) : c.moveTo(px, py); } };
+              const carve = () => { scroll(-R * 0.22, -R * 0.12, R * 0.17, 1); scroll(R * 0.22, -R * 0.12, R * 0.17, -1); c.moveTo(-R * 0.3, R * 0.22); c.bezierCurveTo(-R * 0.1, R * 0.08, R * 0.1, R * 0.36, R * 0.3, R * 0.22); };
+              c.lineWidth = R * 0.06; c.strokeStyle = 'rgba(70, 100, 60, 0.45)'; c.save(); c.translate(R * 0.02, R * 0.025); carve(); c.stroke(); c.restore();
+              c.strokeStyle = 'rgba(255, 255, 250, 0.8)'; c.save(); c.translate(-R * 0.012, -R * 0.015); carve(); c.stroke(); c.restore();
+              c.strokeStyle = '#dbe9cc'; c.lineWidth = R * 0.035; carve(); c.stroke();
+            }
+            c.restore();
+            c.fillStyle = '#2a1a0a'; jwEll(c, 0, -R * 0.42, R * 0.045, R * 0.045); c.fill();
+            c.strokeStyle = 'rgba(90, 120, 80, 0.6)'; c.lineWidth = Math.max(0.3, R * 0.02); c.stroke(S);
+            c.restore();
+            jwTassel(c, 0, R * 0.58 * ty + R * 0.05, R * 0.34, R * 0.11, '#d0222a', F);
+            break;
+          }
+          case 6: { // a ruyi sceptre of zitan wood set with three plaques of jade in gold
+            const P = jwCurve(-R * 0.95, R * 0.6 * t, -R * 0.1, R * 0.25 * t, R * 0.45, -R * 0.3 * t, 14);
+            jwCord(c, P, Math.max(1.4, R * 0.17), '#4a2210');
+            c.strokeStyle = 'rgba(255, 200, 150, 0.25)'; c.lineWidth = Math.max(0.4, R * 0.04); c.beginPath(); P.forEach((q, i) => (i ? c.lineTo(q[0], q[1] - R * 0.04) : c.moveTo(q[0], q[1] - R * 0.04))); c.stroke();
+            const plaque = (x, y, rx, ry, rot) => { c.save(); c.translate(x, y); c.rotate(rot); jwCollet(c, 0, 0, rx, ry, F, fine); c.fillStyle = gkRad(c, -rx * 0.3, -ry * 0.3, rx, ['#f0fff0', '#a6e0b4', '#3c9a64', '#16603a']); jwEll(c, 0, 0, rx, ry); c.fill(); c.fillStyle = 'rgba(255,255,255,0.8)'; jwEll(c, -rx * 0.35, -ry * 0.4, rx * 0.25, ry * 0.15, -0.4); c.fill(); c.restore(); };
+            plaque(P[4][0], P[4][1], R * 0.13, R * 0.09 * Math.max(0.6, t), -0.45);
+            plaque(P[9][0], P[9][1], R * 0.12, R * 0.08 * Math.max(0.6, t), -0.6);
+            // the head: a lingzhi cloud of jade framed in gold
+            c.save(); c.translate(R * 0.56, -R * 0.42 * t); c.rotate(-0.5); c.scale(1, Math.max(0.55, t));
+            const H = new Path2D();
+            H.moveTo(-R * 0.08, R * 0.12); H.bezierCurveTo(-R * 0.42, R * 0.18, -R * 0.42, -R * 0.28, -R * 0.12, -R * 0.24);
+            H.bezierCurveTo(-R * 0.04, -R * 0.42, R * 0.26, -R * 0.42, R * 0.26, -R * 0.2); H.bezierCurveTo(R * 0.46, -R * 0.1, R * 0.4, R * 0.2, R * 0.12, R * 0.16); H.closePath();
+            c.lineWidth = R * 0.08; c.strokeStyle = jwMetal(c, -R * 0.4, -R * 0.4, R * 0.4, R * 0.2, F); c.stroke(H);
+            c.fillStyle = gkRad(c, -R * 0.08, -R * 0.15, R * 0.4, ['#f0fff0', '#a6e0b4', '#3c9a64', '#16603a']); c.fill(H);
+            if (fine) { c.strokeStyle = 'rgba(20, 80, 40, 0.5)'; c.lineWidth = R * 0.025; c.beginPath(); c.arc(-R * 0.12, -R * 0.05, R * 0.1, 0.5, 5); c.moveTo(R * 0.2, -R * 0.12); c.arc(R * 0.12, -R * 0.12, R * 0.08, 0, 4.5); c.stroke(); c.fillStyle = 'rgba(255,255,255,0.8)'; jwEll(c, -R * 0.18, -R * 0.2, R * 0.08, R * 0.035, -0.4); c.fill(); }
+            if (fine) { const n = 14; for (let i = 0; i < n; i++) { const a = (i / n) * TAU; jwGran(c, R * 0.03 + Math.cos(a) * R * 0.4, -R * 0.06 + Math.sin(a) * R * 0.28, R * 0.022, F); } }
+            c.restore();
+            jwTassel(c, P[0][0] + R * 0.02, P[0][1] + R * 0.06, R * 0.3, R * 0.1, '#d0222a', F);
+            break;
+          }
+          case 7: { // court beads (chaozhu): coral beads divided by great beads of jade, three counting strings of pearls and turquoise, a long pendant of jade
+            const ty = Math.max(0.55, t), n = fine ? 26 : 12;
+            const pos = (s) => { const a = Math.PI * (0.06 + 0.88 * s); return [-Math.cos(a) * R * 0.95, -R * 0.5 * ty + Math.sin(a) * R * 1.05 * ty]; };
+            // counting strings, behind the loop
+            [[0.22, 0.42, '#3ab8b0'], [0.3, 0.36, '#3ab8b0'], [0.78, 0.4, '#f4ecdc']].forEach(([s, len, col]) => {
+              const [x, y] = pos(s); const m = fine ? 6 : 3;
+              for (let i = 1; i <= m; i++) { const yy = y + (len * R * i) / m; if (col === '#f4ecdc') jwPearl(c, x, yy, R * 0.04, rnd); else jwBead(c, x, yy, R * 0.04, R * 0.04, ['#c8fff6', '#3ab8b0', '#16706a', '#0a4440']); }
+              jwBead(c, x, y + len * R + R * 0.08, R * 0.05, R * 0.075, ['#ffd0c0', '#e04a3a', '#9a1414', '#5a0808']);
+            });
+            for (let i = 0; i <= n; i++) {
+              const s = i / n, [x, y] = pos(s);
+              const great = fine ? (i === Math.round(n * 0.25) || i === Math.round(n * 0.5) || i === Math.round(n * 0.75)) : false;
+              if (great) jwBead(c, x, y, R * 0.11, R * 0.11, ['#f0fff0', '#8fdca6', '#2a8a52', '#0f5430', 'rgba(200, 255, 210, 0.45)']);
+              else jwBead(c, x, y, R * 0.06, R * 0.06, ['#ffc8b8', '#e8483a', '#a8181a', '#5a0808', 'rgba(255, 150, 130, 0.35)']);
+            }
+            // the long pendant (beiyun) hanging from the bottom bead
+            const [bx, by] = pos(0.5);
+            if (fine) { jwCord(c, [[bx, by + R * 0.1], [bx, by + R * 0.34]], Math.max(0.6, R * 0.04), '#c8a020'); }
+            c.save(); c.translate(bx, by + R * 0.44); c.beginPath(); c.moveTo(0, -R * 0.12); c.bezierCurveTo(R * 0.12, -R * 0.02, R * 0.1, R * 0.14, 0, R * 0.16); c.bezierCurveTo(-R * 0.1, R * 0.14, -R * 0.12, -R * 0.02, 0, -R * 0.12);
+            c.fillStyle = gkRad(c, -R * 0.03, -R * 0.02, R * 0.16, ['#f0fff0', '#8fdca6', '#2a8a52', '#0f5430']); c.fill(); c.strokeStyle = F[2]; c.lineWidth = Math.max(0.4, R * 0.025); c.stroke();
+            c.fillStyle = 'rgba(255,255,255,0.8)'; jwEll(c, -R * 0.03, -R * 0.02, R * 0.025, R * 0.05, -0.3); c.fill(); c.restore();
+            break;
+          }
+          case 8: { // a kingfisher-feather ornament (diancui): a flower of gold filigree inlaid with feathers, a coral heart ringed with pearls
+            c.save(); c.scale(0.86, 0.86 * Math.max(0.5, t));
+            const feather = (len, wid, deep, light) => { const g = c.createLinearGradient(0, 0, 0, -len); g.addColorStop(0, deep); g.addColorStop(0.5, '#1f80d8'); g.addColorStop(0.85, light); g.addColorStop(1, '#d6faff'); c.fillStyle = g; c.fill(); if (fine) { c.save(); c.clip(); c.strokeStyle = 'rgba(190, 245, 255, 0.4)'; c.lineWidth = Math.max(0.3, R * 0.012); for (let j = -5; j <= 5; j++) { c.beginPath(); c.moveTo(0, -len * 0.08); c.quadraticCurveTo(j * wid * 0.12, -len * 0.5, j * wid * 0.18, -len); c.stroke(); } c.restore(); } };
+            for (let i = 0; i < 8; i++) { // outer petals
+              c.save(); c.rotate((i / 8) * TAU); jwPetal(c, R * 0.92, R * 0.3); feather(R * 0.92, R * 0.3, '#0a246a', '#36d0f0');
+              jwPetal(c, R * 0.92, R * 0.3); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.5, R * 0.04); c.stroke();
+              if (fine) { c.strokeStyle = 'rgba(10, 40, 110, 0.5)'; c.lineWidth = Math.max(0.3, R * 0.012); c.beginPath(); c.moveTo(0, -R * 0.5); c.lineTo(0, -R * 0.82); c.stroke(); jwPearl(c, 0, -R * 0.96, R * 0.055, rnd); }
+              c.restore();
+            }
+            for (let i = 0; i < 8; i++) { // inner petals, in lighter feathers
+              c.save(); c.rotate(((i + 0.5) / 8) * TAU); jwPetal(c, R * 0.5, R * 0.16); feather(R * 0.5, R * 0.16, '#1a4aa0', '#7ff0f0');
+              jwPetal(c, R * 0.5, R * 0.16); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, R * 0.03); c.stroke(); c.restore();
+            }
+            if (fine) { const n = 16; for (let i = 0; i < n; i++) { const a = (i / n) * TAU; jwGran(c, Math.cos(a) * R * 0.27, Math.sin(a) * R * 0.27, R * 0.03, F); } }
+            jwCollet(c, 0, 0, R * 0.17, R * 0.17, F, false);
+            jwBead(c, 0, 0, R * 0.16, R * 0.16, ['#ffc8b8', '#e8483a', '#a8181a', '#5a0808', 'rgba(255, 150, 130, 0.4)']);
+            c.restore();
+            break;
+          }
         }
         c.restore();
         return true;
