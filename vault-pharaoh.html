@@ -9846,6 +9846,103 @@
         const base = phOfferingStand(c, x, y, w);
         goldDome(c, x, base + w * 0.02, w * 0.82, w * 0.26, rnd, 0.8);
       }
+      // ===== The $10M treasures (the golden mask, the lapis heart scarab) shown large on the top of the shelves beside the sarcophagus, at the very end =====
+      function isDisplay(kind, v) {
+        if (v >= 10000000 && state.arranged) return false; // they take their place of honour beside the king instead
+        if (kind === 'gem') return v >= 1000;
+        return DISPLAY_SIZE[kind] !== undefined;
+      }
+      function phRoyalSpots(geom) {
+        if (!state.arranged) return null;
+        if (geom.nz !== undefined) { // 3D: on the terraces just beyond the ends of the lion couch
+          const Wc = state.canvasWidth, at3 = (x) => { const q = surfacePos(x, 0.86, geom); return { x: q.sx, y: q.sy, w: geom.coinWidth * 4.6 * q.sc }; };
+          return { crown: at3(Wc / 2 - Wc * 0.31), gem: at3(Wc / 2 + Wc * 0.31) };
+        }
+        const W = state.canvasWidth, H = geom.maxPoolPx * 1.28, Ws = Math.min(H * 0.3, W * 0.12);
+        const w = Math.max(geom.coinWidth * 2.6, Ws * 0.95);
+        const off = Ws * 0.5 + w * 0.72;
+        const at = (x) => ({ x, y: geom.floorY - heightAt(x, geom) * geom.maxPoolPx, w });
+        return { crown: at(W / 2 - off), gem: at(W / 2 + off) };
+      }
+      function phRoyalDraw(geom) {
+        const S = phRoyalSpots(geom);
+        if (!S) return;
+        const has10M = (state.planCounts.get(10000000) || 0) > 0;
+        if (!state.isCompleted || state.impossible || state.heist || !has10M || state.landedMoneyTotal < 10000000 * 0.5) { state.royalItem = null; state.royalBoxes = null; return; }
+        const kinds = state.mode === 'gems' ? ['gem'] : state.mode === 'mixed' ? ['crown', 'gem'] : ['crown'];
+        const key = kinds.join('+');
+        if (!state.royalItem || state.royalItem.key !== key) state.royalItem = { key, t0: performance.now() };
+        const k = Math.min(1, (performance.now() - state.royalItem.t0) / 500), e = 1 - (1 - k) * (1 - k);
+        const tt = performance.now() / 1000;
+        state.royalBoxes = [];
+        for (const kind of kinds) {
+          const sp = S[kind];
+          ctx.save(); ctx.globalAlpha = e;
+          // a little stand of gold and ebony, inlaid, so the treasure sits above the shelf
+          const sw = sp.w * 0.7, sh = sp.w * 0.09;
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.45)'; ctx.beginPath(); ctx.ellipse(sp.x + sp.w * 0.03, sp.y, sw * 0.62, sh * 0.6, 0, 0, TAU); ctx.fill();
+          ctx.fillStyle = lgrad(ctx, 0, sp.y - sh, 0, sp.y, ['#3a2410', '#120802']); ctx.fillRect(sp.x - sw / 2, sp.y - sh, sw, sh);
+          const n = 9; for (let i = 0; i < n; i++) { ctx.fillStyle = ['#1d3fa8', '#19b3a6', '#c2321f'][i % 3]; ctx.fillRect(sp.x - sw * 0.44 + (i / n) * sw * 0.88, sp.y - sh * 0.75, sw * 0.88 / n * 0.8, sh * 0.5); }
+          ctx.fillStyle = lgrad(ctx, 0, sp.y - sh * 1.25, 0, sp.y - sh * 0.9, ['#fff3b0', '#e8b923', '#8a5f0c']); ctx.fillRect(sp.x - sw * 0.54, sp.y - sh * 1.25, sw * 1.08, sh * 0.32);
+          ctx.fillStyle = lgrad(ctx, 0, sp.y - sh * 0.12, 0, sp.y + sh * 0.1, ['#fff3b0', '#e8b923', '#8a5f0c']); ctx.fillRect(sp.x - sw * 0.54, sp.y - sh * 0.12, sw * 1.08, sh * 0.2);
+          const top = sp.y - sh * 1.25;
+          // its halo
+          const hr = sp.w * (0.9 + 0.06 * Math.sin(tt * 1.3 + (kind === 'gem' ? 1.5 : 0)));
+          const hg = ctx.createRadialGradient(sp.x, top - sp.w * 0.45, sp.w * 0.05, sp.x, top - sp.w * 0.4, hr);
+          hg.addColorStop(0, `rgba(255, 236, 170, ${0.45 * e})`); hg.addColorStop(0.5, `rgba(255, 210, 120, ${0.16 * e})`); hg.addColorStop(1, 'rgba(255, 200, 100, 0)');
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = hg; ctx.fillRect(sp.x - hr, top - sp.w * 0.4 - hr, hr * 2, hr * 2); ctx.restore();
+          const s = 0.6 + 0.4 * e;
+          if (kind === 'crown') {
+            ctx.translate(sp.x, top - sp.w * 0.5); ctx.scale(s, s);
+            drawItemArt(ctx, 'crown', sp.w, 0.95, 'gold', 10000000);
+            state.royalBoxes.push({ kind, x0: sp.x - sp.w * 0.5, x1: sp.x + sp.w * 0.5, y0: top - sp.w * 1.1, y1: sp.y });
+          } else {
+            const wg = sp.w * 0.92, R = wg * 1.8 * GEM_SCALE * 0.46;
+            ctx.translate(sp.x, top - R * 0.85); ctx.scale(s, s);
+            drawItemArt(ctx, 'gem', wg, 0.95, 'gold', 10000000);
+            state.royalBoxes.push({ kind, x0: sp.x - R * 1.05, x1: sp.x + R * 1.05, y0: top - R * 1.9, y1: sp.y });
+          }
+          ctx.restore();
+          if (k >= 1) { // glints
+            ctx.save(); ctx.globalCompositeOperation = 'lighter';
+            for (let q = 0; q < 3; q++) {
+              const a = Math.max(0, Math.sin(tt * 1.7 + q * 1.9 + (kind === 'gem' ? 2 : 0)));
+              if (a < 0.05) continue;
+              const gx = sp.x + Math.sin(q * 2.3) * sp.w * 0.3, gy = top - sp.w * (0.3 + 0.3 * ((q * 0.37) % 1)), r = sp.w * 0.05 * a;
+              ctx.fillStyle = `rgba(255, 255, 235, ${0.9 * a})`;
+              ctx.beginPath(); ctx.moveTo(gx, gy - r); ctx.lineTo(gx + r * 0.2, gy - r * 0.2); ctx.lineTo(gx + r, gy); ctx.lineTo(gx + r * 0.2, gy + r * 0.2); ctx.lineTo(gx, gy + r); ctx.lineTo(gx - r * 0.2, gy + r * 0.2); ctx.lineTo(gx - r, gy); ctx.lineTo(gx - r * 0.2, gy - r * 0.2); ctx.closePath(); ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+      }
+      function drawFrontFX(geom) {
+        if (typeof drawCenterpieceFront === 'function') drawCenterpieceFront(geom);
+        if (state.arranged) phRoyalDraw(geom);
+        if (typeof drawMorphs === 'function' && state.arranged) drawMorphs(geom);
+        drawHeist(geom);
+        drawFrontFX0(geom);
+      }
+      function sarcoTooltip(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left, y = clientY - rect.top;
+        const place = () => { stackTooltip.style.left = `${Math.min(state.canvasWidth - 90, Math.max(90, x))}px`; stackTooltip.style.top = `${Math.max(55, y)}px`; stackTooltip.style.display = 'block'; return true; };
+        if (state.arranged && state.royalItem && state.royalBoxes) for (const b of state.royalBoxes) {
+          if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) continue;
+          stackTooltip.innerHTML = b.kind === 'gem'
+            ? '<strong>Lapis heart scarab</strong><br>a pectoral in the spirit of Tutankhamun’s: a scarab of lapis pushing a carnelian sun, falcon wings of gold and inlay — $10M'
+            : '<strong>The golden mask of the king</strong><br>beaten gold inlaid with lapis, carnelian and glass, like the mask of Tutankhamun — $10M';
+          return place();
+        }
+        const b = state.sarcoBox;
+        if (!state.arranged || !b) return false;
+        if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) return false;
+        const p = state.sarcoP || 0;
+        const stage = p < 0.15 ? 'Raw granite, barely roughed out' : p < 0.4 ? 'Carved and polished stone' : p < 0.65 ? 'Painted: lapis, carnelian and turquoise' : p < 0.97 ? 'Gold leaf rising from the feet' : 'Solid gold, from the feet to the mask';
+        const tail = p >= 0.97 ? 'the tomb is full' : `it turns to solid gold as the tomb fills (${Math.round(p * 100)}%)`;
+        stackTooltip.innerHTML = `<strong>Sarcophagus of the king</strong><br>${stage} — ${tail}`;
+        return place();
+      }
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
     })();
