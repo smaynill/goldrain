@@ -5639,7 +5639,7 @@
         return P;
       }
       // the details of the figure; mode 'stone' (incised + painted) or 'gold' (gold with inlays)
-      function sarcoDetails(c, W, H, mode, incise, paint) {
+      function sarcoDetails0(c, W, H, mode, incise, paint) {
         const gold = mode === 'gold';
         const line = gold ? 'rgba(90, 55, 5, 0.85)' : `rgba(40, 30, 20, ${0.55 * incise})`;
         const lw = Math.max(0.7, W * 0.012);
@@ -10480,6 +10480,284 @@
         const tail = p >= 0.97 ? 'the tomb is full' : `it turns to solid gold as the tomb fills (${Math.round(p * 100)}%)`;
         stackTooltip.innerHTML = `<strong>Sarcophagus of the king</strong><br>${stage} — ${tail}`;
         return place();
+      }
+      // ===== $10M: the golden mask of the king, after Tutankhamun's: beaten gold, a nemes of lapis-blue glass, quartz and obsidian eyes, a uraeus and a vulture on the brow, a plaited beard, a broad collar of inlay with falcon terminals =====
+      function phGoldFace(c, u, fine, band) { // the face of beaten gold, shared by the mask and the gilded coffin
+        const F = ['#fff8d2', '#f6cf55', '#c99220', '#6e4504'];
+        const LAP = ['#7d9cf0', '#2246b4', '#0e2470'], CA = ['#ffbe98', '#d0462a', '#7a1a08'], TQ = ['#bff6ea', '#3cb8a4', '#11685a'], QZ = ['#ffffff', '#ece6da', '#b8ad9a'];
+        const gold = (x0, y0, x1, y1) => jwMetal(c, x0, y0, x1, y1, F);
+        const cellG = (col, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, col[0]); g.addColorStop(0.5, col[1]); g.addColorStop(1, col[2]); return g; };
+        const Fc = new Path2D();
+        Fc.moveTo(-0.27 * u, -0.37 * u); Fc.lineTo(0.27 * u, -0.37 * u);
+        Fc.bezierCurveTo(0.3 * u, -0.15 * u, 0.29 * u, 0.0, 0.24 * u, 0.1 * u);
+        Fc.bezierCurveTo(0.19 * u, 0.22 * u, 0.1 * u, 0.3 * u, 0, 0.31 * u);
+        Fc.bezierCurveTo(-0.1 * u, 0.3 * u, -0.19 * u, 0.22 * u, -0.24 * u, 0.1 * u);
+        Fc.bezierCurveTo(-0.29 * u, 0.0, -0.3 * u, -0.15 * u, -0.27 * u, -0.37 * u); Fc.closePath();
+        const fg = c.createRadialGradient(-0.07 * u, -0.12 * u, 0.02 * u, 0, -0.02 * u, 0.42 * u); fg.addColorStop(0, '#fff8d8'); fg.addColorStop(0.35, '#f8d36a'); fg.addColorStop(0.75, '#d9a22a'); fg.addColorStop(1, '#8a5a08');
+        c.fillStyle = fg; c.fill(Fc);
+        c.save(); c.clip(Fc);
+        c.fillStyle = 'rgba(70, 35, 0, 0.35)'; c.fillRect(-0.3 * u, -0.37 * u, 0.6 * u, 0.06 * u); // shadow under the headband
+        for (const d of [-1, 1]) { // cheekbones catching the light, the hollow below them
+          const hl = c.createRadialGradient(d * 0.15 * u, -0.02 * u, 0, d * 0.15 * u, -0.02 * u, 0.1 * u); hl.addColorStop(0, d < 0 ? 'rgba(255, 252, 225, 0.55)' : 'rgba(255, 245, 200, 0.25)'); hl.addColorStop(1, 'rgba(255, 245, 200, 0)'); c.fillStyle = hl; c.fillRect(-0.3 * u, -0.2 * u, 0.6 * u, 0.4 * u);
+          const sh = c.createRadialGradient(d * 0.2 * u, 0.12 * u, 0, d * 0.2 * u, 0.12 * u, 0.1 * u); sh.addColorStop(0, 'rgba(90, 50, 0, 0.3)'); sh.addColorStop(1, 'rgba(90, 50, 0, 0)'); c.fillStyle = sh; c.fillRect(-0.3 * u, 0, 0.6 * u, 0.3 * u);
+        }
+        c.restore();
+        c.strokeStyle = 'rgba(92, 58, 3, 0.7)'; c.lineWidth = Math.max(0.5, u * 0.01); c.stroke(Fc);
+        // the headband of gold across the brow
+        if (band) { c.fillStyle = gold(-0.4 * u, -0.45 * u, 0.4 * u, -0.37 * u); c.beginPath(); c.moveTo(-0.4 * u, -0.37 * u); c.quadraticCurveTo(0, -0.42 * u, 0.4 * u, -0.37 * u); c.lineTo(0.4 * u, -0.43 * u); c.quadraticCurveTo(0, -0.48 * u, -0.4 * u, -0.43 * u); c.closePath(); c.fill();
+        c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.4, u * 0.008); c.stroke(); }
+        // ---- the eyes: quartz and obsidian, the corners touched with red, lapis kohl and brows ----
+        [-1, 1].forEach((d) => {
+          const ex = d * 0.115 * u, ey = -0.13 * u;
+          const B = [[d * 0.04 * u, -0.215 * u], [d * 0.12 * u, -0.235 * u], [d * 0.2 * u, -0.215 * u], [d * 0.22 * u, -0.19 * u], [d * 0.12 * u, -0.205 * u], [d * 0.045 * u, -0.195 * u]];
+          c.beginPath(); B.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fillStyle = cellG(LAP, 0, -0.24 * u, 0, -0.19 * u); c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, u * 0.007); c.stroke();
+          const E = new Path2D(); E.moveTo(ex - d * 0.075 * u, ey + 0.005 * u); E.quadraticCurveTo(ex, ey - 0.052 * u, ex + d * 0.08 * u, ey - 0.005 * u); E.quadraticCurveTo(ex, ey + 0.035 * u, ex - d * 0.075 * u, ey + 0.005 * u); E.closePath();
+          c.fillStyle = cellG(QZ, ex, ey - 0.04 * u, ex, ey + 0.03 * u); c.fill(E);
+          c.save(); c.clip(E);
+          c.fillStyle = 'rgba(220, 70, 60, 0.55)'; jwEll(c, ex - d * 0.07 * u, ey + 0.004 * u, 0.018 * u, 0.012 * u); c.fill(); jwEll(c, ex + d * 0.075 * u, ey - 0.004 * u, 0.012 * u, 0.01 * u); c.fill();
+          const pg = c.createRadialGradient(ex - 0.006 * u, ey - 0.012 * u, 0, ex, ey - 0.006 * u, 0.028 * u); pg.addColorStop(0, '#4a4a5a'); pg.addColorStop(0.5, '#141018'); pg.addColorStop(1, '#000000'); c.fillStyle = pg; jwEll(c, ex, ey - 0.006 * u, 0.028 * u, 0.028 * u); c.fill();
+          c.fillStyle = 'rgba(255, 255, 255, 0.9)'; jwEll(c, ex - 0.01 * u, ey - 0.016 * u, 0.007 * u, 0.006 * u); c.fill();
+          c.restore();
+          c.strokeStyle = LAP[2]; c.lineWidth = Math.max(0.6, u * 0.014); c.stroke(E);
+          c.beginPath(); c.moveTo(ex + d * 0.078 * u, ey - 0.005 * u); c.lineTo(ex + d * 0.15 * u, ey - 0.012 * u); c.lineTo(ex + d * 0.15 * u, ey + 0.004 * u); c.lineTo(ex + d * 0.07 * u, ey + 0.008 * u); c.closePath(); c.fillStyle = LAP[1]; c.fill(); // the kohl line to the temple
+          c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, u * 0.005); c.stroke();
+        });
+        // ---- the nose and the mouth ----
+        c.fillStyle = 'rgba(255, 250, 220, 0.5)'; c.beginPath(); c.moveTo(-0.008 * u, -0.14 * u); c.lineTo(-0.02 * u, 0.02 * u); c.lineTo(0.0, 0.03 * u); c.lineTo(0.004 * u, -0.14 * u); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(100, 55, 0, 0.35)'; c.beginPath(); c.moveTo(0.006 * u, -0.14 * u); c.quadraticCurveTo(0.04 * u, -0.02 * u, 0.035 * u, 0.035 * u); c.lineTo(0.004 * u, 0.04 * u); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(80, 40, 0, 0.6)'; for (const d of [-1, 1]) { jwEll(c, d * 0.022 * u, 0.045 * u, 0.012 * u, 0.006 * u, d * 0.3); c.fill(); }
+        c.strokeStyle = 'rgba(92, 58, 3, 0.55)'; c.lineWidth = Math.max(0.4, u * 0.008); c.beginPath(); c.moveTo(-0.045 * u, 0.04 * u); c.quadraticCurveTo(0, 0.068 * u, 0.045 * u, 0.04 * u); c.stroke();
+        const L = new Path2D(); L.moveTo(-0.075 * u, 0.12 * u); L.quadraticCurveTo(-0.03 * u, 0.098 * u, 0, 0.105 * u); L.quadraticCurveTo(0.03 * u, 0.098 * u, 0.075 * u, 0.12 * u); L.quadraticCurveTo(0.03 * u, 0.155 * u, 0, 0.155 * u); L.quadraticCurveTo(-0.03 * u, 0.155 * u, -0.075 * u, 0.12 * u); L.closePath();
+        c.fillStyle = cellG(['#f7c26a', '#c98a24', '#7a4a06'], 0, 0.1 * u, 0, 0.155 * u); c.fill(L);
+        c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.4, u * 0.008); c.beginPath(); c.moveTo(-0.075 * u, 0.12 * u); c.quadraticCurveTo(0, 0.125 * u, 0.075 * u, 0.12 * u); c.stroke();
+        c.fillStyle = 'rgba(255, 250, 220, 0.6)'; jwEll(c, -0.02 * u, 0.14 * u, 0.025 * u, 0.006 * u); c.fill();
+        // ---- the plaited beard, blue glass in gold, its tip curling forward ----
+        const Bd = new Path2D(); Bd.moveTo(-0.05 * u, 0.28 * u); Bd.lineTo(0.05 * u, 0.28 * u); Bd.lineTo(0.045 * u, 0.6 * u); Bd.quadraticCurveTo(0.05 * u, 0.67 * u, 0.0, 0.68 * u); Bd.quadraticCurveTo(-0.05 * u, 0.67 * u, -0.045 * u, 0.6 * u); Bd.closePath();
+        c.fillStyle = gold(-0.06 * u, 0.3 * u, 0.06 * u, 0.6 * u); c.save(); c.translate(0, 0); c.fill(Bd);
+        c.save(); c.clip(Bd); c.fillStyle = cellG(LAP, -0.05 * u, 0, 0.05 * u, 0); c.fillRect(-0.04 * u, 0.28 * u, 0.08 * u, 0.42 * u);
+        if (fine) { c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, u * 0.008); for (let y = 0.3 * u; y < 0.68 * u; y += 0.035 * u) { c.beginPath(); c.moveTo(-0.045 * u, y); c.lineTo(0, y + 0.022 * u); c.lineTo(0.045 * u, y); c.stroke(); } }
+        c.restore(); c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.4, u * 0.01); c.stroke(Bd); c.restore();
+        // ---- the uraeus and the vulture on the brow ----
+        const uy = -0.46 * u;
+        c.strokeStyle = gold(-0.05 * u, uy - 0.2 * u, 0.05 * u, uy); c.lineWidth = u * 0.022; c.beginPath(); c.moveTo(0.01 * u, uy - 0.05 * u); c.bezierCurveTo(0.05 * u, uy - 0.12 * u, -0.035 * u, uy - 0.16 * u, 0.012 * u, uy - 0.22 * u); c.stroke(); c.strokeStyle = 'rgba(92, 58, 3, 0.6)'; c.lineWidth = Math.max(0.3, u * 0.004); c.stroke(); // its body, coiling back over the head
+        const Hd = new Path2D(); Hd.moveTo(0, uy + 0.03 * u); Hd.bezierCurveTo(-0.07 * u, uy + 0.01 * u, -0.06 * u, uy - 0.09 * u, -0.02 * u, uy - 0.11 * u); Hd.quadraticCurveTo(0, uy - 0.125 * u, 0.02 * u, uy - 0.11 * u); Hd.bezierCurveTo(0.06 * u, uy - 0.09 * u, 0.07 * u, uy + 0.01 * u, 0, uy + 0.03 * u); Hd.closePath();
+        c.fillStyle = gold(-0.07 * u, uy - 0.12 * u, 0.07 * u, uy + 0.03 * u); c.fill(Hd); c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.4, u * 0.007); c.stroke(Hd);
+        if (fine) { c.save(); c.clip(Hd); [[CA, -0.06], [LAP, -0.025], [TQ, 0.005]].forEach(([cc, yy]) => { c.fillStyle = cellG(cc, 0, uy + yy * u, 0, uy + (yy + 0.025) * u); c.fillRect(-0.045 * u, uy + yy * u, 0.09 * u, 0.022 * u); }); c.restore(); }
+        c.fillStyle = CA[1]; jwEll(c, 0, uy - 0.085 * u, 0.012 * u, 0.014 * u); c.fill();
+        c.fillStyle = gold(0.04 * u, uy - 0.06 * u, 0.1 * u, uy); jwEll(c, 0.065 * u, uy - 0.02 * u, 0.03 * u, 0.022 * u, 0.3); c.fill(); c.stroke(); // the vulture
+        c.fillStyle = '#1a1209'; jwEll(c, 0.072 * u, uy - 0.026 * u, 0.006 * u, 0.006 * u); c.fill();
+        c.fillStyle = F[2]; c.beginPath(); c.moveTo(0.09 * u, uy - 0.015 * u); c.quadraticCurveTo(0.11 * u, uy - 0.005 * u, 0.095 * u, uy + 0.008 * u); c.closePath(); c.fill();
+      }
+      function artCrown(c, w, tilt) {
+        const W = w * BIG_SCALE, u = W * 0.72, fine = w >= 40, F = ['#fff8d2', '#f6cf55', '#c99220', '#6e4504'];
+        const LAP = ['#7d9cf0', '#2246b4', '#0e2470'], TQ = ['#bff6ea', '#3cb8a4', '#11685a'], CA = ['#ffbe98', '#d0462a', '#7a1a08'], QZ = ['#ffffff', '#ece6da', '#b8ad9a'];
+        const gold = (x0, y0, x1, y1) => jwMetal(c, x0, y0, x1, y1, F);
+        const cellG = (col, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, col[0]); g.addColorStop(0.5, col[1]); g.addColorStop(1, col[2]); return g; };
+        c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+        c.scale(1, 0.86 + 0.14 * tilt); c.translate(0, -u * 0.1);
+        // ---- the nemes: its back and the lappets falling in front of the shoulders ----
+        const N = new Path2D();
+        N.moveTo(-0.4 * u, -0.36 * u); N.bezierCurveTo(-0.36 * u, -0.86 * u, 0.36 * u, -0.86 * u, 0.4 * u, -0.36 * u);
+        N.lineTo(0.78 * u, 0.12 * u); N.lineTo(0.56 * u, 0.18 * u); N.lineTo(0.5 * u, 0.76 * u); N.lineTo(0.3 * u, 0.76 * u); N.lineTo(0.27 * u, 0.1 * u);
+        N.lineTo(-0.27 * u, 0.1 * u); N.lineTo(-0.3 * u, 0.76 * u); N.lineTo(-0.5 * u, 0.76 * u); N.lineTo(-0.56 * u, 0.18 * u); N.lineTo(-0.78 * u, 0.12 * u); N.closePath();
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.save(); c.translate(u * 0.03, u * 0.05); c.fill(N); c.restore();
+        c.fillStyle = gold(-0.8 * u, -0.8 * u, 0.8 * u, 0.8 * u); c.fill(N);
+        c.save(); c.clip(N);
+        for (let y = -0.66 * u, k = 0; y < 0.8 * u; y += 0.095 * u, k++) { // stripes of blue glass between bands of gold, curving with the head
+          const bend = y < -0.1 * u ? 0.1 : 0.05;
+          const P = new Path2D(); P.moveTo(-u, y); P.quadraticCurveTo(0, y - bend * u, u, y); P.lineTo(u, y + 0.05 * u); P.quadraticCurveTo(0, y + 0.05 * u - bend * u, -u, y + 0.05 * u); P.closePath();
+          c.fillStyle = cellG(LAP, 0, y - bend * u, 0, y + 0.05 * u); c.fill(P);
+          if (fine) { c.strokeStyle = 'rgba(255, 250, 220, 0.55)'; c.lineWidth = u * 0.006; c.beginPath(); c.moveTo(-u, y - 0.012 * u); c.quadraticCurveTo(0, y - 0.012 * u - bend * u, u, y - 0.012 * u); c.stroke(); }
+        }
+        const side = c.createLinearGradient(-0.8 * u, 0, 0.8 * u, 0); side.addColorStop(0, 'rgba(40, 20, 0, 0.45)'); side.addColorStop(0.3, 'rgba(255, 245, 200, 0.12)'); side.addColorStop(0.55, 'rgba(30, 15, 0, 0)'); side.addColorStop(1, 'rgba(40, 20, 0, 0.5)');
+        c.fillStyle = side; c.fillRect(-u, -u, 2 * u, 2 * u);
+        const top = c.createRadialGradient(-0.12 * u, -0.7 * u, 0, -0.12 * u, -0.7 * u, 0.4 * u); top.addColorStop(0, 'rgba(255, 252, 230, 0.55)'); top.addColorStop(1, 'rgba(255, 252, 230, 0)');
+        c.fillStyle = top; c.fillRect(-u, -u, 2 * u, u);
+        c.restore();
+        c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.6, u * 0.014); c.stroke(N);
+        // ---- the ears, pierced ----
+        [-1, 1].forEach((d) => {
+          c.fillStyle = gold(d * 0.26 * u, -0.18 * u, d * 0.36 * u, 0.05 * u); jwEll(c, d * 0.305 * u, -0.06 * u, 0.055 * u, 0.11 * u); c.fill();
+          c.strokeStyle = '#6e4504'; c.lineWidth = Math.max(0.4, u * 0.01); c.stroke();
+          if (fine) { c.strokeStyle = 'rgba(110, 70, 4, 0.6)'; c.beginPath(); c.ellipse(d * 0.31 * u, -0.07 * u, 0.028 * u, 0.07 * u, 0, -Math.PI * 0.4, Math.PI * 0.9); c.stroke(); c.fillStyle = '#2a1802'; jwEll(c, d * 0.305 * u, 0.025 * u, 0.012 * u, 0.012 * u); c.fill(); }
+        });
+        // ---- the neck and the face, modelled ----
+        c.fillStyle = gold(-0.17 * u, 0.1 * u, 0.17 * u, 0.46 * u); c.fillRect(-0.17 * u, 0.08 * u, 0.34 * u, 0.38 * u);
+        c.fillStyle = 'rgba(60, 30, 0, 0.35)'; c.fillRect(-0.17 * u, 0.08 * u, 0.34 * u, 0.08 * u);
+        phGoldFace(c, u, fine, true);
+        // ---- the broad collar: rows of inlay between gold, drop pendants, falcon-head terminals ----
+        const cy = 0.42 * u;
+        const LAPc = ['#5a7ee8', '#1d3fa8', '#0c2266'], TQc = ['#62d8c4', '#19a090', '#0a5a50'], CAc = ['#f27e52', '#c2321f', '#6a1404'];
+        const rows = [[0.2, 0.24, null], [0.24, 0.285, LAPc], [0.285, 0.31, null], [0.31, 0.355, TQc], [0.355, 0.38, null], [0.38, 0.425, CAc], [0.425, 0.45, null], [0.45, 0.5, 'drop']];
+        c.fillStyle = 'rgba(0, 0, 0, 0.3)'; c.beginPath(); c.arc(u * 0.02, cy + u * 0.03, 0.52 * u, 0, Math.PI); c.fill();
+        rows.forEach(([ri, ro, col], k) => {
+          c.beginPath(); c.arc(0, cy, ro * u, 0, Math.PI); c.arc(0, cy, ri * u, Math.PI, 0, true); c.closePath();
+          if (!col) { c.fillStyle = gold(-0.5 * u, cy, 0.5 * u, cy + 0.5 * u); c.fill(); if (fine) { const n = Math.round(ro * 70); for (let i = 0; i <= n; i++) { const a = Math.PI * (i / n); jwGran(c, Math.cos(a) * (ri + ro) / 2 * u, cy + Math.sin(a) * (ri + ro) / 2 * u, (ro - ri) * u * 0.24, F); } } return; }
+          if (col === 'drop') {
+            c.fillStyle = gold(-0.5 * u, cy, 0.5 * u, cy + 0.5 * u); c.fill();
+            const n = fine ? 26 : 14; for (let i = 0; i < n; i++) { const a = Math.PI * ((i + 0.5) / n), r = (ri + 0.025) * u; c.save(); c.translate(Math.cos(a) * r, cy + Math.sin(a) * r); c.rotate(a - Math.PI / 2); const cc = [LAPc, CAc, TQc][i % 3]; c.beginPath(); c.moveTo(0, -0.016 * u); c.bezierCurveTo(0.018 * u, -0.006 * u, 0.012 * u, 0.026 * u, 0, 0.032 * u); c.bezierCurveTo(-0.012 * u, 0.026 * u, -0.018 * u, -0.006 * u, 0, -0.016 * u); c.fillStyle = cellG(cc, 0, -0.016 * u, 0, 0.032 * u); c.fill(); c.restore(); }
+            return;
+          }
+          c.fillStyle = gold(-0.5 * u, cy, 0.5 * u, cy + 0.5 * u); c.fill();
+          const n = fine ? Math.round(ro * 90) : Math.round(ro * 40);
+          for (let i = 0; i < n; i++) { const a0 = Math.PI * (i / n) + 0.012, a1 = Math.PI * ((i + 1) / n) - 0.012; c.beginPath(); c.arc(0, cy, (ro - 0.006) * u, a0, a1); c.arc(0, cy, (ri + 0.006) * u, a1, a0, true); c.closePath(); c.fillStyle = cellG(col, 0, cy + ri * u, 0, cy + ro * u); c.fill(); }
+        });
+        c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.5, u * 0.01); c.beginPath(); c.arc(0, cy, 0.5 * u, 0, Math.PI); c.stroke();
+        for (const d of [-1, 1]) { // the falcon heads that close the collar on the shoulders
+          c.save(); c.translate(d * 0.53 * u, cy + 0.02 * u); c.scale(d, 1);
+          c.fillStyle = gold(-0.06 * u, -0.06 * u, 0.06 * u, 0.06 * u); c.beginPath(); c.moveTo(-0.05 * u, 0.05 * u); c.quadraticCurveTo(-0.07 * u, -0.04 * u, 0.0, -0.065 * u); c.quadraticCurveTo(0.06 * u, -0.06 * u, 0.065 * u, -0.01 * u); c.lineTo(0.035 * u, 0.0); c.quadraticCurveTo(0.03 * u, 0.04 * u, -0.05 * u, 0.05 * u); c.fill();
+          c.strokeStyle = '#5c3a03'; c.lineWidth = Math.max(0.4, u * 0.007); c.stroke();
+          c.fillStyle = LAP[2]; jwEll(c, 0.015 * u, -0.03 * u, 0.012 * u, 0.01 * u); c.fill();
+          c.strokeStyle = LAP[1]; c.lineWidth = Math.max(0.4, u * 0.008); c.beginPath(); c.moveTo(0.012 * u, -0.02 * u); c.quadraticCurveTo(0.0, 0.01 * u, 0.018 * u, 0.03 * u); c.stroke();
+          c.restore();
+        }
+        if (fine) { jwGlint(c, -0.12 * u, -0.6 * u, u * 0.06); jwGlint(c, -0.1 * u, -0.05 * u, u * 0.04); }
+        c.restore();
+      }
+      // ===== The sarcophagus once it is solid gold, after Tutankhamun's coffins: a nemes of blue glass, the golden face, a broad collar of inlay, crossed arms with real hands closed on the crook and the flail, the wings of Nekhbet, rishi feathers, a column of signs =====
+      function sarcoDetails(c, W, H, mode, incise, paint) {
+        if (mode !== 'gold') { sarcoDetails0(c, W, H, mode, incise, paint); return; }
+        const F = ['#fff8d2', '#f6cf55', '#c99220', '#6e4504'], fine = W >= 40;
+        const LAP = ['#5a7ee8', '#1d3fa8', '#0c2266'], TQ = ['#62d8c4', '#19a090', '#0a5a50'], CA = ['#f27e52', '#c2321f', '#6a1404'];
+        const COLS = [LAP, CA, TQ];
+        const gold = (x0, y0, x1, y1) => jwMetal(c, x0, y0, x1, y1, F);
+        const cellG = (col, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, col[0]); g.addColorStop(0.5, col[1]); g.addColorStop(1, col[2]); return g; };
+        const lw = Math.max(0.5, W * 0.008), edge = '#5c3a03';
+        const Y = (f) => -H * f;
+        c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+        // ---- the nemes: stripes of blue glass on the lappets and the head ----
+        const nemes = new Path2D();
+        nemes.moveTo(-W * 0.33, Y(0.95)); nemes.lineTo(-W * 0.5, Y(0.8)); nemes.lineTo(-W * 0.5, Y(0.715)); nemes.lineTo(-W * 0.23, Y(0.715));
+        nemes.lineTo(-W * 0.23, Y(0.9)); nemes.lineTo(W * 0.23, Y(0.9)); nemes.lineTo(W * 0.23, Y(0.715)); nemes.lineTo(W * 0.5, Y(0.715)); nemes.lineTo(W * 0.5, Y(0.8)); nemes.lineTo(W * 0.33, Y(0.95)); nemes.closePath();
+        const head = new Path2D(); head.moveTo(-W * 0.34, Y(0.95)); head.bezierCurveTo(-W * 0.3, Y(0.99), -W * 0.2, Y(1.0), 0, Y(1.0)); head.bezierCurveTo(W * 0.2, Y(1.0), W * 0.3, Y(0.99), W * 0.34, Y(0.95)); head.closePath();
+        c.save(); c.clip(nemes);
+        for (let k = 0; k < 10; k++) { const y = Y(0.95 - k * 0.025); c.fillStyle = cellG(LAP, 0, y, 0, y + H * 0.012); c.fillRect(-W * 0.55, y, W * 1.1, H * 0.012); if (fine) { c.fillStyle = 'rgba(255, 250, 220, 0.6)'; c.fillRect(-W * 0.55, y - H * 0.003, W * 1.1, H * 0.0025); } }
+        c.restore();
+        c.save(); c.clip(head);
+        for (let k = 0; k < 3; k++) { const y = Y(0.995 - k * 0.016); c.fillStyle = cellG(LAP, 0, y, 0, y + H * 0.007); c.beginPath(); c.moveTo(-W * 0.4, y + H * 0.01); c.quadraticCurveTo(0, y - H * 0.006, W * 0.4, y + H * 0.01); c.lineTo(W * 0.4, y + H * 0.017); c.quadraticCurveTo(0, y + H * 0.001, -W * 0.4, y + H * 0.017); c.closePath(); c.fill(); }
+        c.restore();
+        c.strokeStyle = edge; c.lineWidth = lw; c.stroke(nemes);
+        // ---- the broad collar ----
+        const cy = Y(0.715), K = 0.45;
+        const ring = (r0, r1, col, n) => {
+          c.beginPath(); c.ellipse(0, cy, r1, r1 * K, 0, 0.03 * Math.PI, 0.97 * Math.PI); c.ellipse(0, cy, r0, r0 * K, 0, 0.97 * Math.PI, 0.03 * Math.PI, true); c.closePath();
+          c.fillStyle = gold(-r1, cy, r1, cy + r1 * K); c.fill();
+          if (!col) { if (fine) { const m = Math.round(r1 / W * 60); for (let i = 0; i <= m; i++) { const a = Math.PI * (0.04 + 0.92 * i / m), r = (r0 + r1) / 2; jwGran(c, Math.cos(a) * r, cy + Math.sin(a) * r * K, (r1 - r0) * 0.3, F); } } return; }
+          for (let i = 0; i < n; i++) { const a0 = Math.PI * (0.04 + 0.92 * i / n) + 0.01, a1 = Math.PI * (0.04 + 0.92 * (i + 1) / n) - 0.01; c.beginPath(); c.ellipse(0, cy, r1 - W * 0.004, (r1 - W * 0.004) * K, 0, a0, a1); c.ellipse(0, cy, r0 + W * 0.004, (r0 + W * 0.004) * K, 0, a1, a0, true); c.closePath(); c.fillStyle = cellG(col, 0, cy + r0 * K, 0, cy + r1 * K); c.fill(); }
+        };
+        const bands = [[0.16, 0.19, null], [0.19, 0.235, LAP], [0.235, 0.255, null], [0.255, 0.3, TQ], [0.3, 0.32, null], [0.32, 0.365, CA], [0.365, 0.385, null], [0.385, 0.43, LAP], [0.43, 0.45, null]];
+        bands.forEach(([a, b, col]) => ring(W * a, W * b, col, fine ? Math.round(b * 70) : Math.round(b * 30)));
+        const nd = fine ? 22 : 12; for (let i = 0; i < nd; i++) { const a = Math.PI * (0.06 + 0.88 * (i + 0.5) / nd), r = W * 0.465; c.save(); c.translate(Math.cos(a) * r, cy + Math.sin(a) * r * K); c.rotate(a - Math.PI / 2); c.beginPath(); c.moveTo(0, -W * 0.012); c.bezierCurveTo(W * 0.014, -W * 0.004, W * 0.01, W * 0.02, 0, W * 0.026); c.bezierCurveTo(-W * 0.01, W * 0.02, -W * 0.014, -W * 0.004, 0, -W * 0.012); c.fillStyle = cellG(COLS[i % 3], 0, -W * 0.012, 0, W * 0.026); c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, W * 0.003); c.stroke(); c.restore(); }
+        // ---- the golden face, as on the mask ----
+        const fy = Y(0.83), u = W * 0.63, sy = (H * 0.138) / (0.68 * u);
+        c.save(); c.translate(0, fy + 0.03 * u * sy); c.scale(1, sy); phGoldFace(c, u, fine, false); c.restore();
+        // ---- the wings of Nekhbet across the chest ----
+        const wy = Y(0.535);
+        [-1, 1].forEach((d) => {
+          for (let row = 0; row < 3; row++) {
+            const n = 7 - row;
+            for (let k = 0; k < n; k++) {
+              const x0 = d * W * (0.03 + k * 0.064), y0 = wy + row * H * 0.02 + k * H * 0.0045, fw = W * 0.066, fh = H * (0.022 - row * 0.002);
+              const P = new Path2D(); P.moveTo(x0, y0); P.lineTo(x0 + d * fw, y0 + fh * 0.12); P.quadraticCurveTo(x0 + d * fw * 1.05, y0 + fh, x0 + d * fw * 0.5, y0 + fh * 1.05); P.lineTo(x0, y0 + fh * 0.92); P.closePath();
+              c.fillStyle = cellG(COLS[(row + k) % 3], x0, y0, x0, y0 + fh); c.fill(P); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.35, W * 0.006); c.stroke(P);
+              if (fine) { c.fillStyle = 'rgba(255, 255, 255, 0.3)'; jwEll(c, x0 + d * fw * 0.35, y0 + fh * 0.3, fw * 0.14, fh * 0.12); c.fill(); }
+            }
+          }
+        });
+        // ---- the rishi feathers wrapped around the legs ----
+        const out = sarcoOutline(W, H);
+        c.save(); c.clip(out);
+        const r0 = W * 0.045;
+        for (let row = 0, y = Y(0.45); y < Y(0.29); row++, y += r0 * 1.05) {
+          for (let x = -W * 0.5 + (row % 2) * r0; x < W * 0.5; x += r0 * 2) {
+            if (Math.abs(x) < W * 0.09) continue;
+            const P = new Path2D(); P.moveTo(x - r0, y); P.lineTo(x - r0, y + r0 * 0.5); P.arc(x, y + r0 * 0.5, r0, Math.PI, 0, true); P.lineTo(x + r0, y); P.closePath();
+            c.fillStyle = cellG(COLS[(row + Math.round(x / r0)) % 3 < 0 ? 0 : (row + Math.round(x / r0 + 20)) % 3], x, y, x, y + r0 * 1.5); c.fill(P); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.35, W * 0.006); c.stroke(P);
+          }
+        }
+        c.fillStyle = 'rgba(40, 20, 0, 0.0)';
+        c.restore();
+        // ---- the column of signs down the legs, framed in gold ----
+        const gx = 0, cw = W * 0.15, gy0 = Y(0.45), gy1 = Y(0.07);
+        c.fillStyle = gold(-cw, 0, cw, 0); c.fillRect(gx - cw / 2 - W * 0.015, gy0, cw + W * 0.03, gy1 - gy0);
+        c.fillStyle = cellG(['#28449a', '#14245a', '#0a1236'], gx - cw / 2, 0, gx + cw / 2, 0); c.fillRect(gx - cw / 2, gy0 + H * 0.004, cw, gy1 - gy0 - H * 0.008);
+        c.strokeStyle = '#fde68a'; c.fillStyle = '#fde68a'; c.lineWidth = Math.max(0.5, W * 0.009);
+        const nSig = 11, step = (gy1 - gy0) / (nSig + 0.5);
+        for (let k = 0; k < nSig; k++) {
+          const y = gy0 + step * (k + 0.75), s = W * 0.032;
+          switch (k % 6) {
+            case 0: c.beginPath(); c.ellipse(gx, y - s * 0.55, s * 0.32, s * 0.4, 0, 0, TAU); c.moveTo(gx - s * 0.6, y - s * 0.1); c.lineTo(gx + s * 0.6, y - s * 0.1); c.moveTo(gx, y - s * 0.1); c.lineTo(gx, y + s * 0.8); c.stroke(); break; // ankh
+            case 1: c.beginPath(); c.moveTo(gx, y + s * 0.8); c.lineTo(gx, y - s * 0.7); for (let q = 0; q < 4; q++) { c.moveTo(gx - s * 0.45, y - s * (0.7 - q * 0.22)); c.lineTo(gx + s * 0.45, y - s * (0.7 - q * 0.22)); } c.stroke(); break; // djed
+            case 2: circle(c, gx, y - s * 0.1, s * 0.4); c.fill(); c.beginPath(); c.moveTo(gx - s * 0.7, y + s * 0.55); c.lineTo(gx + s * 0.7, y + s * 0.55); c.stroke(); break; // sun over the ground
+            case 3: c.beginPath(); c.moveTo(gx, y + s * 0.8); c.lineTo(gx, y - s * 0.5); c.lineTo(gx + s * 0.35, y - s * 0.75); c.moveTo(gx, y + s * 0.8); c.lineTo(gx - s * 0.25, y + s * 0.6); c.stroke(); break; // was sceptre
+            case 4: c.beginPath(); c.moveTo(gx - s * 0.6, y + s * 0.3); c.quadraticCurveTo(gx, y - s * 0.6, gx + s * 0.6, y + s * 0.3); c.closePath(); c.fill(); break; // bread loaf
+            default: c.beginPath(); for (let q = -1; q <= 1; q++) { c.moveTo(gx - s * 0.6, y + q * s * 0.3); for (let x = -0.6; x <= 0.6; x += 0.3) c.lineTo(gx + x * s, y + q * s * 0.3 + (Math.round(x / 0.3) % 2 ? -1 : 1) * s * 0.1); } c.stroke(); // water
+          }
+        }
+        // ---- the crossed arms and the hands closed on the crook and the flail ----
+        const ay = Y(0.6);
+        const fistR = [W * 0.12, Y(0.632)], fistL = [-W * 0.12, Y(0.624)];
+        // the crook (in the left fist, rising to the right shoulder) and the flail (in the right fist, rising to the left shoulder), behind the hands
+        const crookTop = [W * 0.22, Y(0.7)], flailTop = [-W * 0.22, Y(0.692)];
+        const banded = (x0, y0, x1, y1, wd, n) => {
+          c.strokeStyle = F[3]; c.lineWidth = wd * 1.25; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+          for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n; c.strokeStyle = i % 2 ? gold(x0, y0, x1, y1) : cellG(LAP, x0 - wd, y0, x0 + wd, y0); c.lineWidth = wd; c.lineCap = 'butt'; c.beginPath(); c.moveTo(x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0); c.lineTo(x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1); c.stroke(); }
+          c.lineCap = 'round';
+        };
+        banded(-W * 0.06, Y(0.555), crookTop[0] - W * 0.05, crookTop[1] + H * 0.004, W * 0.042, fine ? 12 : 6);
+        c.strokeStyle = F[3]; c.lineWidth = W * 0.056; c.beginPath(); c.arc(crookTop[0], crookTop[1], W * 0.055, Math.PI * 1.02, Math.PI * 2.05); c.stroke(); // the hook
+        c.strokeStyle = cellG(LAP, crookTop[0], crookTop[1] - W * 0.06, crookTop[0], crookTop[1]); c.lineWidth = W * 0.042; c.stroke();
+        jwGran(c, crookTop[0] + W * 0.057, crookTop[1] + W * 0.004, W * 0.024, F);
+        banded(W * 0.06, Y(0.555), flailTop[0], flailTop[1], W * 0.038, fine ? 11 : 5);
+        jwGran(c, flailTop[0], flailTop[1], W * 0.026, F);
+        for (let k = 0; k < 3; k++) { // the three beaded strands of the flail
+          const ex = flailTop[0] - W * (0.08 + k * 0.035), ey = flailTop[1] + H * (0.05 + k * 0.012), m = fine ? 6 : 3;
+          for (let j = 1; j <= m; j++) { const t = j / (m + 0.5), x = flailTop[0] + (ex - flailTop[0]) * t, yy = flailTop[1] + (ey - flailTop[1]) * t * t; c.save(); c.translate(x, yy); c.rotate(Math.atan2(ey - flailTop[1], ex - flailTop[0]) + 0.3); const cc = COLS[(k + j) % 3]; c.fillStyle = j % 2 ? cellG(cc, -W * 0.02, 0, W * 0.02, 0) : gold(-W * 0.02, -W * 0.01, W * 0.02, W * 0.01); jwEll(c, 0, 0, W * 0.02, W * 0.011); c.fill(); c.restore(); }
+          c.fillStyle = gold(ex - W * 0.02, ey, ex + W * 0.02, ey + W * 0.03); c.beginPath(); c.moveTo(ex - W * 0.014, ey); c.lineTo(ex + W * 0.014, ey); c.lineTo(ex, ey + W * 0.035); c.closePath(); c.fill();
+        }
+        // the forearms, from the shoulders to the wrists, with bracelets of inlay
+        const arm = (sx, sy2, fx, fy2, d) => {
+          const nx = -(fy2 - sy2), ny = fx - sx, L = Math.hypot(nx, ny), ux = nx / L, uy = ny / L;
+          const w0 = W * 0.075, w1 = W * 0.05;
+          const A = new Path2D(); A.moveTo(sx + ux * w0, sy2 + uy * w0); A.quadraticCurveTo((sx + fx) / 2 + ux * w0 * 1.05, (sy2 + fy2) / 2 + uy * w0 * 1.05 - H * 0.008, fx + ux * w1, fy2 + uy * w1); A.lineTo(fx - ux * w1, fy2 - uy * w1); A.quadraticCurveTo((sx + fx) / 2 - ux * w0 * 0.9, (sy2 + fy2) / 2 - uy * w0 * 0.9 - H * 0.006, sx - ux * w0, sy2 - uy * w0); A.closePath();
+          c.fillStyle = 'rgba(40, 20, 0, 0.35)'; c.save(); c.translate(W * 0.01, H * 0.006); c.fill(A); c.restore();
+          c.fillStyle = gold(sx - w0, sy2 - w0, sx + w0, sy2 + w0); jwEll(c, sx, sy2, w0, w0); c.fill();
+          c.fillStyle = gold(sx, sy2 - w0, fx, fy2 + w0); c.fill(A); c.strokeStyle = edge; c.lineWidth = lw; c.stroke(A);
+          c.strokeStyle = 'rgba(255, 252, 225, 0.6)'; c.lineWidth = Math.max(0.5, H * 0.004); c.beginPath(); c.moveTo(sx + ux * w0 * 0.6, sy2 + uy * w0 * 0.6); c.quadraticCurveTo((sx + fx) / 2 + ux * w0 * 0.7, (sy2 + fy2) / 2 + uy * w0 * 0.7 - H * 0.01, fx + ux * w1 * 0.5, fy2 + uy * w1 * 0.5); c.stroke();
+          // the bracelet near the wrist
+          const bt = 0.8, bx = sx + (fx - sx) * bt, by = sy2 + (fy2 - sy2) * bt, bw2 = W * 0.028;
+          const dx = (fx - sx) / Math.hypot(fx - sx, fy2 - sy2), dy = (fy2 - sy2) / Math.hypot(fx - sx, fy2 - sy2);
+          const wb = w1 * 1.35 + (w0 - w1) * (1 - bt);
+          const Q = (t, s) => [bx + dx * t + ux * s, by + dy * t + uy * s];
+          const band = (t0, t1, col) => { const a = Q(t0, -wb), b = Q(t1, -wb), cc = Q(t1, wb), dd = Q(t0, wb); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(cc[0], cc[1]); c.lineTo(dd[0], dd[1]); c.closePath(); c.fillStyle = col; c.fill(); };
+          band(-bw2 * 1.6, bw2 * 1.6, gold(bx - wb, by - wb, bx + wb, by + wb));
+          if (fine) { const m = 4; for (let i = 0; i < m; i++) { const s0 = -wb + (2 * wb * i) / m + wb * 0.05, s1 = -wb + (2 * wb * (i + 1)) / m - wb * 0.05; const a = Q(-bw2, s0), b = Q(bw2, s0), cc = Q(bw2, s1), dd = Q(-bw2, s1); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(cc[0], cc[1]); c.lineTo(dd[0], dd[1]); c.closePath(); c.fillStyle = cellG(COLS[(i + (d > 0 ? 1 : 0)) % 3], a[0], a[1], cc[0], cc[1]); c.fill(); } }
+          else band(-bw2, bw2, LAP[1]);
+        };
+        // the hand: a closed fist seen from above, four fingers curled over the shaft, the thumb laid along it
+        const fist = (x, y, d, ang) => {
+          const fw = W * 0.075, fh = W * 0.1;
+          c.save(); c.translate(x, y); c.rotate(ang || 0);
+          c.fillStyle = 'rgba(40, 20, 0, 0.4)'; jwEll(c, W * 0.008, H * 0.006, fw * 0.62, fh * 0.62); c.fill();
+          c.fillStyle = gold(-fw, -fh, fw, fh); c.beginPath(); c.roundRect(-fw * 0.55, -fh * 0.55, fw * 1.1, fh * 1.1, fh * 0.35); c.fill(); c.strokeStyle = edge; c.lineWidth = lw; c.stroke();
+          for (let i = 0; i < 4; i++) { // the curled fingers, each with its knuckle catching the light
+            const fx = d * (-fw * 0.38 + i * fw * 0.25), fl = fh * (0.95 - Math.abs(i - 1.5) * 0.08);
+            c.fillStyle = gold(fx - fw * 0.12, -fl / 2, fx + fw * 0.12, fl / 2); c.beginPath(); c.roundRect(fx - fw * 0.12, -fl * 0.52, fw * 0.24, fl * 1.04, fw * 0.11); c.fill();
+            c.strokeStyle = edge; c.lineWidth = Math.max(0.35, lw * 0.8); c.stroke();
+            if (fine) { c.fillStyle = 'rgba(255, 252, 228, 0.75)'; jwEll(c, fx - fw * 0.03, -fl * 0.28, fw * 0.06, fl * 0.12); c.fill(); c.strokeStyle = 'rgba(92, 58, 3, 0.55)'; c.lineWidth = Math.max(0.3, lw * 0.6); c.beginPath(); c.moveTo(fx - fw * 0.09, fl * 0.12); c.quadraticCurveTo(fx, fl * 0.2, fx + fw * 0.09, fl * 0.12); c.stroke(); c.fillStyle = 'rgba(255, 240, 200, 0.6)'; c.beginPath(); c.roundRect(fx - fw * 0.07, fl * 0.24, fw * 0.14, fl * 0.2, fw * 0.05); c.fill(); }
+          }
+          // the thumb, wrapped over the shaft
+          c.fillStyle = gold(-fw, -fh, fw, fh); c.beginPath(); c.ellipse(-d * fw * 0.5, -fh * 0.15, fw * 0.32, fh * 0.26, d * 0.5, 0, TAU); c.fill(); c.strokeStyle = edge; c.lineWidth = lw; c.stroke();
+          if (fine) { c.fillStyle = 'rgba(255, 245, 210, 0.7)'; c.beginPath(); c.ellipse(-d * fw * 0.66, -fh * 0.22, fw * 0.1, fh * 0.12, d * 0.5, 0, TAU); c.fill(); }
+          c.restore();
+        };
+        c.save(); c.clip(out);
+        arm(-W * 0.4, Y(0.565), fistR[0] - W * 0.03, fistR[1] + H * 0.002, -1); // the forearms cross on the chest, each fist near the opposite shoulder
+        fist(fistR[0], fistR[1], 1, Math.atan2(crookTop[1] + H * 0.004 - Y(0.555), crookTop[0] - W * 0.05 + W * 0.06));
+        arm(W * 0.4, Y(0.575), fistL[0] + W * 0.03, fistL[1] + H * 0.002, 1);
+        fist(fistL[0], fistL[1], -1, Math.atan2(flailTop[1] - Y(0.555), flailTop[0] - W * 0.06) + Math.PI);
+        c.restore();
+        c.restore();
       }
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
