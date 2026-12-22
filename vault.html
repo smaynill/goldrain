@@ -2704,10 +2704,9 @@
           if (isDust) s *= 0.5;
           if (state.lookCoins) { // look « pièces d'or » : surtout des pièces dans la masse
             // (une liasse couvre ~5 fois la surface d'une pièce : dans la masse, on en garde peu)
-            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.88 : 0.8)) { v = 1; kind = 'coin'; }
+            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.88 : (kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.8)) { v = 1; kind = 'coin'; }
             else if (kind === 'gem' && v >= 500 && Math.random() < 0.75) s *= 0.5;
           }
-          if (BURST_ALWAYS[kind]) { v = 1; kind = 'coin'; } // bags of gold are never buried whole: inside the pile they are only coins
           const rot = (Math.random() - 0.5) * (kind === 'coin' ? 0.9 : 1.6);
           const tilt = 0.45 + Math.random() * 0.55;
           const style = pickRandomCoinStyle();
@@ -3309,7 +3308,7 @@
       function shouldBurst(kind, v) {
         if (!state.lookCoins) return false;
         if (BURST_ALWAYS[kind]) return true;
-        if (BURST_OFTEN[kind]) return Math.random() < 0.75;
+        if (BURST_OFTEN[kind]) return Math.random() < ((kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.75);
         if (kind === 'bill') return Math.random() < 0.6; // liasses : plus de la moitié deviennent des pièces
         if (kind === 'gem' && v >= 500) return Math.random() < 0.75;
         return false;
@@ -3347,7 +3346,7 @@
       function addSampledItem(x, z, v, geom) {
         const kind = itemKind(v);
         if (kind === 'dust') return; // pas d'objet en surface : la poussière est déjà dans le grain du tas
-        if (state.lookCoins && (BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && (BURST_ALWAYS[kind] || Math.random() < (kind === 'bill' ? 0.65 : 0.8))) { // bags always burst
+        if (state.lookCoins && (BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.65 : (kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.8)) {
           const it = addItemXZ(x, z, 1, 'coin', pickRandomCoinStyle(), geom);
           it.from = v;
           it.fromKind = kind;
