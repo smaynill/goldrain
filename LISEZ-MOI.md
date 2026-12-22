@@ -21,6 +21,7 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `vault-nights.html`, `vault-3d-nights.html` | The Gold Rain, édition 1001 Nuits — trésors des Mille et Une Nuits : le jardin du palais et le Trône du Paon en 2D, la caverne d'Ali Baba et le djinn de la lampe en 3D |
 | `vault-india.html`, `vault-3d-india.html` | The Gold Rain, édition Inde — trésors de l'Inde : le puits à degrés (baori) du Rajasthan et l'échiquier du sage en 2D, le Sheesh Mahal, palais des miroirs, en 3D |
 | `vault-tsars.html`, `vault-3d-tsars.html` | The Gold Rain, édition Tsars — trésors de la Russie impériale : la place Rouge sous la neige et l'œuf Fabergé géant en 2D, la Chambre d'ambre du palais Catherine en 3D |
+| `vault-shogun.html`, `vault-3d-shogun.html` | The Gold Rain, édition Shogun — trésors du Japon d'Edo : le Pavillon d'or (Kinkaku-ji) sous la neige et le bateau au trésor en 2D, le pavillon de thé doré de Hideyoshi en 3D |
 | `og-image-pharaoh.jpg` | Image d'aperçu des partages pour l'édition Pharaon (2D) |
 | `og-image-pharaoh-3d.jpg` | Image d'aperçu des partages pour l'édition Pharaon 3D |
 | `og-image-mansa-musa.jpg` | Image d'aperçu des partages pour l'édition Afrique de l'Ouest 2D |
@@ -35,6 +36,8 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `og-image-india-3d.jpg` | Image d'aperçu des partages pour l'édition Inde 3D |
 | `og-image-tsars.jpg` | Image d'aperçu des partages pour l'édition Tsars 2D |
 | `og-image-tsars-3d.jpg` | Image d'aperçu des partages pour l'édition Tsars 3D |
+| `og-image-shogun.jpg` | Image d'aperçu des partages pour l'édition Shogun 2D |
+| `og-image-shogun-3d.jpg` | Image d'aperçu des partages pour l'édition Shogun 3D |
 | `og-image-gold-rain.jpg` | Image d'aperçu des partages pour The Gold Rain 2D |
 | `og-image-gold-rain-3d.jpg` | Image d'aperçu des partages pour The Gold Rain 3D |
 | `og-image-christmas.jpg` | Image d'aperçu des partages pour l'édition de Noël (2D et 3D) |
@@ -65,7 +68,7 @@ Achetez le domaine chez un registraire (par exemple `goldrain.ca` s'il est libre
 
 ## Référencement Google (SEO)
 
-Chaque page contient déjà un titre et une description pour Google, des données structurées (application et FAQ) et un texte explicatif avec FAQ sous l'outil. `sitemap.xml`, `robots.txt` et `og-image.png` (l'image d'aperçu pour les partages) sont prêts. The Gold Rain 2D (`og-image-gold-rain.jpg`), The Gold Rain 3D (`og-image-gold-rain-3d.jpg`) et les éditions Noël (`og-image-christmas.jpg`), Pharaon (`og-image-pharaoh.jpg` en 2D, `og-image-pharaoh-3d.jpg` en 3D), Empereur (`og-image-emperor.jpg`) et Amériques (`og-image-americas.jpg` en 2D, `og-image-americas-3d.jpg` en 3D) ont chacune leur propre image d'aperçu ; les autres pages utilisent `og-image.png`.
+Chaque page contient déjà un titre et une description pour Google, des données structurées (application et FAQ) et un texte explicatif avec FAQ sous l'outil. `sitemap.xml`, `robots.txt` et `og-image.png` (l'image d'aperçu pour les partages) sont prêts. The Gold Rain (2D et 3D) et chaque édition (Noël, Pharaon, Afrique de l'Ouest, Empereur, Amériques, 1001 Nuits, Inde, Tsars, Shogun) ont leur propre image d'aperçu (voir le tableau plus haut) ; les autres pages utilisent `og-image.png`.
 
 Quand le nom de domaine sera choisi :
 1. Dans `sitemap.xml` et `robots.txt`, remplacez `https://YOUR-DOMAIN` par votre adresse (par exemple `https://goldrain.ca`). Ou demandez à Claude de le faire : il ajoutera aussi les liens canoniques, les liens FR/EN (hreflang) et l'image d'aperçu dans chaque page.
