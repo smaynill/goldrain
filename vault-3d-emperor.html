@@ -385,7 +385,7 @@
           <button type="button" class="denom-chip is-ingot" data-denom="10000" title="Large blue-and-white jar with a dragon: $10,000">💰 $10k</button>
           <button type="button" class="denom-chip is-ingot" data-denom="100000" title="Jade bi disc, the symbol of heaven: $100,000">🧈 $100k</button>
           <button type="button" class="denom-chip is-ingot" data-denom="1000000" title="Bronze ding cauldron: $1 M">🔐 $1M</button>
-          <button type="button" class="denom-chip is-ingot" data-denom="10000000" title="The Emperor's jade seal: $10 M">👑 $10M</button>
+          <button type="button" class="denom-chip is-ingot" data-denom="10000000" title="The phoenix crown of a Ming empress: $10 M">👑 $10M</button>
           <button type="button" class="denom-chip is-iou" data-denom="-100" title="Hungry rat: nibbles $100 of treasure when it lands">🐀 Rat −$100</button>
           <button type="button" class="denom-chip is-iou" data-denom="-1000" title="$1,000 rat">🐀 Rat −$1,000</button>
           <button type="button" class="denom-chip is-iou" data-denom="-10000" title="$10,000 rat">🐀 Rat −$10k</button>
@@ -537,7 +537,7 @@
 
     <article class="seo-article" lang="en">
       <h2>The Emperor's treasure: how big is a million in cash coins?</h2>
-      <p>This is <strong>The Gold Rain</strong> in its <strong>Emperor Edition</strong>, a stop in the series on the treasures of the ancient world. Here the money itself is the star. The small change is <strong>cash coins</strong>, round with a square hole: brass (it shone like gold when new), silver and gold (with a little dragon), a small roll on a red cord, and a long string of a thousand cash. The $100 bill becomes a <strong>Ming paper note</strong> that flutters down, gold bars become boat-shaped silver and gold ingots (<em>yuanbao</em>), the bags of gold become blue-and-white porcelain that tips over and pours out its contents without breaking, and the big pieces are a jade <em>bi</em> disc, a bronze <em>ding</em> cauldron and, worth ten million, the Emperor's jade seal. When the big treasures land, they burst into a shower of cash coins and solid gold (gold cakes, horse-hoof gold, folded gold leaves and stamped gold ingots), with a few jade bracelets, swaying hairpins, ruyi sceptres, court beads and kingfisher-feather ornaments. Debts arrive as hungry rats (a lucky sign in the Chinese zodiac, but not for your treasury) and taxes as imperial edicts on yellow silk.</p>
+      <p>This is <strong>The Gold Rain</strong> in its <strong>Emperor Edition</strong>, a stop in the series on the treasures of the ancient world. Here the money itself is the star. The small change is <strong>cash coins</strong>, round with a square hole: brass (it shone like gold when new), silver and gold (with a little dragon), a small roll on a red cord, and a long string of a thousand cash. The $100 bill becomes a <strong>Ming paper note</strong> that flutters down, gold bars become boat-shaped silver and gold ingots (<em>yuanbao</em>), the bags of gold become blue-and-white porcelain that tips over and pours out its contents without breaking, and the big pieces are a jade <em>bi</em> disc, a bronze <em>ding</em> cauldron and, worth ten million, the phoenix crown of a Ming empress or, in gems mode, the dragon’s pearl. When the big treasures land, they burst into a shower of cash coins and solid gold (gold cakes, horse-hoof gold, folded gold leaves and stamped gold ingots), with a few jade bracelets, swaying hairpins, ruyi sceptres, court beads and kingfisher-feather ornaments. Debts arrive as hungry rats (a lucky sign in the Chinese zodiac, but not for your treasury) and taxes as imperial edicts on yellow silk.</p>
 <p>In 2D, the treasure fills a great hall under red lanterns, in front of a landscape painting with misty mountains and a waterfall. A long carved dragon runs along the wall: the gold covers it coil by coil, until only its head is left, jaws open on its flaming pearl. In arranged mode, the treasure rises like a pagoda, each storey with a little roof of green tiles. In 3D, you are in a treasure room of the Forbidden City, with a coffered ceiling and its golden dragon, red pillars, two bronze guardian lions that sink up to their heads and ranks of terracotta warriors that the gold swallows one rank at a time. When the treasure is complete, the moon gate opens on a garden at night, with a full moon and fireworks (another Chinese invention). Watch for the incense smoke, the plum petals, the cat on its rounds and the crane flying through the painting, and turn on the sound for the guzheng, the bells, the stone chimes and the gong.</p>
 <h3>Paper money, and one of the first great inflations</h3>
 <p>China invented paper money. Merchants in Sichuan used paper notes called <em>jiaozi</em> in the early 11th century, and the Song government soon took over and issued its own. Under the Yuan dynasty of Kublai Khan, paper notes became the official money of the whole empire. Paper is cheap, so whenever the government needed money it was tempted to print more, and each note then bought less. By the end of the Yuan, in the 14th century, the notes were almost worthless. The Ming dynasty started again in 1375 with the <em>Da Ming Tongxing Baochao</em>, one of the largest banknotes ever printed (about 34 × 22 cm), worth one string of a thousand cash. It was printed in such quantities that it too lost most of its value within a few decades.</p>
@@ -713,7 +713,7 @@
         10000:    { name: 'South Sea pearl',          cut: 'pearl',  size: 1.3,  tex: 'none',  c: ['#fffdf5', '#f3e7c8', '#bfa77a'] },
         100000:   { name: 'Sapphire',                 cut: 'bezel',  size: 1.42, tex: 'clear', c: ['#dbeafe', '#2563eb', '#1e1b4b'] },
         1000000:  { name: 'Ruby',                     cut: 'bezel',  size: 1.58, tex: 'clear', c: ['#fee2e2', '#dc2626', '#450a0a'] },
-        10000000: { name: 'Imperial jadeite',         cut: 'carved', size: 1.8,  tex: 'none',  c: ['#d9fbd0', '#16a34a', '#064e1d'] }
+        10000000: { name: 'The dragon’s pearl',     cut: 'dragonpearl', size: 1.8,  tex: 'none',  c: ['#d9fbd0', '#16a34a', '#064e1d'] }
       };
       const GEM_FALLBACK = { name: 'Small quartz', cut: 'brilliant', size: 0.7, c: ['#ffffff', '#e5e7eb', '#8b93a1'] };
       function gemFor(v) { return GEMS[v] || GEM_FALLBACK; }
@@ -9131,7 +9131,7 @@
         if (k === 'bigIngot') return 'Great gold ingot (yuanbao)';
         if (k === 'pyramid') return 'Jade bi disc (the symbol of heaven)';
         if (k === 'chest') return 'Bronze ding cauldron';
-        if (k === 'crown') return "The Emperor's jade seal";
+        if (k === 'crown') return 'The phoenix crown of a Ming empress';
         if (k === 'ingot') return v === 500 ? 'Silver ingot (yuanbao)' : 'Gold ingot (yuanbao)';
         return 'Cash coin';
       }
@@ -9901,6 +9901,7 @@
       }
       function lxGem(c, value, w, tilt) {
         const g = gemFor(value);
+        if (g.cut === 'dragonpearl') { const gw0 = w * g.size * GEM_SCALE; c.save(); c.scale(1, 0.7 + 0.3 * tilt); lxDragonPearl(c, gw0 * 0.46, gw0); c.restore(); return true; }
         if (g.cut !== 'bezel' && g.cut !== 'carved') return false;
         const gw = w * g.size * GEM_SCALE, r = gw * 0.46, ky = 0.62 + 0.38 * tilt;
         const rnd = gkRand(Math.round(value) * 7 + 13);
@@ -10522,6 +10523,233 @@
         const gb = (yy, hw, hh) => { c.fillStyle = lgrad(c, x - hw, 0, x + hw, 0, [M[3], M[0], M[1], M[3]]); c.fillRect(x - hw, yy, hw * 2, hh); };
         gb(top - vh * 0.01, vw * 0.22, vh * 0.04); gb(top + vh * 0.34, vw * 0.14, vh * 0.03); gb(y - vh * 0.06, vw * 0.24, vh * 0.06);
         c.strokeStyle = 'rgba(10, 40, 80, 0.5)'; c.lineWidth = Math.max(0.4, w * 0.006); c.stroke(V);
+      }
+      // ===== Emperor: the two $10M treasures — the phoenix crown of a Ming empress, and the dragon’s pearl — and their place of honour at the end =====
+      function emDragon(c, x, y, s, flip, F) { // a little gold dragon of the crown, flying, a string of pearls hanging from its jaws
+        c.save(); c.translate(x, y); c.scale(flip ? -1 : 1, 1);
+        const P = [[-0.9, 0.35], [-0.55, -0.05], [-0.2, 0.25], [0.15, -0.1], [0.45, 0.1], [0.6, -0.15]].map(([a, b]) => [a * s, b * s]);
+        const path = () => { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length - 1; i++) { const mx = (P[i][0] + P[i + 1][0]) / 2, my = (P[i][1] + P[i + 1][1]) / 2; c.quadraticCurveTo(P[i][0], P[i][1], mx, my); } c.lineTo(P[P.length - 1][0], P[P.length - 1][1]); };
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        c.strokeStyle = F[3]; c.lineWidth = s * 0.3; path(); c.stroke();
+        c.strokeStyle = jwMetal(c, -s, -s * 0.4, s, s * 0.4, F); c.lineWidth = s * 0.23; path(); c.stroke();
+        c.strokeStyle = 'rgba(255, 252, 225, 0.7)'; c.lineWidth = s * 0.05; c.save(); c.translate(0, -s * 0.06); path(); c.stroke(); c.restore();
+        if (s > 6) { c.strokeStyle = 'rgba(110, 69, 4, 0.6)'; c.lineWidth = Math.max(0.3, s * 0.02); c.setLineDash([s * 0.04, s * 0.04]); path(); c.stroke(); c.setLineDash([]); // its scales
+          for (let i = 1; i < P.length - 1; i++) { c.fillStyle = F[1]; c.beginPath(); c.moveTo(P[i][0] - s * 0.05, P[i][1] - s * 0.06); c.lineTo(P[i][0], P[i][1] - s * 0.2); c.lineTo(P[i][0] + s * 0.06, P[i][1] - s * 0.06); c.fill(); } // its dorsal spines
+          for (const i of [1, 3]) { c.strokeStyle = F[2]; c.lineWidth = s * 0.05; c.beginPath(); c.moveTo(P[i][0], P[i][1] + s * 0.05); c.lineTo(P[i][0] - s * 0.08, P[i][1] + s * 0.22); c.lineTo(P[i][0] - s * 0.16, P[i][1] + s * 0.22); c.stroke(); } } // its claws
+        const hx = P[P.length - 1][0], hy = P[P.length - 1][1]; // the head, with horns, mane and whiskers
+        c.translate(hx, hy); c.scale(1.5, 1.5); c.translate(-hx, -hy);
+        c.fillStyle = jwMetal(c, hx - s * 0.2, hy - s * 0.2, hx + s * 0.2, hy + s * 0.2, F);
+        c.beginPath(); c.moveTo(hx - s * 0.1, hy - s * 0.1); c.quadraticCurveTo(hx + s * 0.1, hy - s * 0.2, hx + s * 0.3, hy - s * 0.05); c.lineTo(hx + s * 0.32, hy + s * 0.04); c.quadraticCurveTo(hx + s * 0.15, hy + s * 0.12, hx - s * 0.06, hy + s * 0.12); c.closePath(); c.fill();
+        c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, s * 0.04); c.beginPath(); c.moveTo(hx, hy - s * 0.12); c.quadraticCurveTo(hx - s * 0.05, hy - s * 0.32, hx - s * 0.18, hy - s * 0.36); c.moveTo(hx + s * 0.05, hy - s * 0.13); c.quadraticCurveTo(hx + s * 0.05, hy - s * 0.3, hx - s * 0.05, hy - s * 0.4); c.stroke();
+        c.beginPath(); c.moveTo(hx + s * 0.28, hy + s * 0.02); c.quadraticCurveTo(hx + s * 0.45, hy + s * 0.1, hx + s * 0.4, hy + s * 0.25); c.stroke();
+        c.fillStyle = '#b3121e'; jwEll(c, hx + s * 0.12, hy - s * 0.06, s * 0.03, s * 0.03); c.fill();
+        c.restore();
+        // the string of pearls from its jaws, ending in a ruby drop
+        const mx = x + (flip ? -1 : 1) * s * 0.92, my = y - s * 0.12;
+        const n = s > 8 ? 5 : 3;
+        for (let i = 0; i < n; i++) jwPearl(c, mx, my + s * 0.12 + i * s * 0.11, s * 0.05, Math.random);
+        jwBead(c, mx, my + s * 0.18 + n * s * 0.11, s * 0.06, s * 0.08, ['#ffb0b8', '#d0102e', '#7a0418', '#3a0008']);
+      }
+      function emPhoenix(c, x, y, s, flip, F) { // a phoenix of kingfisher feathers on gold, wings spread, long tail plumes
+        c.save(); c.translate(x, y); c.scale(flip ? -1 : 1, 1);
+        const KF = (x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#0a2a7a'); g.addColorStop(0.5, '#1a7ad0'); g.addColorStop(1, '#5ae0f0'); return g; };
+        for (let i = 0; i < 3; i++) { // the tail plumes, sweeping back and down
+          const a = 0.25 + i * 0.25; c.save(); c.rotate(Math.PI - a);
+          c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(s * 0.45, -s * 0.16, s * 0.9, -s * 0.08, s * 1.15, s * 0.1); c.bezierCurveTo(s * 0.9, s * 0.08, s * 0.45, s * 0.1, 0, 0); c.fillStyle = KF(0, 0, s, 0); c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, s * 0.025); c.stroke();
+          jwGran(c, s * 1.15, s * 0.1, s * 0.05, F); c.restore();
+        }
+        for (const [rot, len] of [[-2.1, 0.85], [-1.65, 0.8], [-1.25, 0.6]]) { // the wings, raised
+          c.save(); c.rotate(rot); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * s * 0.5, -s * 0.3, len * s, 0); c.quadraticCurveTo(len * s * 0.5, s * 0.14, 0, 0); c.fillStyle = KF(0, 0, len * s, 0); c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, s * 0.025); c.stroke();
+          if (s > 8) for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(len * s * k / 4, -s * 0.08); c.lineTo(len * s * k / 4 + s * 0.06, s * 0.04); c.stroke(); }
+          c.restore();
+        }
+        c.fillStyle = KF(-s * 0.2, -s * 0.1, s * 0.2, s * 0.1); jwEll(c, 0, 0, s * 0.22, s * 0.13, -0.3); c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, s * 0.03); c.stroke(); // body
+        c.fillStyle = jwMetal(c, s * 0.1, -s * 0.4, s * 0.4, -s * 0.1, F); c.beginPath(); c.moveTo(s * 0.12, -s * 0.05); c.quadraticCurveTo(s * 0.2, -s * 0.3, s * 0.32, -s * 0.32); c.lineTo(s * 0.44, -s * 0.28); c.lineTo(s * 0.33, -s * 0.24); c.quadraticCurveTo(s * 0.26, -s * 0.15, s * 0.2, s * 0.02); c.closePath(); c.fill(); // the neck and head in gold
+        c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, s * 0.025); c.beginPath(); c.moveTo(s * 0.3, -s * 0.33); c.quadraticCurveTo(s * 0.26, -s * 0.46, s * 0.18, -s * 0.48); c.stroke(); // the crest
+        c.restore();
+        const bx = x + (flip ? -1 : 1) * s * 0.44, by = y - s * 0.26; // the string of pearls from its beak
+        for (let i = 0; i < 3; i++) jwPearl(c, bx, by + s * 0.1 + i * s * 0.1, s * 0.045, Math.random);
+        jwBead(c, bx, by + s * 0.42, s * 0.05, s * 0.07, ['#b8c8ff', '#2a4ad0', '#10206a', '#080e3a']);
+      }
+      function artCrown(c, w, tilt) { // the phoenix crown of a Ming empress (Dingling): a cap of black silk under gold filigree, nine gold dragons, kingfisher phoenixes, rubies, sapphires and thousands of pearls
+        const u = w * BIG_SCALE * 0.5, fine = w >= 40, F = ['#fff8d2', '#f6cf55', '#c99220', '#6e4504'];
+        const RUBY = ['#ffb0b8', '#d0102e', '#7a0418', '#3a0008'], SAPH = ['#b8c8ff', '#2a4ad0', '#10206a', '#080e3a'];
+        const rnd = gkRand(1977);
+        c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+        c.scale(1, 0.88 + 0.12 * tilt); c.translate(0, u * 0.1);
+        // ---- the bobin: three fan-shaped wings at each side, at the back, edged with pearls, ending in jewel drops ----
+        for (const d of [-1, 1]) for (let k = 2; k >= 0; k--) {
+          c.save(); c.translate(d * u * 0.62, u * 0.05 + k * u * 0.06); c.rotate(d * (0.35 + k * 0.22));
+          const B = new Path2D(); B.moveTo(0, -u * 0.08); B.lineTo(d * u * 0.55, -u * 0.12); B.quadraticCurveTo(d * u * 0.68, 0, d * u * 0.55, u * 0.12); B.lineTo(0, u * 0.08); B.closePath();
+          c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.save(); c.translate(u * 0.02, u * 0.03); c.fill(B); c.restore();
+          c.fillStyle = jwMetal(c, 0, -u * 0.12, d * u * 0.6, u * 0.12, F); c.fill(B); c.strokeStyle = F[3]; c.lineWidth = Math.max(0.4, u * 0.008); c.stroke(B);
+          if (fine) { c.save(); c.clip(B); c.strokeStyle = 'rgba(28, 110, 200, 0.9)'; c.lineWidth = u * 0.03; c.beginPath(); c.arc(d * u * 0.3, 0, u * 0.06, 0, 5); c.stroke(); c.restore(); jwCollet(c, d * u * 0.3, 0, u * 0.035, u * 0.035, F, false); jwBead(c, d * u * 0.3, 0, u * 0.033, u * 0.033, k % 2 ? SAPH : RUBY);
+            const n = 7; for (let i = 0; i <= n; i++) { const t = i / n; jwPearl(c, d * u * (0.08 + t * 0.5), -u * (0.09 + t * 0.03), u * 0.018, rnd); jwPearl(c, d * u * (0.08 + t * 0.5), u * (0.09 + t * 0.03), u * 0.018, rnd); } }
+          jwPearl(c, d * u * 0.62, u * 0.08, u * 0.025, rnd); jwBead(c, d * u * 0.62, u * 0.16, u * 0.03, u * 0.045, k === 1 ? SAPH : RUBY);
+          c.restore();
+        }
+        // ---- the cap: black silk, a lattice of gold filigree studded with pearls ----
+        const C = new Path2D(); C.moveTo(-u * 0.7, u * 0.38); C.bezierCurveTo(-u * 0.78, -u * 0.3, -u * 0.5, -u * 0.72, 0, -u * 0.74); C.bezierCurveTo(u * 0.5, -u * 0.72, u * 0.78, -u * 0.3, u * 0.7, u * 0.38); C.closePath();
+        c.fillStyle = 'rgba(0, 0, 0, 0.4)'; c.save(); c.translate(u * 0.03, u * 0.05); c.fill(C); c.restore();
+        c.fillStyle = gkRad(c, -u * 0.2, -u * 0.3, u * 0.9, ['#3a3a52', '#1a1a2a', '#0a0a14', '#000000']); c.fill(C);
+        c.save(); c.clip(C);
+        if (fine) { c.strokeStyle = 'rgba(246, 207, 85, 0.55)'; c.lineWidth = Math.max(0.4, u * 0.006); for (let k = -12; k <= 12; k++) { c.beginPath(); c.moveTo(k * u * 0.08 - u, -u); c.lineTo(k * u * 0.08 + u, u); c.moveTo(k * u * 0.08 + u, -u); c.lineTo(k * u * 0.08 - u, u); c.stroke(); } for (let i = 0; i < 70; i++) jwPearl(c, (rnd() - 0.5) * u * 1.4, -u * 0.7 + rnd() * u * 1.05, u * 0.014, rnd); }
+        c.fillStyle = lgrad(c, -u * 0.7, 0, u * 0.7, 0, ['rgba(0,0,0,0.5)', 'rgba(255,255,255,0.08)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.55)']); c.fillRect(-u, -u, u * 2, u * 1.5);
+        c.restore();
+        if (fine) for (let m = -3; m <= 3; m++) { // strings of pearls running up the cap like the ribs of a dome
+          const n = 16; for (let i = 0; i <= n; i++) { const t = i / n, a = (m / 3.4) * (1 - t * 0.85); const x = Math.sin(a) * u * 0.7 * Math.sqrt(1 - t * 0.6), y = u * 0.3 - t * u * 1.0; jwPearl(c, x, y, u * 0.02, rnd); } }
+        // ---- kingfisher clouds and jewelled flowers on the front ----
+        const flower = (x, y, r, gem) => { for (let i = 0; i < 6; i++) { c.save(); c.translate(x, y); c.rotate((i / 6) * TAU); jwPetal(c, r, r * 0.55); const g = c.createLinearGradient(0, 0, 0, -r); g.addColorStop(0, '#0a2a7a'); g.addColorStop(1, '#4ad4f0'); c.fillStyle = g; c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, r * 0.08); c.stroke(); c.restore(); } jwCollet(c, x, y, r * 0.38, r * 0.38, F, fine); jwBead(c, x, y, r * 0.36, r * 0.36, gem); if (fine) for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + 0.2; jwPearl(c, x + Math.cos(a) * r * 1.08, y + Math.sin(a) * r * 1.08, r * 0.13, rnd); } };
+        const cloud = (x, y, r, d) => { c.save(); c.translate(x, y); c.scale(d, 1); c.beginPath(); c.arc(0, 0, r, Math.PI * 0.9, Math.PI * 2.1); c.arc(r * 1.3, r * 0.15, r * 0.7, Math.PI, Math.PI * 2.2); c.lineTo(-r, r * 0.4); c.closePath(); const g = c.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#5ae0f0'); g.addColorStop(1, '#0a3a8a'); c.fillStyle = g; c.fill(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, r * 0.1); c.stroke(); c.restore(); };
+        cloud(-u * 0.5, -u * 0.02, u * 0.1, 1); cloud(u * 0.36, -u * 0.04, u * 0.1, -1); cloud(-u * 0.2, -u * 0.52, u * 0.08, 1); cloud(u * 0.22, -u * 0.55, u * 0.08, -1); cloud(-u * 0.12, u * 0.12, u * 0.07, 1); cloud(u * 0.02, u * 0.13, u * 0.07, -1);
+        flower(-u * 0.25, -u * 0.22, u * 0.11, RUBY); flower(u * 0.25, -u * 0.22, u * 0.11, SAPH); flower(0, -u * 0.05, u * 0.14, RUBY); flower(-u * 0.48, u * 0.12, u * 0.09, SAPH); flower(u * 0.48, u * 0.12, u * 0.09, RUBY); flower(0, -u * 0.42, u * 0.1, SAPH); flower(-u * 0.42, -u * 0.2, u * 0.07, RUBY); flower(u * 0.42, -u * 0.2, u * 0.07, SAPH);
+        // ---- the phoenixes in front, each with a string of pearls in its beak ----
+        emPhoenix(c, -u * 0.34, u * 0.14, u * 0.42, false, F); emPhoenix(c, u * 0.34, u * 0.14, u * 0.42, true, F);
+        // ---- the gold dragons on top, each with a string of pearls in its jaws ----
+        emDragon(c, -u * 0.5, -u * 0.36, u * 0.24, false, F); emDragon(c, u * 0.5, -u * 0.36, u * 0.24, true, F); emDragon(c, -u * 0.36, -u * 0.64, u * 0.28, false, F); emDragon(c, u * 0.36, -u * 0.64, u * 0.28, true, F); emDragon(c, -u * 0.08, -u * 0.88, u * 0.34, false, F);
+        // ---- the band at the brow: gold, rubies and sapphires in collets, a row of pearls above and below ----
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)'; c.beginPath(); c.ellipse(u * 0.02, u * 0.44, u * 0.72, u * 0.07, 0, 0, TAU); c.fill();
+        const by = u * 0.3, bh = u * 0.12;
+        c.fillStyle = jwMetal(c, -u * 0.7, by, u * 0.7, by + bh, F); c.beginPath(); c.moveTo(-u * 0.72, by); c.quadraticCurveTo(0, by + u * 0.08, u * 0.72, by); c.lineTo(u * 0.72, by + bh); c.quadraticCurveTo(0, by + bh + u * 0.08, -u * 0.72, by + bh); c.closePath(); c.fill(); c.strokeStyle = F[3]; c.lineWidth = Math.max(0.4, u * 0.008); c.stroke();
+        const ng = fine ? 9 : 5; for (let i = 0; i < ng; i++) { const t = (i + 0.5) / ng, x = -u * 0.68 + t * u * 1.36, yy = by + bh / 2 + u * 0.08 * (1 - Math.pow(2 * t - 1, 2)); jwCollet(c, x, yy, u * 0.045, u * 0.036, F, false); jwBead(c, x, yy, u * 0.043, u * 0.034, i % 2 ? SAPH : RUBY); }
+        if (fine) for (let i = 0; i <= 30; i++) { const t = i / 30, x = -u * 0.7 + t * u * 1.4, b = u * 0.08 * (1 - Math.pow(2 * t - 1, 2)); jwPearl(c, x, by + b - u * 0.005, u * 0.017, rnd); jwPearl(c, x, by + bh + b + u * 0.008, u * 0.017, rnd); }
+        if (fine) { jwGlint(c, -u * 0.25, -u * 0.25, u * 0.06); jwGlint(c, u * 0.1, by + u * 0.08, u * 0.05); }
+        c.restore();
+      }
+      function lxDragonPearl(c, r, gw) { // the dragon's pearl: a great pearl that shines at night, ringed with flames of gilt filigree and red enamel, set in a cloisonné lotus cup on a carved rosewood stand
+        const fine = gw >= 24, F = ['#fff8d2', '#f6cf55', '#c99220', '#6e4504'], rnd = gkRand(1421);
+        c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+        const pr = r * 0.46, px = 0, py = -r * 0.14;
+        // ---- a soft halo ----
+        const hg = c.createRadialGradient(px, py, pr * 0.7, px, py, pr * 2.0); hg.addColorStop(0, 'rgba(255, 246, 220, 0.4)'); hg.addColorStop(1, 'rgba(255, 240, 200, 0)');
+        c.fillStyle = hg; c.beginPath(); c.arc(px, py, pr * 2.0, 0, TAU); c.fill();
+        // ---- the flames: tongues of gold filigree filled with translucent red enamel, a granule at each tip ----
+        const nf = fine ? 9 : 7;
+        for (let i = 0; i < nf; i++) {
+          const a = Math.PI * (1.08 + 0.84 * (i / (nf - 1))) , L = pr * (1.42 + (i % 2) * 0.14);
+          c.save(); c.translate(px, py); c.rotate(a);
+          const P = new Path2D(); P.moveTo(pr * 0.92, -pr * 0.17); P.bezierCurveTo(pr * 1.15, -pr * 0.24, L * 0.92, -pr * 0.04, L, pr * 0.14); P.bezierCurveTo(L * 0.86, pr * 0.03, pr * 1.18, pr * 0.16, pr * 0.92, pr * 0.15); P.closePath();
+          const g = c.createLinearGradient(pr * 0.92, -pr * 0.2, L, pr * 0.14); g.addColorStop(0, 'rgba(255, 120, 90, 0.95)'); g.addColorStop(0.55, 'rgba(210, 30, 40, 0.92)'); g.addColorStop(1, 'rgba(140, 10, 20, 0.95)');
+          c.fillStyle = g; c.fill(P);
+          if (fine) { c.save(); c.clip(P); c.fillStyle = 'rgba(255, 230, 220, 0.35)'; c.beginPath(); c.ellipse(pr * 1.1, -pr * 0.08, pr * 0.15, pr * 0.04, 0.1, 0, TAU); c.fill(); c.restore(); }
+          c.strokeStyle = F[3]; c.lineWidth = Math.max(0.6, pr * 0.07); c.stroke(P); c.strokeStyle = jwMetal(c, pr, -pr * 0.2, L, pr * 0.2, F); c.lineWidth = Math.max(0.4, pr * 0.045); c.stroke(P);
+          if (fine) { c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, pr * 0.022); c.beginPath(); c.moveTo(pr * 1.0, -pr * 0.02); c.quadraticCurveTo(L * 0.75, -pr * 0.0, L * 0.92, pr * 0.1); c.stroke(); }
+          jwGran(c, L, pr * 0.14, pr * 0.055, F);
+          c.restore();
+        }
+        // ---- the rosewood stand: a lobed top with a gilt edge, cloud-scroll feet ----
+        const by = r * 0.92, sw = r * 0.6, sh = r * 0.22;
+        c.fillStyle = 'rgba(0, 0, 0, 0.4)'; jwEll(c, r * 0.04, by + r * 0.02, sw * 1.05, r * 0.07); c.fill();
+        const RW = (x0, y0, x1, y1) => lgrad(c, x0, y0, x1, y1, ['#7a3416', '#4a1a0a', '#2a0e04']);
+        c.fillStyle = RW(0, by - sh, 0, by);
+        c.beginPath(); c.moveTo(-sw, by - sh); c.lineTo(sw, by - sh); c.lineTo(sw * 0.92, by - sh * 0.5); c.bezierCurveTo(sw * 0.9, by - sh * 0.1, sw * 0.85, by, sw * 0.72, by); c.lineTo(sw * 0.62, by); c.bezierCurveTo(sw * 0.6, by - sh * 0.45, sw * 0.25, by - sh * 0.5, 0, by - sh * 0.42); c.bezierCurveTo(-sw * 0.25, by - sh * 0.5, -sw * 0.6, by - sh * 0.45, -sw * 0.62, by); c.lineTo(-sw * 0.72, by); c.bezierCurveTo(-sw * 0.85, by, -sw * 0.9, by - sh * 0.1, -sw * 0.92, by - sh * 0.5); c.closePath(); c.fill();
+        if (fine) { c.strokeStyle = 'rgba(210, 130, 80, 0.35)'; c.lineWidth = Math.max(0.4, r * 0.012); c.beginPath(); c.arc(-sw * 0.78, by - sh * 0.45, sh * 0.25, Math.PI * 0.2, Math.PI * 1.7); c.moveTo(sw * 0.78 + sh * 0.25, by - sh * 0.45); c.arc(sw * 0.78, by - sh * 0.45, sh * 0.25, 0, Math.PI * 1.5); c.stroke(); }
+        c.fillStyle = RW(0, by - sh * 1.6, 0, by - sh); jwEll(c, 0, by - sh, sw, sh * 0.32); c.fill();
+        c.strokeStyle = jwMetal(c, -sw, 0, sw, 0, F); c.lineWidth = Math.max(0.6, r * 0.018); jwEll(c, 0, by - sh, sw, sh * 0.32); c.stroke();
+        // ---- the gilt stem, banded, rising to the cup ----
+        const cupY = py + pr * 0.62, stTop = cupY + pr * 0.32;
+        c.fillStyle = lgrad(c, -r * 0.09, 0, r * 0.09, 0, [F[3], F[1], F[0], F[1], F[3]]);
+        c.beginPath(); c.moveTo(-r * 0.15, by - sh * 1.05); c.quadraticCurveTo(-r * 0.05, by - sh * 2, -r * 0.07, stTop); c.lineTo(r * 0.07, stTop); c.quadraticCurveTo(r * 0.05, by - sh * 2, r * 0.15, by - sh * 1.05); c.closePath(); c.fill();
+        for (const t of [0.25, 0.6]) { const yy = by - sh * 1.05 + (stTop - (by - sh * 1.05)) * t; c.fillStyle = lgrad(c, -r * 0.1, 0, r * 0.1, 0, ['#0c3a8a', '#2a7ad8', '#0c3a8a']); c.fillRect(-r * 0.085, yy - r * 0.018, r * 0.17, r * 0.036); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, r * 0.008); c.strokeRect(-r * 0.085, yy - r * 0.018, r * 0.17, r * 0.036); }
+        jwGran(c, 0, stTop + r * 0.01, r * 0.06, F);
+        // ---- the back of the cup, behind the pearl ----
+        const cw = pr * 1.05, ch = pr * 0.62;
+        c.fillStyle = lgrad(c, -cw, 0, cw, 0, ['#0a2a6a', '#1c5ab8', '#0a2a6a']); jwEll(c, 0, cupY - ch * 0.35, cw, ch * 0.3); c.fill();
+        // ---- the pearl ----
+        {
+          c.fillStyle = 'rgba(0, 0, 0, 0.3)'; jwEll(c, px + pr * 0.06, py + pr * 0.1, pr, pr * 0.96); c.fill();
+          const base = c.createRadialGradient(px - pr * 0.32, py - pr * 0.38, pr * 0.05, px, py, pr);
+          base.addColorStop(0, '#fbf9f6'); base.addColorStop(0.3, '#e9e3db'); base.addColorStop(0.62, '#cdc4b8'); base.addColorStop(0.86, '#9d9286'); base.addColorStop(1, '#5e554c');
+          c.fillStyle = base; c.beginPath(); c.arc(px, py, pr, 0, TAU); c.fill();
+          c.save(); c.beginPath(); c.arc(px, py, pr, 0, TAU); c.clip();
+          if (pr > 5) {
+            for (const [col, k] of [['rgba(255, 170, 210, 0.22)', 0.92], ['rgba(170, 220, 255, 0.2)', 0.82], ['rgba(180, 255, 205, 0.16)', 0.72], ['rgba(255, 230, 160, 0.16)', 0.62]]) { c.strokeStyle = col; c.lineWidth = pr * 0.09; c.beginPath(); c.arc(px + pr * 0.12, py + pr * 0.14, pr * k, Math.PI * 0.1, Math.PI * 1.05); c.stroke(); }
+            const warm = c.createRadialGradient(px, py + pr * 0.95, 0, px, py + pr * 0.95, pr * 0.8); warm.addColorStop(0, 'rgba(120, 170, 255, 0.35)'); warm.addColorStop(1, 'rgba(120, 170, 255, 0)'); c.fillStyle = warm; c.fillRect(px - pr, py, pr * 2, pr); // the blue enamel below, reflected
+            const fl = c.createRadialGradient(px - pr * 0.9, py - pr * 0.3, 0, px - pr * 0.9, py - pr * 0.3, pr * 0.6); fl.addColorStop(0, 'rgba(255, 110, 90, 0.25)'); fl.addColorStop(1, 'rgba(255, 110, 90, 0)'); c.fillStyle = fl; c.fillRect(px - pr, py - pr, pr, pr * 2);
+            c.fillStyle = 'rgba(255, 255, 255, 0.95)'; c.beginPath(); c.roundRect(px - pr * 0.6, py - pr * 0.62, pr * 0.42, pr * 0.3, pr * 0.1); c.fill();
+            c.fillStyle = 'rgba(255, 255, 255, 0.55)'; c.beginPath(); c.roundRect(px - pr * 0.14, py - pr * 0.6, pr * 0.2, pr * 0.24, pr * 0.07); c.fill();
+            c.strokeStyle = 'rgba(150, 140, 125, 0.8)'; c.lineWidth = Math.max(0.3, pr * 0.025); c.beginPath(); c.moveTo(px - pr * 0.39, py - pr * 0.62); c.lineTo(px - pr * 0.39, py - pr * 0.32); c.moveTo(px - pr * 0.6, py - pr * 0.47); c.lineTo(px - pr * 0.18, py - pr * 0.47); c.stroke();
+            c.strokeStyle = 'rgba(255, 252, 240, 0.65)'; c.lineWidth = pr * 0.06; c.beginPath(); c.arc(px, py, pr * 0.9, Math.PI * 0.2, Math.PI * 0.75); c.stroke();
+          }
+          c.restore();
+        }
+        // ---- the front of the cup: two rows of lotus petals in cloisonné, a gold rim beaded with granules ----
+        const petal = (x, y, w, h, rot, cols) => { c.save(); c.translate(x, y); c.rotate(rot); const P = new Path2D(); P.moveTo(-w, 0); P.bezierCurveTo(-w, -h * 0.6, -w * 0.3, -h * 0.9, 0, -h); P.bezierCurveTo(w * 0.3, -h * 0.9, w, -h * 0.6, w, 0); P.closePath(); const g = c.createLinearGradient(0, 0, 0, -h); g.addColorStop(0, cols[0]); g.addColorStop(0.7, cols[1]); g.addColorStop(1, cols[2]); c.fillStyle = g; c.fill(P); if (fine) { c.save(); c.clip(P); c.fillStyle = 'rgba(255,255,255,0.3)'; c.beginPath(); c.ellipse(-w * 0.35, -h * 0.55, w * 0.18, h * 0.25, 0.2, 0, TAU); c.fill(); c.restore(); c.strokeStyle = F[1]; c.lineWidth = Math.max(0.3, w * 0.06); c.beginPath(); c.moveTo(0, -h * 0.1); c.lineTo(0, -h * 0.8); c.stroke(); } c.strokeStyle = F[1]; c.lineWidth = Math.max(0.4, w * 0.1); c.stroke(P); c.restore(); };
+        const BLUE = ['#0a2a6a', '#1c5ab8', '#5aa8f0'], TURQ = ['#0a5a5a', '#1aa098', '#8ae8d8'];
+        const n1 = 7;
+        for (let i = 0; i < n1; i++) { const t = i / (n1 - 1) - 0.5, x = t * cw * 1.7, y = cupY + ch * 0.1 + Math.abs(t) * ch * -0.25; petal(x, y, cw * 0.17, ch * 0.75, t * 0.8, i % 2 ? TURQ : BLUE); }
+        const n2 = 6;
+        for (let i = 0; i < n2; i++) { const t = (i + 0.5) / n2 - 0.5, x = t * cw * 1.5, y = cupY + ch * 0.32; petal(x, y, cw * 0.17, ch * 0.62, t * 0.7, i % 2 ? BLUE : TURQ); }
+        c.fillStyle = jwMetal(c, -cw, cupY + ch * 0.3, cw, cupY + ch * 0.5, F); c.beginPath(); c.ellipse(0, cupY + ch * 0.38, cw * 0.62, ch * 0.12, 0, 0, TAU); c.fill();
+        if (fine) { const m = 16; for (let i = 0; i <= m; i++) { const a = Math.PI * (i / m); jwGran(c, -Math.cos(a) * cw * 0.6, cupY + ch * 0.38 + Math.sin(a) * ch * 0.1, r * 0.018, F); } }
+        if (fine) { jwGlint(c, px - pr * 0.5, py - pr * 0.55, pr * 0.5); jwGlint(c, px + pr * 0.6, py + pr * 0.3, pr * 0.2); jwGlint(c, -sw * 0.6, by - sh * 1.05, r * 0.06); }
+        c.restore();
+      }
+      // ---- the place of honour at the end: on the second terrace, on each side of the summit ----
+      function isDisplay(kind, v) {
+        if (v >= 10000000 && state.arranged) return false;
+        if (kind === 'gem') return v >= 1000;
+        return DISPLAY_SIZE[kind] !== undefined;
+      }
+      function emRoyalSpots(geom) {
+        if (!state.arranged) return null;
+        const W = state.canvasWidth;
+        // on the widest terrace, at each end of the pagoda, beyond the narrower terraces above
+        if (geom.nz !== undefined) { const at3 = (x) => { const q = surfacePos(x, DISPLAY_Z, geom); return { x: q.sx, y: q.sy, w: geom.coinWidth * 4.6 * q.sc }; }; return { crown: at3(W * 0.055), gem: at3(W * 0.945) }; }
+        const w = geom.coinWidth * 3.6;
+        const at = (x) => ({ x, y: geom.floorY - heightAt(x, geom) * geom.maxPoolPx, w });
+        // in 2D the dragon of the gauge holds the left end, so the treasures gather at the right end: the widest terrace first, then the one above
+        if (state.mode === 'mixed') return { crown: at(W * 0.945), gem: at(W * 0.86) };
+        return { crown: at(W * 0.945), gem: at(W * 0.945) };
+      }
+      function emRoyalDraw(geom) {
+        const S = emRoyalSpots(geom);
+        if (!S) return;
+        const has10M = (state.planCounts.get(10000000) || 0) > 0;
+        if (!state.isCompleted || state.impossible || state.heist || !has10M || state.landedMoneyTotal < 10000000 * 0.5) { state.royalItem = null; state.royalBoxes = null; return; }
+        const kinds = state.mode === 'gems' ? ['gem'] : state.mode === 'mixed' ? ['crown', 'gem'] : ['crown'];
+        const key = kinds.join('+');
+        if (!state.royalItem || state.royalItem.key !== key) state.royalItem = { key, t0: performance.now() };
+        const k = Math.min(1, (performance.now() - state.royalItem.t0) / 500), e = 1 - (1 - k) * (1 - k), tt = performance.now() / 1000;
+        state.royalBoxes = [];
+        for (const kind of kinds) {
+          const sp = S[kind];
+          ctx.save(); ctx.globalAlpha = e;
+          const sw = sp.w * 0.78, sh = sp.w * 0.1; // a stand of rosewood with a gilt edge and a cushion of imperial yellow
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.45)'; ctx.beginPath(); ctx.ellipse(sp.x + sp.w * 0.03, sp.y, sw * 0.62, sh * 0.6, 0, 0, TAU); ctx.fill();
+          ctx.fillStyle = lgrad(ctx, 0, sp.y - sh, 0, sp.y, ['#6a2a14', '#2a0e06']); ctx.fillRect(sp.x - sw / 2, sp.y - sh, sw, sh);
+          ctx.fillStyle = lgrad(ctx, 0, sp.y - sh * 1.25, 0, sp.y - sh * 0.9, ['#fff3b0', '#e8b923', '#8a5f0c']); ctx.fillRect(sp.x - sw * 0.54, sp.y - sh * 1.25, sw * 1.08, sh * 0.32);
+          ctx.fillStyle = lgrad(ctx, 0, sp.y - sh * 1.7, 0, sp.y - sh * 1.2, ['#fff1a0', '#f5c518', '#a86f06']); ctx.beginPath(); ctx.ellipse(sp.x, sp.y - sh * 1.35, sw * 0.42, sh * 0.42, 0, 0, TAU); ctx.fill();
+          const top = sp.y - sh * 1.4;
+          const hr = sp.w * (0.95 + 0.06 * Math.sin(tt * 1.3 + (kind === 'gem' ? 1.5 : 0)));
+          const hg = ctx.createRadialGradient(sp.x, top - sp.w * 0.5, sp.w * 0.05, sp.x, top - sp.w * 0.45, hr);
+          hg.addColorStop(0, `rgba(255, 236, 170, ${0.45 * e})`); hg.addColorStop(0.5, `rgba(255, 210, 120, ${0.16 * e})`); hg.addColorStop(1, 'rgba(255, 200, 100, 0)');
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = hg; ctx.fillRect(sp.x - hr, top - sp.w * 0.45 - hr, hr * 2, hr * 2); ctx.restore();
+          const s = 0.6 + 0.4 * e;
+          if (kind === 'crown') { ctx.translate(sp.x, top - sp.w * 0.48); ctx.scale(s, s); drawItemArt(ctx, 'crown', sp.w * 0.95, 0.95, 'gold', 10000000); state.royalBoxes.push({ kind, x0: sp.x - sp.w * 0.55, x1: sp.x + sp.w * 0.55, y0: top - sp.w * 1.05, y1: sp.y }); }
+          else { const wg = sp.w * (geom.nz !== undefined ? 1.2 : 1.15), R = wg * 1.8 * GEM_SCALE * 0.46; ctx.translate(sp.x, top - R * 0.92); ctx.scale(s, s); drawItemArt(ctx, 'gem', wg, 0.95, 'gold', 10000000); state.royalBoxes.push({ kind, x0: sp.x - R * 0.8, x1: sp.x + R * 0.8, y0: top - R * 1.95, y1: sp.y }); }
+          ctx.restore();
+          if (k >= 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let q = 0; q < 3; q++) { const a = Math.max(0, Math.sin(tt * 1.7 + q * 1.9 + (kind === 'gem' ? 2 : 0))); if (a < 0.05) continue; const gx = sp.x + Math.sin(q * 2.3) * sp.w * 0.3, gy = top - sp.w * (0.3 + 0.3 * ((q * 0.37) % 1)), r = sp.w * 0.05 * a; ctx.fillStyle = `rgba(255, 255, 235, ${0.9 * a})`; ctx.beginPath(); ctx.moveTo(gx, gy - r); ctx.lineTo(gx + r * 0.2, gy - r * 0.2); ctx.lineTo(gx + r, gy); ctx.lineTo(gx + r * 0.2, gy + r * 0.2); ctx.lineTo(gx, gy + r); ctx.lineTo(gx - r * 0.2, gy + r * 0.2); ctx.lineTo(gx - r, gy); ctx.lineTo(gx - r * 0.2, gy - r * 0.2); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+        }
+      }
+      function drawFrontFX(geom) {
+        if (typeof drawCenterpieceFront === 'function') drawCenterpieceFront(geom);
+        if (state.arranged) { emRoyalDraw(geom); drawMorphs(geom); }
+        drawFrontFX0(geom);
+      }
+      function sarcoTooltip(clientX, clientY) {
+        if (!state.arranged || !state.royalItem || !state.royalBoxes) return false;
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left, y = clientY - rect.top;
+        for (const b of state.royalBoxes) {
+          if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) continue;
+          stackTooltip.innerHTML = b.kind === 'gem'
+            ? '<strong>The dragon’s pearl</strong><br>the legendary « pearl that shines at night », ringed with flames of gilt filigree and red enamel, in a cloisonné lotus cup on a rosewood stand — $10M'
+            : '<strong>The phoenix crown of a Ming empress</strong><br>gold dragons, kingfisher-feather phoenixes, rubies, sapphires and thousands of pearls — $10M';
+          stackTooltip.style.left = `${Math.min(state.canvasWidth - 90, Math.max(90, x))}px`; stackTooltip.style.top = `${Math.max(55, y)}px`; stackTooltip.style.display = 'block';
+          return true;
+        }
+        return false;
       }
       if (document.readyState === 'complete') init();
       else window.addEventListener('load', init);
