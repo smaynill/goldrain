@@ -22,6 +22,7 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `vault-india.html`, `vault-3d-india.html` | The Gold Rain, édition Inde — trésors de l'Inde : le puits à degrés (baori) du Rajasthan et l'échiquier du sage en 2D, le Sheesh Mahal, palais des miroirs, en 3D |
 | `vault-tsars.html`, `vault-3d-tsars.html` | The Gold Rain, édition Tsars — trésors de la Russie impériale : la place Rouge sous la neige et l'œuf Fabergé géant en 2D, la Chambre d'ambre du palais Catherine en 3D |
 | `vault-shogun.html`, `vault-3d-shogun.html` | The Gold Rain, édition Shogun — trésors du Japon d'Edo : le Pavillon d'or (Kinkaku-ji) sous la neige et le bateau au trésor en 2D, le pavillon de thé doré de Hideyoshi en 3D |
+| `vault-pirate.html`, `vault-3d-pirate.html` | The Gold Rain, édition Pirate — trésors de l'âge d'or de la piraterie : la grotte marine d'une île des Caraïbes au coucher du soleil en 2D, la grande cabine du capitaine d'un galion en 3D |
 | `og-image-pharaoh.jpg` | Image d'aperçu des partages pour l'édition Pharaon (2D) |
 | `og-image-pharaoh-3d.jpg` | Image d'aperçu des partages pour l'édition Pharaon 3D |
 | `og-image-mansa-musa.jpg` | Image d'aperçu des partages pour l'édition Afrique de l'Ouest 2D |
@@ -38,6 +39,8 @@ Le dossier contient un site statique complet. Il n'y a rien à installer ni à c
 | `og-image-tsars-3d.jpg` | Image d'aperçu des partages pour l'édition Tsars 3D |
 | `og-image-shogun.jpg` | Image d'aperçu des partages pour l'édition Shogun 2D |
 | `og-image-shogun-3d.jpg` | Image d'aperçu des partages pour l'édition Shogun 3D |
+| `og-image-pirate.jpg` | Image d'aperçu des partages pour l'édition Pirate 2D |
+| `og-image-pirate-3d.jpg` | Image d'aperçu des partages pour l'édition Pirate 3D |
 | `og-image-gold-rain.jpg` | Image d'aperçu des partages pour The Gold Rain 2D |
 | `og-image-gold-rain-3d.jpg` | Image d'aperçu des partages pour The Gold Rain 3D |
 | `og-image-christmas.jpg` | Image d'aperçu des partages pour l'édition de Noël (2D et 3D) |
