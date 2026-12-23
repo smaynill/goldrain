@@ -2503,9 +2503,9 @@
         const rnd = pRand(Math.round(value) * 7 + 13);
         c.save(); c.lineJoin = 'round';
         switch (g.cut) {
-          case 'pearl': pxPearl(c, r * 0.6, g.c, rnd, false, gw); break;
-          case 'baroque': pxPearl(c, r * 0.62, g.c, rnd, true, gw); break;
-          case 'bead': c.scale(1, 0.85 + 0.15 * tilt); pxBead(c, r * 0.68, g.c, gw, g.tex === 'agate' ? 'rgba(255, 220, 200, 0.25)' : null); break;
+          case 'pearl': pxPearl(c, r * 0.38, g.c, rnd, false, gw); break;
+          case 'baroque': pxPearl(c, r * 0.4, g.c, rnd, true, gw); break;
+          case 'bead': c.scale(1, 0.85 + 0.15 * tilt); pxBead(c, r * 0.42, g.c, gw, g.tex === 'agate' ? 'rgba(255, 220, 200, 0.25)' : null); break;
           case 'amber': c.scale(1, ky); pxAmber(c, r, gw, rnd); break;
           case 'crystal': c.scale(1, 0.8 + 0.2 * tilt); pxCrystal(c, r, g.c, gw, rnd); break;
           case 'strand': c.scale(1, ky); pxStrand2(c, r, gw, rnd); break;
@@ -2659,7 +2659,7 @@
             break;
           }
           case 9: { const m = SM(METAL.gold); c.fillStyle = metalGrad(c, -R * 0.3, -R * 0.3, R * 0.3, R * 0.3, m); c.beginPath(); c.ellipse(0, 0, R * 0.3, R * 0.24 * t + R * 0.05, 0, 0, TAU); c.fill(); break; }
-          case 10: pearlDot(c, 0, 0, R * 0.38); break;
+          case 10: pearlDot(c, 0, 0, R * 0.24); break;
           case 11: { // a nugget: lumpy, pitted, bright on its knobs
             const m = SM(METAL.gold); const P = []; for (let j = 0; j < 9; j++) { const a = j / 9 * TAU; const rr = R * (0.45 + rnd() * 0.25); P.push([Math.cos(a) * rr, Math.sin(a) * rr * (0.6 + 0.4 * t)]); }
             c.fillStyle = m.edge; c.save(); c.translate(R * 0.05, R * 0.07); polyPath(c, P); c.fill(); c.restore();
