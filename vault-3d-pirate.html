@@ -7944,7 +7944,7 @@
         // assez d'objets pour couvrir le fond plusieurs fois (les pièces sont petites) : pas de trous
         // couche intermédiaire : pièces aux mêmes proportions qu'en surface, donc plus nombreuses quand elles sont petites
         const coinD = COIN_SCALE * cw * 0.97; // diamètre moyen d'une pièce dans cette texture
-        const count = Math.min(30000, Math.ceil((size * size) / (coinD * coinD) * 4.6));
+        const count = Math.min(52000, Math.ceil((size * size) / (coinD * coinD) * 8));
         const darkenAt = Math.floor(count * 0.6);
         const reach = cw * 1.1;
         const savedZoom = state.renderZoom;
@@ -7971,7 +7971,7 @@
           if (isDust) s *= 0.5;
           if (state.lookCoins) { // look « pièces d'or » : surtout des pièces dans la masse
             // (une liasse couvre ~5 fois la surface d'une pièce : dans la masse, on en garde peu)
-            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'ingot' || kind === 'bigIngot' || kind === 'bag' ? 0.99 : 0.95)) { v = jewelCode(); kind = 'jewel'; }
+            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < 0.992) { v = jewelCode(); kind = 'jewel'; }
             else if (kind === 'gem' && gemFor(v).cut === 'rapier') { if (Math.random() < 0.95) v = looseStone(); }
             else if (kind === 'gem' && v >= 500 && Math.random() < 0.75) s *= 0.5;
           }

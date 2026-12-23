@@ -1575,7 +1575,7 @@
       }
       const METAL = {
         gold:      { face: ['#fff6c4', '#f0bf38', '#9a6a08'], edge: '#6e4a03', ring: 'rgba(110, 72, 4, 0.65)' },
-        palegold:  { face: ['#fbf4c8', '#d8c060', '#7a6418'], edge: '#4e3e08', ring: 'rgba(78, 62, 8, 0.6)' }, // the paler gold of the later koban
+        palegold:  { face: ['#fbf4c8', '#d8c060', '#7a6418'], edge: '#4e3e08', ring: 'rgba(78, 62, 8, 0.6)' }, // a paler gold
         silver:    { face: ['#ffffff', '#cfd6df', '#66717f'], edge: '#3f4957', ring: 'rgba(51, 65, 85, 0.6)' },
         shakudo:   { face: ['#8a90a8', '#2a2c3a', '#0a0a12'], edge: '#04040a', ring: 'rgba(6, 6, 14, 0.6)' },  // gold-copper alloy, a blue-black patina
         shibuichi: { face: ['#e2e2dc', '#8e908a', '#3e403c'], edge: '#262824', ring: 'rgba(38, 40, 36, 0.6)' }, // silver-copper alloy, a soft grey
@@ -3921,8 +3921,8 @@
         c.fillStyle = 'rgba(255, 140, 40, 0.6)'; c.beginPath(); c.ellipse(x, y - s * 0.42, s * 0.07, s * 0.03, 0, 0, TAU); c.fill(); // the ember
         return { x, y: y - s * 0.42, s };
       }
-      function pLantern(c, lx, ly, S) { // a ship's lantern of brass: a pierced cap, a ring to hang it, horn panes in a frame, a heavy base
-        c.strokeStyle = '#6a5030'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(lx, 0); c.lineTo(lx, ly - S * 0.34); c.stroke();
+      function pLantern(c, lx, ly, S, noRope) { // a ship's lantern of brass: a pierced cap, a ring to hang it, horn panes in a frame, a heavy base
+        if (!noRope) { c.strokeStyle = '#6a5030'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(lx, 0); c.lineTo(lx, ly - S * 0.34); c.stroke(); }
         c.strokeStyle = metalGrad(c, lx - S * 0.05, ly - S * 0.4, lx + S * 0.05, ly - S * 0.3, METAL.brass); c.lineWidth = Math.max(0.8, S * 0.02); c.beginPath(); c.arc(lx, ly - S * 0.33, S * 0.045, 0, TAU); c.stroke();
         c.fillStyle = metalGrad(c, lx - S * 0.12, ly - S * 0.3, lx + S * 0.12, ly - S * 0.16, METAL.brass); c.beginPath(); c.moveTo(lx - S * 0.13, ly - S * 0.15); c.quadraticCurveTo(lx - S * 0.1, ly - S * 0.27, lx, ly - S * 0.3); c.quadraticCurveTo(lx + S * 0.1, ly - S * 0.27, lx + S * 0.13, ly - S * 0.15); c.closePath(); c.fill(); // the domed cap
         c.fillStyle = 'rgba(40, 24, 4, 0.8)'; for (let k = -2; k <= 2; k++) { c.beginPath(); c.arc(lx + k * S * 0.04, ly - S * 0.2 + Math.abs(k) * S * 0.015, S * 0.01, 0, TAU); c.fill(); } // the vents
@@ -4035,7 +4035,8 @@
         if (state.heist) return lv;
         return state.isCompleted && !state.impossible ? 1 : Math.min(0.995, lv);
       }
-      function drawCenterpieceFront(geom) { state.boardBox = null; void geom; } // (in the cave the treasure is a free heap)
+      // (in the cave the treasure is a free heap)
+      function drawCenterpieceFront(geom) { state.boardBox = null; void geom; }
       function sarcoTooltip(clientX, clientY) { void clientX; void clientY; return false; }
       function ruRoyalSpot(geom) { void geom; return null; }
       function ruRoyalDraw(geom) { void geom; state.royalItem = null; state.royalBox = null; }
@@ -6556,7 +6557,7 @@
         // assez d'objets pour couvrir le fond plusieurs fois (les pièces sont petites) : pas de trous
         // couche intermédiaire : pièces aux mêmes proportions qu'en surface, donc plus nombreuses quand elles sont petites
         const coinD = COIN_SCALE * cw * 0.97; // diamètre moyen d'une pièce dans cette texture
-        const count = Math.min(30000, Math.ceil((size * size) / (coinD * coinD) * 4.6));
+        const count = Math.min(52000, Math.ceil((size * size) / (coinD * coinD) * 8));
         const darkenAt = Math.floor(count * 0.6);
         const reach = cw * 1.1;
         const savedZoom = state.renderZoom;
@@ -6583,7 +6584,7 @@
           if (isDust) s *= 0.5;
           if (state.lookCoins) { // look « pièces d'or » : surtout des pièces dans la masse
             // (une liasse couvre ~5 fois la surface d'une pièce : dans la masse, on en garde peu)
-            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'ingot' || kind === 'bigIngot' || kind === 'bag' ? 0.99 : 0.95)) { v = jewelCode(); kind = 'jewel'; }
+            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < 0.992) { v = jewelCode(); kind = 'jewel'; }
             else if (kind === 'gem' && gemFor(v).cut === 'rapier') { if (Math.random() < 0.95) v = looseStone(); }
             else if (kind === 'gem' && v >= 500 && Math.random() < 0.75) s *= 0.5;
           }
