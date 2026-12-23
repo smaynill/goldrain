@@ -2695,7 +2695,8 @@
           // Les gros objets (couronnes, coffres, pyramides, gros sacs, gros lingots) ne vont jamais dans
           // la texture : le motif se répète, et ils y formeraient une grille trop régulière.
           // Ils n'existent que pour de vrai : en tombant et en surface, à des endroits au hasard.
-          if (RARE_IN_TEXTURE[kind]) {
+          // (look « pièces d'or » : même chose pour les petits sacs, sinon le motif en affiche des dizaines de faux)
+          if (RARE_IN_TEXTURE[kind] || (state.lookCoins && BURST_BAG[kind])) {
             if (state.mode !== 'coins' && Math.random() < 0.5) { v = 1; kind = 'gem'; } else { v = 1; kind = 'coin'; }
           }
           const x = Math.random() * size;
@@ -2704,7 +2705,7 @@
           if (isDust) s *= 0.5;
           if (state.lookCoins) { // look « pièces d'or » : surtout des pièces dans la masse
             // (une liasse couvre ~5 fois la surface d'une pièce : dans la masse, on en garde peu)
-            if ((BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.88 : (kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.8)) { v = 1; kind = 'coin'; }
+            if ((BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.88 : (kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.8)) { v = 1; kind = 'coin'; }
             else if (kind === 'gem' && v >= 500 && Math.random() < 0.75) s *= 0.5;
           }
           const rot = (Math.random() - 0.5) * (kind === 'coin' ? 0.9 : 1.6);
@@ -3291,11 +3292,12 @@
 
       // ---------- Look « pièces d'or » ----------
       // Ce qui TOMBE est la vraie coupure (et la valeur déposée ne change jamais), mais en
-      // atterrissant, la plupart des gros objets éclatent en pièces d'or : les sacs toujours,
+      // atterrissant, la plupart des gros objets éclatent en pièces d'or : les sacs 19 fois sur 20 (BAG_INTACT),
       // les lingots, pyramides et coffres 3 fois sur 4, les liasses de billets un peu plus d'une fois sur 2.
       // Les grosses gemmes se brisent en éclats.
       // Les couronnes restent des couronnes.
-      const BURST_ALWAYS = { bag: 1, bigBag: 1 };
+      const BURST_BAG = { bag: 1, bigBag: 1 };
+      const BAG_INTACT = 0.05; // part des sacs d'or qui restent entiers à l'impact (0.05 = 5 %)
       const BURST_OFTEN = { ingot: 1, bigIngot: 1, pyramid: 1, chest: 1 };
       // Son à jouer à l'impact : un objet qui va éclater en pièces sonne comme des pièces
       // (le tirage « éclate / reste entier » est fait une seule fois, au premier contact)
@@ -3307,11 +3309,26 @@
 
       function shouldBurst(kind, v) {
         if (!state.lookCoins) return false;
-        if (BURST_ALWAYS[kind]) return true;
+        if (BURST_BAG[kind]) return Math.random() >= BAG_INTACT;
         if (BURST_OFTEN[kind]) return Math.random() < ((kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.75);
         if (kind === 'bill') return Math.random() < 0.6; // liasses : plus de la moitié deviennent des pièces
         if (kind === 'gem' && v >= 500) return Math.random() < 0.75;
         return false;
+      }
+
+      // Changement de mode : l'objet posé change de nature, mais la règle des sacs tient toujours
+      // (une gemme qui redevient un sac n'a que 5 % de chances d'être un sac entier)
+      function rekindItem(it) {
+        const wasBag = BURST_BAG[it.kind];
+        it.kind = itemKind(it.v);
+        if (it.kind === 'dust') it.kind = 'coin'; // une pièce posée reste une pièce
+        if (state.lookCoins && BURST_BAG[it.kind] && !wasBag && (it.from || Math.random() >= BAG_INTACT)) {
+          it.from = it.v;
+          it.fromKind = it.kind;
+          it.v = 1;
+          it.kind = 'coin';
+          it.size = 0.92 + Math.random() * 0.16;
+        }
       }
 
       // Pose l'objet tombé en surface, ou le fait éclater en une cascade de pièces (ou d'éclats)
@@ -3327,7 +3344,7 @@
         // nombre de pièces de la cascade : un sac en déverse plus qu'une liasse
         const n = isGem ? 3 + Math.floor(Math.random() * 3)
           : coin.kind === 'bill' ? 3 + Math.floor(Math.random() * 3)
-          : (BURST_ALWAYS[coin.kind] ? 8 : 6) + Math.floor(Math.random() * 4);
+          : (BURST_BAG[coin.kind] ? 8 : 6) + Math.floor(Math.random() * 4);
         if (state.rollers.length < 220) {
           spawnRollers(coin, geom, n, isGem);
         } else { // trop de pièces qui roulent déjà : on les pose directement
@@ -3346,7 +3363,7 @@
       function addSampledItem(x, z, v, geom) {
         const kind = itemKind(v);
         if (kind === 'dust') return; // pas d'objet en surface : la poussière est déjà dans le grain du tas
-        if (state.lookCoins && (BURST_ALWAYS[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (kind === 'bill' ? 0.65 : (kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.8)) {
+        if (state.lookCoins && (BURST_BAG[kind] || BURST_OFTEN[kind] || kind === 'bill') && Math.random() < (BURST_BAG[kind] ? 1 - BAG_INTACT : kind === 'bill' ? 0.65 : (kind === 'ingot' || kind === 'bigIngot') ? 0.9 : 0.8)) {
           const it = addItemXZ(x, z, 1, 'coin', pickRandomCoinStyle(), geom);
           it.from = v;
           it.fromKind = kind;
@@ -4294,7 +4311,7 @@
             ? `1 active style: ${COIN_STYLES[state.selectedStyles[0]].name}`
             : `${state.selectedStyles.length} styles mixed at random`);
         // tout ce qui est déjà dans le coffre se transforme sur place
-        state.surfaceItems.forEach((it) => { it.kind = itemKind(it.v); });
+        state.surfaceItems.forEach(rekindItem);
         state.fallingCoins.forEach((c) => { if (c.kind !== 'tax') c.kind = itemKind(c.v); });
         state.textureKey = '';
         recalculateTarget(true);
@@ -4323,7 +4340,7 @@
       });
 
       mixSelect.addEventListener('change', () => {
-        state.surfaceItems.forEach((it) => { it.kind = itemKind(it.v); });
+        state.surfaceItems.forEach(rekindItem);
         state.fallingCoins.forEach((c) => { if (c.kind !== 'tax') c.kind = itemKind(c.v); });
         state.textureKey = '';
         const g = Math.round((parseFloat(mixSelect.value) || 0.5) * 100);
