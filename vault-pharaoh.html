@@ -9858,11 +9858,16 @@
           const Wc = state.canvasWidth, at3 = (x) => { const q = surfacePos(x, 0.86, geom); return { x: q.sx, y: q.sy, w: geom.coinWidth * 4.6 * q.sc }; };
           return { crown: at3(Wc / 2 - Wc * 0.31), gem: at3(Wc / 2 + Wc * 0.31) };
         }
-        const W = state.canvasWidth, H = geom.maxPoolPx * 1.28, Ws = Math.min(H * 0.3, W * 0.12);
-        const w = Math.max(geom.coinWidth * 2.6, Ws * 0.95);
-        const off = Ws * 0.5 + w * 0.72;
-        const at = (x) => ({ x, y: geom.floorY - heightAt(x, geom) * geom.maxPoolPx, w });
-        return { crown: at(W / 2 - off), gem: at(W / 2 + off) };
+        // 2D: on the top of the second-highest shelf, on each side, so that nothing hides the head of the
+        // sphinx nor the painted wings of the sun disc behind the sarcophagus
+        const W = state.canvasWidth, ys = state.smoothY;
+        const at = (x, w) => { // the exact line of the shelf (as drawn), and never taller than the room under the frieze
+          const y = ys && ys.length ? ys[Math.max(0, Math.min(ys.length - 1, Math.floor(x / geom.binW)))] : geom.floorY - heightAt(x, geom) * geom.maxPoolPx;
+          return { x, y, w: Math.max(24, Math.min(w, (y - 46) / 1.25)) };
+        };
+        const MASK_W = 0.053, SCARAB_W = 0.07; // their sizes, as a share of the vault's width
+        const faceX = W * 0.24 - Math.min(geom.maxPoolPx, W * 0.3) * 0.04; // the face of the sphinx (see pSphinx)
+        return { crown: at(faceX - 4 - W * MASK_W * 0.62, W * MASK_W), gem: at(W * 0.811, W * SCARAB_W) };
       }
       function phRoyalDraw(geom) {
         const S = phRoyalSpots(geom);
