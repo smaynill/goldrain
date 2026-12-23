@@ -2506,7 +2506,7 @@
           case 'pearl': pxPearl(c, r * 0.38, g.c, rnd, false, gw); break;
           case 'baroque': pxPearl(c, r * 0.4, g.c, rnd, true, gw); break;
           case 'bead': c.scale(1, 0.85 + 0.15 * tilt); pxBead(c, r * 0.42, g.c, gw, g.tex === 'agate' ? 'rgba(255, 220, 200, 0.25)' : null); break;
-          case 'amber': c.scale(1, ky); pxAmber(c, r, gw, rnd); break;
+          case 'amber': c.scale(1, ky); pxAmber(c, r * 0.6, gw, rnd); break;
           case 'crystal': c.scale(1, 0.8 + 0.2 * tilt); pxCrystal(c, r, g.c, gw, rnd); break;
           case 'strand': c.scale(1, ky); pxStrand2(c, r, gw, rnd); break;
           case 'ring': c.scale(1, 0.8 + 0.2 * tilt); pxRing(c, r, gw); break;
