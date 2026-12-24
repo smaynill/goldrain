@@ -5149,6 +5149,22 @@
         { w: 1.0, p: 2, name: 'Heap of jewels and gold', note: 'the loose wealth of the storehouse', draw: (c, x, y, w, rnd) => ruHeap(c, x, y, w, w * 0.42, rnd, 0.7) }
       ];
       const RU_ITEMS = JP_ITEMS, RU_GEMS = JP_GEMS; // (the names the shared test tools use)
+      // the mixed shelves: jewels take exactly the share of the shelf chosen in the mix menu (measured by width, as the eye sees it);
+      // on the gold side, the heaps of jewels and strands of pearls are left out so that they don't tip the balance
+      const MIX_STONY = new Set(['Pyramid of precious stones', 'Gold bowl of jewels', 'Jewel casket', 'Lacquer jewel casket', 'Strands of pearls and coral', 'Strands of river pearls and coral', 'Heap of jewels on a lacquer tray', 'Strands of trade beads']);
+      let mixShelfCache = null;
+      function mixShelfList() {
+        const p = Math.max(0, Math.min(1, parseFloat(mixSelect.value) || 0.5));
+        if (mixShelfCache && mixShelfCache.p === p) return mixShelfCache.list;
+        const gold = ARR.items.filter((it) => !MIX_STONY.has(it.name)), gems = ARR.gemItems || [];
+        const area = (L) => L.reduce((s, it) => s + it.p * it.w, 0);
+        let list;
+        if (p >= 1 && gems.length) list = gems.slice();
+        else if (p <= 0 || !gems.length) list = gold.slice();
+        else { const kg = p / (1 - p) * area(gold) / area(gems); list = gold.concat(gems.map((it) => Object.assign({}, it, { p: it.p * kg }))); }
+        mixShelfCache = { p, list };
+        return list;
+      }
       const ARR = {
         noDisplay: true, royalSpot: ruRoyalSpot, royalDraw: ruRoyalDraw, royalTip: ruRoyalTip,
         layout: 'sanctuary', // the shelves rise on both sides of the treasure ship
@@ -5169,7 +5185,7 @@
         gemItems: JP_GEMS,
         backBed: ruBackBed,
         frontBed: ruFrontBed,
-        massRow(t, size, top, rowH, unit, cols, cw, r) { furnishRow(t, size, top, rowH, r); },
+        massRow(t, size, top, rowH, unit, cols, cw, r) { furnishRow(t, size, top, rowH, r, state.mode === 'mixed' ? mixShelfList() : undefined); },
         cofferRow(t, size, top, H, cw, odd) { furnishRow(t, size, top, H / 2, odd * 7 + 1, JP_GEMS); furnishRow(t, size, top + H / 2, H / 2, odd * 7 + 2, JP_GEMS); }
       };
       // =====================================================================
@@ -5641,7 +5657,7 @@
         const mixP = parseFloat(mixSelect.value) || 0.5;
         let r = 0;
         while (r < rows) {
-          const coffer = state.mode === 'gems' || (state.mode === 'mixed' && Math.random() < mixP);
+          const coffer = state.mode === 'gems'; // in mixed mode every shelf mixes gold goods and jewels (ARR.massRow), in the chosen proportion
           if (coffer && r + 2 <= rows) {
             ARR.cofferRow(t, size, r * rowH, rowH * 2, cw, (r >> 1) % 2 === 1);
             r += 2;
@@ -5808,7 +5824,7 @@
       function spawnMorph(x, z, v, kind, styleKey) {
         if (state.morphs.length > 26) state.morphs.shift();
         const gemy = kind === 'gem';
-        const list = gemy && ARR.gemItems ? ARR.gemItems : ARR.items;
+        const list = gemy && ARR.gemItems ? ARR.gemItems : (state.mode === 'mixed' ? ARR.items.filter((it) => !MIX_STONY.has(it.name)) : ARR.items);
         const it = pickFurnish(Math.random, null, list);
         state.morphs.push({ x, z, v, kind, styleKey, it, seed: Math.floor(Math.random() * 1e6), t0: performance.now(), dir: Math.random() < 0.5 ? -1 : 1 });
       }

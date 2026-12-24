@@ -4661,6 +4661,22 @@
         { w: 0.8, p: 1.5, name: 'Casket of gems', note: 'ebony, ivory and gold', draw: (c, x, y, w, rnd) => phCasket(c, x, y, w, rnd, 0.85) },
         { w: 0.85, p: 2, name: 'Heap of gems and gold', note: 'the loose wealth of the tomb', draw: (c, x, y, w, rnd) => goldDome(c, x, y, w, w * 0.42, rnd, 0.7) },
       ];
+      // the mixed shelves: jewels take exactly the share of the shelf chosen in the mix menu (measured by width, as the eye sees it);
+      // on the gold side, the heaps of jewels and strands of pearls are left out so that they don't tip the balance
+      const MIX_STONY = new Set(['Pyramid of precious stones', 'Gold bowl of jewels', 'Jewel casket', 'Lacquer jewel casket', 'Strands of pearls and coral', 'Strands of river pearls and coral', 'Heap of jewels on a lacquer tray', 'Strands of trade beads']);
+      let mixShelfCache = null;
+      function mixShelfList() {
+        const p = Math.max(0, Math.min(1, parseFloat(mixSelect.value) || 0.5));
+        if (mixShelfCache && mixShelfCache.p === p) return mixShelfCache.list;
+        const gold = ARR.items.filter((it) => !MIX_STONY.has(it.name)), gems = ARR.gemItems || [];
+        const area = (L) => L.reduce((s, it) => s + it.p * it.w, 0);
+        let list;
+        if (p >= 1 && gems.length) list = gems.slice();
+        else if (p <= 0 || !gems.length) list = gold.slice();
+        else { const kg = p / (1 - p) * area(gold) / area(gems); list = gold.concat(gems.map((it) => Object.assign({}, it, { p: it.p * kg }))); }
+        mixShelfCache = { p, list };
+        return list;
+      }
       const ARR = {
         layout: 'sanctuary', // a sarcophagus in the middle, the treasure arranged on each side
         unit: 0.9,   // width of one stack, in item widths
@@ -4677,7 +4693,7 @@
         gemItems: PH_GEMS,
         backBed: phBackBed,
         frontBed: phFrontBed,
-        massRow(t, size, top, rowH, unit, cols, cw, r) { furnishRow(t, size, top, rowH, r); },
+        massRow(t, size, top, rowH, unit, cols, cw, r) { furnishRow(t, size, top, rowH, r, state.mode === 'mixed' ? mixShelfList() : undefined); },
         cofferRow(t, size, top, H, cw, odd) { furnishRow(t, size, top, H / 2, odd * 7 + 1, PH_GEMS); furnishRow(t, size, top + H / 2, H / 2, odd * 7 + 2, PH_GEMS); }
       };
 
@@ -5148,7 +5164,7 @@
         const mixP = parseFloat(mixSelect.value) || 0.5;
         let r = 0;
         while (r < rows) {
-          const coffer = state.mode === 'gems' || (state.mode === 'mixed' && Math.random() < mixP);
+          const coffer = state.mode === 'gems'; // in mixed mode every shelf mixes gold goods and jewels (ARR.massRow), in the chosen proportion
           if (coffer && r + 2 <= rows) {
             ARR.cofferRow(t, size, r * rowH, rowH * 2, cw, (r >> 1) % 2 === 1);
             r += 2;
@@ -5312,7 +5328,7 @@
       function spawnMorph(x, z, v, kind, styleKey) {
         if (state.morphs.length > 26) state.morphs.shift();
         const gemy = kind === 'gem';
-        const list = gemy && ARR.gemItems ? ARR.gemItems : ARR.items;
+        const list = gemy && ARR.gemItems ? ARR.gemItems : (state.mode === 'mixed' ? ARR.items.filter((it) => !MIX_STONY.has(it.name)) : ARR.items);
         const it = pickFurnish(Math.random, null, list);
         state.morphs.push({ x, z, v, kind, styleKey, it, seed: Math.floor(Math.random() * 1e6), t0: performance.now(), dir: Math.random() < 0.5 ? -1 : 1 });
       }
@@ -9858,16 +9874,11 @@
           const Wc = state.canvasWidth, at3 = (x) => { const q = surfacePos(x, 0.86, geom); return { x: q.sx, y: q.sy, w: geom.coinWidth * 4.6 * q.sc }; };
           return { crown: at3(Wc / 2 - Wc * 0.31), gem: at3(Wc / 2 + Wc * 0.31) };
         }
-        // 2D: on the top of the second-highest shelf, on each side, so that nothing hides the head of the
-        // sphinx nor the painted wings of the sun disc behind the sarcophagus
-        const W = state.canvasWidth, ys = state.smoothY;
-        const at = (x, w) => { // the exact line of the shelf (as drawn), and never taller than the room under the frieze
-          const y = ys && ys.length ? ys[Math.max(0, Math.min(ys.length - 1, Math.floor(x / geom.binW)))] : geom.floorY - heightAt(x, geom) * geom.maxPoolPx;
-          return { x, y, w: Math.max(24, Math.min(w, (y - 46) / 1.25)) };
-        };
-        const MASK_W = 0.053, SCARAB_W = 0.07; // their sizes, as a share of the vault's width
-        const faceX = W * 0.24 - Math.min(geom.maxPoolPx, W * 0.3) * 0.04; // the face of the sphinx (see pSphinx)
-        return { crown: at(faceX - 4 - W * MASK_W * 0.62, W * MASK_W), gem: at(W * 0.811, W * SCARAB_W) };
+        const W = state.canvasWidth, H = geom.maxPoolPx * 1.28, Ws = Math.min(H * 0.3, W * 0.12);
+        const w = Math.max(geom.coinWidth * 2.6, Ws * 0.95);
+        const off = Ws * 0.5 + w * 0.72;
+        const at = (x) => ({ x, y: geom.floorY - heightAt(x, geom) * geom.maxPoolPx, w });
+        return { crown: at(W / 2 - off), gem: at(W / 2 + off) };
       }
       function phRoyalDraw(geom) {
         const S = phRoyalSpots(geom);

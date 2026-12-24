@@ -5839,6 +5839,20 @@
         { w: 0.9, p: 1.2, name: 'Calabash of cowries', note: 'cowries from the Maldives, the small change of the markets of Mali', draw: waShellDish }
       );
       WA_ITEMS_LUX.forEach((it) => { if (it.name === 'Heap of gold dust and nuggets') { it.name = 'Heap of nuggets, rings and beads'; it.note = 'gold from Bambouk and Bouré, cowries and carnelian'; it.p = 3.4; } });
+      // the mixed shelves: the jewels take exactly the share of the shelf chosen in the mix menu (by width, since that is what the eye sees);
+      // the gold side leaves out its own stones (pyramids of gems, strands of beads) so that they don't tip the balance
+      const WA_STONY = new Set(['Pyramid of precious stones', 'Strands of trade beads']);
+      let waMixCache = null;
+      function waMixList() {
+        const p = Math.max(0, Math.min(1, parseFloat(mixSelect.value) || 0.5));
+        if (waMixCache && waMixCache.p === p) return waMixCache.list;
+        const gold = WA_ITEMS_LUX.filter((it) => !WA_STONY.has(it.name)), gems = WA_GEMS;
+        const area = (L) => L.reduce((s, it) => s + it.p * it.w, 0);
+        const kg = p <= 0 ? 0 : (p >= 1 ? 1 : p / (1 - p)) * area(gold) / area(gems);
+        const list = p >= 1 ? gems.slice() : gold.map((it) => it).concat(kg > 0 ? gems.map((it) => Object.assign({}, it, { p: it.p * kg })) : []);
+        waMixCache = { p, list };
+        return list;
+      }
       const ARR = {
         royalSpot: waRoyalSpot, royalDraw: waRoyalDraw, royalTip: waRoyalTip,
         layout: 'sanctuary', // the shelves stop at the door of the tent, open on the desert night
@@ -5860,7 +5874,8 @@
         gemItems: WA_GEMS,
         backBed: waBackBed,
         frontBed: waFrontBed,
-        massRow(t, size, top, rowH, unit, cols, cw, r) { furnishRow(t, size, top, rowH, r); },
+        mixRows: true, // in mixed mode every shelf mixes gold goods and jewels in the chosen proportion, instead of whole rows of coffers
+        massRow(t, size, top, rowH, unit, cols, cw, r) { furnishRow(t, size, top, rowH, r, state.mode === 'mixed' ? waMixList() : undefined); },
         cofferRow(t, size, top, H, cw, odd) { furnishRow(t, size, top, H / 2, odd * 7 + 1, WA_GEMS); furnishRow(t, size, top + H / 2, H / 2, odd * 7 + 2, WA_GEMS); }
       };
 
@@ -6333,7 +6348,7 @@
         const mixP = parseFloat(mixSelect.value) || 0.5;
         let r = 0;
         while (r < rows) {
-          const coffer = state.mode === 'gems' || (state.mode === 'mixed' && Math.random() < mixP);
+          const coffer = state.mode === 'gems' || (state.mode === 'mixed' && !ARR.mixRows && Math.random() < mixP);
           if (coffer && r + 2 <= rows) {
             ARR.cofferRow(t, size, r * rowH, rowH * 2, cw, (r >> 1) % 2 === 1);
             r += 2;
@@ -6497,7 +6512,7 @@
       function spawnMorph(x, z, v, kind, styleKey) {
         if (state.morphs.length > 26) state.morphs.shift();
         const gemy = kind === 'gem';
-        const list = gemy && ARR.gemItems ? ARR.gemItems : ARR.items;
+        const list = gemy && ARR.gemItems ? ARR.gemItems : (state.mode === 'mixed' && typeof WA_STONY !== 'undefined' ? ARR.items.filter((it) => !WA_STONY.has(it.name)) : ARR.items);
         const it = pickFurnish(Math.random, null, list);
         state.morphs.push({ x, z, v, kind, styleKey, it, seed: Math.floor(Math.random() * 1e6), t0: performance.now(), dir: Math.random() < 0.5 ? -1 : 1 });
       }
