@@ -10128,7 +10128,7 @@
         const w = geom.coinWidth * 3.6;
         const at = (x) => ({ x, y: geom.floorY - heightAt(x, geom) * geom.maxPoolPx, w });
         // in 2D the dragon of the gauge holds the left end, so the treasures gather at the right end: the widest terrace first, then the one above
-        if (state.mode === 'mixed') return { crown: at(W * 0.945), gem: at(W * 0.86) };
+        if (state.mode === 'mixed') return { crown: at(W * 0.055), gem: at(W * 0.945) }; // in mixed mode the crown takes the left end, the pearl the right, in symmetry
         return { crown: at(W * 0.945), gem: at(W * 0.945) };
       }
       function emRoyalDraw(geom) {

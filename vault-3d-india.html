@@ -4415,12 +4415,12 @@
         }
         if (shine > 0.6) { c.fillStyle = `rgba(255, 255, 235, ${shine})`; circle(c, x - hw * 0.3, y - hh * 0.75, Math.max(0.8, cw * 0.05)); c.fill(); }
       }
-      function inRoyalDraw(geom) {
-        const sp = inRoyalSpot(geom);
+      function inRoyalDraw1(geom) {
+        const sp = state.__rsp || inRoyalSpot(geom);
         if (!sp) return;
         const has10M = (state.planCounts.get(10000000) || 0) > 0;
         if (!state.isCompleted || state.impossible || state.heist || !has10M || state.landedMoneyTotal < 10000000 * 0.5) { state.royalItem = null; state.royalBox = null; return; }
-        const kind = state.mode === 'gems' ? 'gem' : 'crown';
+        const kind = state.__rk || (state.mode === 'gems' ? 'gem' : 'crown');
         if (!state.royalItem || state.royalItem.kind !== kind) state.royalItem = { v: 10000000, styleKey: 'gold', kind, t0: performance.now() };
         const it = state.royalItem;
         const k = Math.min(1, (performance.now() - it.t0) / 450), e = 1 - (1 - k) * (1 - k);
@@ -4461,7 +4461,7 @@
           ctx.restore();
         }
       }
-      function inRoyalTip(clientX, clientY) {
+      function inRoyalTip1(clientX, clientY) {
         const b = state.royalBox;
         if (!state.arranged || !state.royalItem || !b) return false;
         const rect = canvas.getBoundingClientRect();
@@ -4474,6 +4474,42 @@
         stackTooltip.style.top = `${Math.max(55, y)}px`;
         stackTooltip.style.display = 'block';
         return true;
+      }
+
+      // ---- the $10M showpieces: in mixed mode BOTH appear (the crown-class piece of the coins and the great stone of the jewels),
+      // each on its own spot; each keeps its own appearance timer
+      function inMixSpots(geom, sp, mixed) {
+        if (!mixed) return { crown: sp, gem: sp };
+        return { crown: sp, gem: { x: state.canvasWidth - sp.x, y: sp.y, w: sp.w } }; // the jewel mirrors the crown, on the other side
+      }
+      function inRoyalDraw(geom) {
+        const sp = inRoyalSpot(geom);
+        if (!sp) { state.royalBoxes = null; return inRoyalDraw1(geom); }
+        const mixed = state.mode === 'mixed';
+        const kinds = mixed ? ['gem', 'crown'] : [state.mode === 'gems' ? 'gem' : 'crown'];
+        const S = inMixSpots(geom, sp, mixed);
+        const boxes = [];
+        state.__ritems = state.__ritems || {};
+        for (const kind of kinds) {
+          state.__rk = kind; state.__rsp = S[kind] || sp;
+          state.royalItem = state.__ritems[kind] || null; state.royalBox = null;
+          inRoyalDraw1(geom);
+          state.__ritems[kind] = state.royalItem;
+          if (state.royalItem && state.royalBox) boxes.push({ kind, b: state.royalBox, it: state.royalItem });
+        }
+        state.__rk = null; state.__rsp = null;
+        state.royalBoxes = boxes.length ? boxes : null;
+        state.royalItem = boxes.length ? boxes[boxes.length - 1].it : null;
+        state.royalBox = boxes.length ? boxes[boxes.length - 1].b : null;
+      }
+      function inRoyalTip(clientX, clientY) {
+        const L = state.royalBoxes;
+        if (!L) return inRoyalTip1(clientX, clientY);
+        const sb = state.royalBox, si = state.royalItem;
+        let hit = false;
+        for (const q of L) { state.royalBox = q.b; state.royalItem = q.it; if (inRoyalTip1(clientX, clientY)) { hit = true; break; } }
+        state.royalBox = sb; state.royalItem = si;
+        return hit;
       }
 
       // =====================================================================

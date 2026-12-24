@@ -2750,87 +2750,96 @@
         if (gw >= 16) gemGlint(c, -rx * 0.35, -ry * 0.5, gw * 0.1);
       }
       // the top gem: the head of a stern Maya lord carved in jadeite, a jaguar on his headdress, on a red cord
-      function pJadeHead(c, R, g, gw) {
-        const [L, M, D] = g.c;
-        const fine = gw >= 16;
-        const dark = 'rgba(0, 40, 16, 0.75)', light = 'rgba(225, 255, 215, 0.75)', mid = 'rgba(40, 130, 70, 0.9)';
-        const lw = Math.max(0.6, R * 0.05);
-        if (fine) {
-          c.strokeStyle = '#c8401c';
-          c.lineWidth = Math.max(0.6, R * 0.05);
-          c.beginPath(); c.moveTo(-R * 0.3, -R * 0.92); c.quadraticCurveTo(0, -R * 1.18, R * 0.3, -R * 0.92); c.stroke();
+      function pJadeHead(c, R, g, gw) { // the great jade mask of a Maya lord: a mosaic of polished jadeite tesserae, eyes of shell and obsidian, ear flares, a beaded headband and collar
+        const fine = gw >= 16, rnd = pRand(1615);
+        const face = new Path2D();
+        face.moveTo(0, -R * 0.74);
+        face.bezierCurveTo(R * 0.42, -R * 0.74, R * 0.62, -R * 0.5, R * 0.6, -R * 0.08);
+        face.bezierCurveTo(R * 0.6, R * 0.32, R * 0.46, R * 0.66, R * 0.22, R * 0.84);
+        face.quadraticCurveTo(0, R * 0.94, -R * 0.22, R * 0.84);
+        face.bezierCurveTo(-R * 0.46, R * 0.66, -R * 0.6, R * 0.32, -R * 0.6, -R * 0.08);
+        face.bezierCurveTo(-R * 0.62, -R * 0.5, -R * 0.42, -R * 0.74, 0, -R * 0.74);
+        face.closePath();
+        const jadeG = (x, y, r, k) => radial(c, x, y, r, [k > 0.5 ? '#e6ffd8' : '#c8f4c0', k > 0.3 ? '#3aa86a' : '#2a9258', '#0a4a26']);
+        // the ear flares, behind the face: discs of jade with a hole of shell and a bead hanging
+        for (const s of [-1, 1]) {
+          const ex = s * R * 0.7, ey = R * 0.04, er = R * 0.2;
+          c.fillStyle = 'rgba(0, 30, 10, 0.45)'; circle(c, ex + R * 0.02, ey + R * 0.03, er); c.fill();
+          c.fillStyle = jadeG(ex - er * 0.3, ey - er * 0.3, er * 1.3, 0.6); circle(c, ex, ey, er); c.fill();
+          c.strokeStyle = 'rgba(0, 50, 20, 0.7)'; c.lineWidth = Math.max(0.5, R * 0.02); c.stroke();
+          circle(c, ex, ey, er * 0.62); c.stroke();
+          c.fillStyle = radial(c, ex, ey, er * 0.3, ['#ffffff', '#ece4d0', '#a89a80']); circle(c, ex, ey, er * 0.28); c.fill();
+          c.fillStyle = '#0a2a14'; circle(c, ex, ey, er * 0.1); c.fill();
+          c.fillStyle = 'rgba(255, 255, 255, 0.6)'; c.beginPath(); c.ellipse(ex - er * 0.45, ey - er * 0.5, er * 0.25, er * 0.1, -0.7, 0, TAU); c.fill();
+          c.strokeStyle = '#7a5a2a'; c.lineWidth = Math.max(0.5, R * 0.015); c.beginPath(); c.moveTo(ex, ey + er * 0.1); c.lineTo(ex, ey + er * 1.55); c.stroke();
+          c.fillStyle = jadeG(ex - R * 0.02, ey + er * 1.7, R * 0.08, 0.6); circle(c, ex, ey + er * 1.75, R * 0.065); c.fill();
+          c.fillStyle = radial(c, ex, ey + er * 2.15, R * 0.06, ['#ffe0c8', '#e8603a', '#7a1a08']); circle(c, ex, ey + er * 2.12, R * 0.045); c.fill(); // a bead of spondylus shell
         }
-        const P = new Path2D(); // a long face with a square, heavy jaw
-        P.moveTo(-R * 0.6, -R * 0.66);
-        P.lineTo(R * 0.6, -R * 0.66);
-        P.quadraticCurveTo(R * 0.68, -R * 0.1, R * 0.58, R * 0.42);
-        P.lineTo(R * 0.36, R * 0.86);
-        P.lineTo(-R * 0.36, R * 0.86);
-        P.lineTo(-R * 0.58, R * 0.42);
-        P.quadraticCurveTo(-R * 0.68, -R * 0.1, -R * 0.6, -R * 0.66);
-        P.closePath();
-        c.fillStyle = radial(c, 0, 0, R, [L, M, D]);
-        c.fill(P);
-        c.save();
-        c.clip(P);
-        const glow = c.createRadialGradient(R * 0.2, R * 0.3, 0, R * 0.2, R * 0.3, R * 0.75); // light glowing through the stone
-        glow.addColorStop(0, 'rgba(190, 255, 180, 0.45)');
-        glow.addColorStop(1, 'rgba(190, 255, 180, 0)');
-        c.fillStyle = glow;
-        c.fillRect(-R, -R, 2 * R, 2 * R);
-        if (fine) { stoneTexture(c, { tex: 'jade' }, R * 0.6, R * 0.8, pRand(8), gw); }
+        // the mosaic: a jittered grid of tesserae, each polished and lit, set in dark grout
+        c.save(); c.clip(face);
+        c.fillStyle = '#062a14'; c.fillRect(-R, -R, R * 2, R * 2);
+        const n = fine ? 11 : 5, gx = [], step = R * 1.3 / n;
+        for (let j = 0; j <= n + 2; j++) { gx[j] = []; for (let i = 0; i <= n + 1; i++) gx[j][i] = [-R * 0.65 + i * step * 1.0 + (i > 0 && i <= n ? (rnd() - 0.5) * step * 0.7 : 0), -R * 0.78 + j * step + (j > 0 && j <= n + 1 ? (rnd() - 0.5) * step * 0.7 : 0)]; }
+        const gap = Math.max(0.4, R * 0.012);
+        for (let j = 0; j < n + 2; j++) for (let i = 0; i < n + 1; i++) {
+          const a = gx[j][i], b = gx[j][i + 1], d = gx[j + 1][i + 1], e = gx[j + 1][i];
+          const mx = (a[0] + b[0] + d[0] + e[0]) / 4, my = (a[1] + b[1] + d[1] + e[1]) / 4;
+          const shade = 0.75 + 0.25 * Math.cos(Math.atan2(my, mx) + 0.8) * Math.min(1, Math.hypot(mx, my) / R) + (rnd() - 0.5) * 0.25;
+          const k = rnd();
+          c.fillStyle = radial(c, mx - step * 0.25, my - step * 0.25, step * 0.9, [k < 0.2 ? '#f0ffe6' : '#c8f4c0', k < 0.5 ? '#46b876' : '#2f9a5a', k < 0.15 ? '#08381c' : '#0e5a30']);
+          c.beginPath();
+          const shr = (p) => [p[0] + (mx - p[0]) * (gap / step) * 2, p[1] + (my - p[1]) * (gap / step) * 2];
+          [a, b, d, e].map(shr).forEach((p, q) => (q ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fill();
+          if (shade < 0.75) { c.fillStyle = `rgba(0, 30, 10, ${(0.75 - shade) * 1.2})`; c.fill(); }
+          if (fine && k > 0.72) { c.fillStyle = 'rgba(255, 255, 255, 0.55)'; c.beginPath(); c.ellipse(mx - step * 0.15, my - step * 0.18, step * 0.14, step * 0.05, -0.5, 0, TAU); c.fill(); }
+        }
+        const glow = c.createRadialGradient(-R * 0.15, -R * 0.2, 0, -R * 0.15, -R * 0.2, R * 0.9); // light glowing through the translucent stone
+        glow.addColorStop(0, 'rgba(210, 255, 200, 0.28)'); glow.addColorStop(1, 'rgba(210, 255, 200, 0)'); c.fillStyle = glow; c.fillRect(-R, -R, R * 2, R * 2);
+        const sh = c.createLinearGradient(-R * 0.6, 0, R * 0.6, 0); sh.addColorStop(0, 'rgba(0, 25, 8, 0.0)'); sh.addColorStop(0.7, 'rgba(0, 25, 8, 0.1)'); sh.addColorStop(1, 'rgba(0, 25, 8, 0.45)'); c.fillStyle = sh; c.fillRect(-R, -R, R * 2, R * 2);
+        // the modelling of the face: brow ridge, cheeks, the long Maya nose, the lips
+        c.fillStyle = 'rgba(0, 35, 12, 0.35)';
+        for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * R * 0.25, -R * 0.08, R * 0.2, R * 0.13, 0, 0, TAU); c.fill(); } // the eye sockets
+        c.fillStyle = 'rgba(220, 255, 210, 0.22)';
+        for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * R * 0.3, R * 0.25, R * 0.14, R * 0.12, 0, 0, TAU); c.fill(); } // the cheeks
         c.restore();
-        c.strokeStyle = 'rgba(0, 45, 18, 0.65)';
-        c.lineWidth = Math.max(0.5, R * 0.035);
-        c.stroke(P);
-        // the headdress: a band, and the head of a jaguar above it
-        const hb = new Path2D();
-        hb.moveTo(-R * 0.66, -R * 0.66); hb.lineTo(R * 0.66, -R * 0.66); hb.lineTo(R * 0.62, -R * 0.5); hb.lineTo(-R * 0.62, -R * 0.5); hb.closePath();
-        c.fillStyle = radial(c, 0, -R * 0.58, R * 0.7, [L, M, D]); c.fill(hb);
-        c.strokeStyle = dark; c.lineWidth = Math.max(0.4, R * 0.025); c.stroke(hb);
-        if (fine) for (let k = -2; k <= 2; k++) { c.beginPath(); c.arc(k * R * 0.24, -R * 0.58, R * 0.045, 0, TAU); c.stroke(); }
-        const J = new Path2D();
-        J.moveTo(-R * 0.3, -R * 0.66); J.quadraticCurveTo(-R * 0.34, -R * 0.9, -R * 0.18, -R * 0.94); J.quadraticCurveTo(0, -R * 1.0, R * 0.18, -R * 0.94); J.quadraticCurveTo(R * 0.34, -R * 0.9, R * 0.3, -R * 0.66); J.closePath();
-        c.fillStyle = radial(c, 0, -R * 0.82, R * 0.35, [L, M, D]); c.fill(J); c.stroke(J);
-        if (fine) {
-          c.fillStyle = dark;
-          circle(c, -R * 0.1, -R * 0.82, R * 0.035); c.fill(); circle(c, R * 0.1, -R * 0.82, R * 0.035); c.fill(); // the jaguar's eyes
-          c.beginPath(); c.moveTo(-R * 0.08, -R * 0.72); c.lineTo(R * 0.08, -R * 0.72); c.lineTo(0, -R * 0.68); c.closePath(); c.fill();
-          [[-0.2, -0.9], [0.2, -0.9], [-0.05, -0.92], [0.12, -0.76], [-0.16, -0.76]].forEach(([a, b]) => { c.beginPath(); c.arc(a * R, b * R, R * 0.025, 0, TAU); c.stroke(); }); // spots
+        c.strokeStyle = 'rgba(0, 40, 16, 0.8)'; c.lineWidth = Math.max(0.6, R * 0.03); c.stroke(face);
+        // the brows
+        c.strokeStyle = 'rgba(0, 40, 16, 0.85)'; c.lineWidth = Math.max(0.6, R * 0.035); c.lineCap = 'round';
+        for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * R * 0.08, -R * 0.2); c.quadraticCurveTo(s * R * 0.25, -R * 0.3, s * R * 0.44, -R * 0.18); c.stroke(); }
+        // the eyes: whites of shell, irises of obsidian
+        for (const s of [-1, 1]) {
+          const ex = s * R * 0.25, ey = -R * 0.07;
+          const eye = new Path2D(); eye.moveTo(ex - R * 0.15, ey); eye.quadraticCurveTo(ex, ey - R * 0.1, ex + R * 0.15, ey + s * R * -0.01); eye.quadraticCurveTo(ex, ey + R * 0.07, ex - R * 0.15, ey); eye.closePath();
+          c.fillStyle = lgradA(c, 0, ey - R * 0.08, 0, ey + R * 0.06, ['#ffffff', '#f2ecdc', '#c8bca0']); c.fill(eye);
+          c.save(); c.clip(eye);
+          c.fillStyle = radial(c, ex + s * R * 0.01, ey - R * 0.005, R * 0.065, ['#4a4a52', '#0a0a0e', '#000000']); circle(c, ex + s * R * 0.01, ey, R * 0.06); c.fill();
+          c.fillStyle = 'rgba(255, 255, 255, 0.85)'; circle(c, ex - R * 0.015, ey - R * 0.025, R * 0.017); c.fill();
+          c.restore();
+          c.strokeStyle = 'rgba(0, 35, 12, 0.9)'; c.lineWidth = Math.max(0.5, R * 0.02); c.stroke(eye);
         }
-        // heavy brows that plunge toward the nose: a stern frown
-        relief(c, () => { c.beginPath(); c.moveTo(-R * 0.46, -R * 0.34); c.quadraticCurveTo(-R * 0.26, -R * 0.34, -R * 0.06, -R * 0.2); }, lw, dark, light, mid);
-        relief(c, () => { c.beginPath(); c.moveTo(R * 0.46, -R * 0.34); c.quadraticCurveTo(R * 0.26, -R * 0.34, R * 0.06, -R * 0.2); }, lw, dark, light, mid);
-        // narrow, heavy-lidded eyes, drilled pupils looking down at you
-        [-1, 1].forEach((d) => {
-          const E = new Path2D();
-          E.moveTo(d * R * 0.44, -R * 0.2); E.lineTo(d * R * 0.1, -R * 0.13);
-          E.quadraticCurveTo(d * R * 0.28, -R * 0.06, d * R * 0.44, -R * 0.2); E.closePath();
-          c.fillStyle = 'rgba(0, 40, 16, 0.5)'; c.fill(E);
-          c.fillStyle = '#0a1a10'; circle(c, d * R * 0.25, -R * 0.13, R * 0.035); c.fill();
-          c.strokeStyle = dark; c.lineWidth = Math.max(0.4, R * 0.025); c.stroke(E);
-        });
-        // the long Maya nose, running from the brow, with flared nostrils
-        relief(c, () => { c.beginPath(); c.moveTo(-R * 0.03, -R * 0.2); c.lineTo(-R * 0.07, R * 0.18); c.quadraticCurveTo(-R * 0.16, R * 0.2, -R * 0.12, R * 0.27); c.lineTo(R * 0.12, R * 0.27); c.quadraticCurveTo(R * 0.16, R * 0.2, R * 0.07, R * 0.18); c.lineTo(R * 0.03, -R * 0.2); }, lw * 0.8, dark, light, mid);
-        // thick lips turned down at the corners, parted on the filed T-shaped tooth of the Sun God
-        c.fillStyle = 'rgba(0, 30, 12, 0.8)';
-        c.beginPath(); c.moveTo(-R * 0.22, R * 0.52); c.quadraticCurveTo(0, R * 0.4, R * 0.22, R * 0.52); c.quadraticCurveTo(0, R * 0.5, -R * 0.22, R * 0.52); c.fill();
-        c.fillStyle = light;
-        c.beginPath(); c.moveTo(-R * 0.05, R * 0.455); c.lineTo(R * 0.05, R * 0.455); c.lineTo(R * 0.05, R * 0.47); c.lineTo(R * 0.02, R * 0.47); c.lineTo(R * 0.02, R * 0.5); c.lineTo(-R * 0.02, R * 0.5); c.lineTo(-R * 0.02, R * 0.47); c.lineTo(-R * 0.05, R * 0.47); c.closePath(); c.fill();
-        relief(c, () => { c.beginPath(); c.moveTo(-R * 0.26, R * 0.58); c.quadraticCurveTo(-R * 0.2, R * 0.5, -R * 0.1, R * 0.45); c.moveTo(R * 0.26, R * 0.58); c.quadraticCurveTo(R * 0.2, R * 0.5, R * 0.1, R * 0.45); }, lw * 0.6, dark, light, mid);
-        relief(c, () => { c.beginPath(); c.moveTo(-R * 0.16, R * 0.62); c.quadraticCurveTo(0, R * 0.68, R * 0.16, R * 0.62); }, lw * 0.6, dark, light, mid);
-        if (fine) { // scrolls carved on the cheeks
-          [-1, 1].forEach((d) => { c.strokeStyle = dark; c.lineWidth = Math.max(0.4, R * 0.022); c.beginPath(); c.arc(d * R * 0.36, R * 0.16, R * 0.07, d > 0 ? 0.5 : Math.PI - 0.5 - 4.5, d > 0 ? 5 : Math.PI - 0.5, false); c.stroke(); });
-        }
-        [-1, 1].forEach((d) => { // ear flares with a gold bead
-          c.fillStyle = radial(c, d * R * 0.72, R * 0.02, R * 0.17, [L, M, D]);
-          circle(c, d * R * 0.72, R * 0.02, R * 0.16); c.fill();
-          c.strokeStyle = dark; c.lineWidth = Math.max(0.4, R * 0.025); c.stroke();
-          c.fillStyle = radial(c, d * R * 0.72, R * 0.02, R * 0.06, ['#fff3b0', '#e0b02a', '#7a5206']); circle(c, d * R * 0.72, R * 0.02, R * 0.055); c.fill();
-        });
-        c.fillStyle = 'rgba(255, 255, 255, 0.6)';
-        c.beginPath(); c.ellipse(-R * 0.32, -R * 0.42, R * 0.15, R * 0.05, -0.5, 0, TAU); c.fill();
-        if (gw >= 20) gemGlint(c, -R * 0.3, -R * 0.45, gw * 0.09);
+        // the nose, long and straight from the brow, with flared nostrils
+        const nose = new Path2D(); nose.moveTo(-R * 0.04, -R * 0.2); nose.lineTo(-R * 0.08, R * 0.2); nose.quadraticCurveTo(-R * 0.15, R * 0.27, -R * 0.08, R * 0.31); nose.quadraticCurveTo(0, R * 0.34, R * 0.08, R * 0.31); nose.quadraticCurveTo(R * 0.15, R * 0.27, R * 0.08, R * 0.2); nose.lineTo(R * 0.04, -R * 0.2); nose.closePath();
+        c.fillStyle = lgradA(c, -R * 0.12, 0, R * 0.12, 0, ['#d8ffd0', '#58c088', '#1a6a3a']); c.fill(nose);
+        c.strokeStyle = 'rgba(0, 40, 16, 0.6)'; c.lineWidth = Math.max(0.4, R * 0.018); c.stroke(nose);
+        c.fillStyle = '#062a14'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * R * 0.05, R * 0.29, R * 0.025, R * 0.012, s * 0.4, 0, TAU); c.fill(); }
+        // the mouth, slightly open: jade lips, a glimpse of teeth of white shell
+        const my = R * 0.5;
+        c.fillStyle = '#1a0a06'; c.beginPath(); c.moveTo(-R * 0.17, my); c.quadraticCurveTo(0, my - R * 0.035, R * 0.17, my); c.quadraticCurveTo(0, my + R * 0.06, -R * 0.17, my); c.fill();
+        if (fine) { c.fillStyle = '#f2ecdc'; for (let k = -2; k <= 2; k++) c.fillRect(k * R * 0.045 - R * 0.016, my - R * 0.012, R * 0.032, R * 0.022); }
+        c.fillStyle = lgradA(c, 0, my - R * 0.08, 0, my, ['#a8f0b8', '#3aa86a']); c.beginPath(); c.moveTo(-R * 0.19, my); c.quadraticCurveTo(-R * 0.08, my - R * 0.08, 0, my - R * 0.045); c.quadraticCurveTo(R * 0.08, my - R * 0.08, R * 0.19, my); c.quadraticCurveTo(0, my - R * 0.02, -R * 0.19, my); c.fill();
+        c.fillStyle = lgradA(c, 0, my, 0, my + R * 0.1, ['#3aa86a', '#0e5a30']); c.beginPath(); c.moveTo(-R * 0.17, my + R * 0.005); c.quadraticCurveTo(0, my + R * 0.07, R * 0.17, my + R * 0.005); c.quadraticCurveTo(0, my + R * 0.13, -R * 0.17, my + R * 0.005); c.fill();
+        // the headband: a band of jade discs around a jester-god jewel, the front of a cap of jade plaques
+        const hy = -R * 0.66;
+        c.fillStyle = lgradA(c, 0, hy - R * 0.08, 0, hy + R * 0.08, ['#2f9a5a', '#0e5a30']); c.beginPath(); c.moveTo(-R * 0.6, hy + R * 0.06); c.quadraticCurveTo(0, hy - R * 0.06, R * 0.6, hy + R * 0.06); c.lineTo(R * 0.58, hy - R * 0.07); c.quadraticCurveTo(0, hy - R * 0.2, -R * 0.58, hy - R * 0.07); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(0, 40, 16, 0.7)'; c.lineWidth = Math.max(0.4, R * 0.015); c.stroke();
+        for (let k = -4; k <= 4; k++) { if (k === 0) continue; const x = k * R * 0.13, y = hy - R * 0.005 - (1 - Math.pow(k / 4.6, 2)) * R * 0.08; c.fillStyle = jadeG(x - R * 0.015, y - R * 0.015, R * 0.06, 0.7); circle(c, x, y, R * 0.045); c.fill(); c.strokeStyle = 'rgba(0, 40, 16, 0.7)'; c.stroke(); if (fine) { c.fillStyle = '#062a14'; circle(c, x, y, R * 0.012); c.fill(); } }
+        { const jy = hy - R * 0.17; // the jester god: a trefoil jewel rising from the band
+          for (const [dx, dy, r] of [[0, -R * 0.12, R * 0.08], [-R * 0.1, -R * 0.03, R * 0.065], [R * 0.1, -R * 0.03, R * 0.065]]) { c.fillStyle = jadeG(dx - r * 0.3, jy + dy - r * 0.3, r * 1.3, 0.8); circle(c, dx, jy + dy, r); c.fill(); c.strokeStyle = 'rgba(0, 40, 16, 0.7)'; c.stroke(); }
+          c.fillStyle = jadeG(-R * 0.02, jy + R * 0.04, R * 0.11, 0.6); c.beginPath(); c.ellipse(0, jy + R * 0.06, R * 0.09, R * 0.075, 0, 0, TAU); c.fill(); c.stroke();
+          c.fillStyle = radial(c, 0, jy + R * 0.06, R * 0.04, ['#ffe0c8', '#e8603a', '#7a1a08']); circle(c, 0, jy + R * 0.06, R * 0.03); c.fill(); }
+        // a collar of jade beads under the chin
+        for (let k = -6; k <= 6; k++) { const a = k / 6.5, x = a * R * 0.5, y = R * 0.92 + (1 - a * a) * R * 0.08 - R * 0.05; c.fillStyle = jadeG(x - R * 0.015, y - R * 0.015, R * 0.06, 0.6); circle(c, x, y, R * 0.04 + (k % 2 ? 0 : R * 0.008)); c.fill(); c.strokeStyle = 'rgba(0, 40, 16, 0.6)'; c.lineWidth = Math.max(0.3, R * 0.01); c.stroke(); }
+        c.fillStyle = 'rgba(255, 255, 255, 0.5)'; c.beginPath(); c.ellipse(-R * 0.3, -R * 0.42, R * 0.1, R * 0.035, -0.6, 0, TAU); c.fill(); // the gleam of the polish
       }
 
       // ---------- polished stones of the Americas: no facets (they came with the Europeans),
@@ -4966,13 +4975,13 @@
         const P = pyrGeom(geom);
         return { x: P.cx, y: P.top - Math.max(2, P.Ht * 0.06), w: Math.max(geom.coinWidth * 2.2, P.Wt * 0.62) };
       }
-      function amRoyalDraw(geom) {
-        const sp = amRoyalSpot(geom);
+      function amRoyalDraw1(geom) {
+        const sp = state.__rsp || amRoyalSpot(geom);
         if (!sp) return;
         // the great treasure appears on the summit only once the whole treasure is gathered
         const has10M = (state.planCounts.get(10000000) || 0) > 0;
         if (!state.isCompleted || state.impossible || state.heist || !has10M || state.landedMoneyTotal < 10000000 * 0.5) { state.royalItem = null; state.royalBox = null; return; }
-        const kind = state.mode === 'gems' ? 'gem' : 'crown';
+        const kind = state.__rk || (state.mode === 'gems' ? 'gem' : 'crown');
         if (!state.royalItem || state.royalItem.kind !== kind) state.royalItem = { v: 10000000, styleKey: kind === 'gem' ? 'jade' : 'gold', kind, t0: performance.now() };
         const it = state.royalItem;
         const k = Math.min(1, (performance.now() - it.t0) / 450), e = 1 - (1 - k) * (1 - k);
@@ -5027,7 +5036,7 @@
           state.particles.push({ x: sp.x + (Math.random() - 0.5) * sp.w * 0.6, y: sp.y - sp.w * (0.2 + Math.random() * 0.5), vx: 0, vy: -0.2, size: 1 + Math.random() * 1.5, alpha: 1, decay: 0.03 });
         }
       }
-      function amRoyalTip(clientX, clientY) {
+      function amRoyalTip1(clientX, clientY) {
         const b = state.royalBox;
         if (!state.arranged || !state.royalItem || !b) return false;
         const rect = canvas.getBoundingClientRect();
@@ -5040,6 +5049,43 @@
         stackTooltip.style.top = `${Math.max(55, y)}px`;
         stackTooltip.style.display = 'block';
         return true;
+      }
+
+      // ---- the $10M showpieces: in mixed mode BOTH appear (the crown-class piece of the coins and the great stone of the jewels),
+      // each on its own spot; each keeps its own appearance timer
+      function amMixSpots(geom, sp, mixed) {
+        if (!mixed) return { crown: sp, gem: sp };
+        const T = pyrGeom(geom); // the crown-class piece on the summit, the great jade head at the foot of the staircase
+        return { crown: sp, gem: { x: T.cx, y: T.base - 2, w: sp.w * 0.9 } };
+      }
+      function amRoyalDraw(geom) {
+        const sp = amRoyalSpot(geom);
+        if (!sp) { state.royalBoxes = null; return amRoyalDraw1(geom); }
+        const mixed = state.mode === 'mixed';
+        const kinds = mixed ? ['gem', 'crown'] : [state.mode === 'gems' ? 'gem' : 'crown'];
+        const S = amMixSpots(geom, sp, mixed);
+        const boxes = [];
+        state.__ritems = state.__ritems || {};
+        for (const kind of kinds) {
+          state.__rk = kind; state.__rsp = S[kind] || sp;
+          state.royalItem = state.__ritems[kind] || null; state.royalBox = null;
+          amRoyalDraw1(geom);
+          state.__ritems[kind] = state.royalItem;
+          if (state.royalItem && state.royalBox) boxes.push({ kind, b: state.royalBox, it: state.royalItem });
+        }
+        state.__rk = null; state.__rsp = null;
+        state.royalBoxes = boxes.length ? boxes : null;
+        state.royalItem = boxes.length ? boxes[boxes.length - 1].it : null;
+        state.royalBox = boxes.length ? boxes[boxes.length - 1].b : null;
+      }
+      function amRoyalTip(clientX, clientY) {
+        const L = state.royalBoxes;
+        if (!L) return amRoyalTip1(clientX, clientY);
+        const sb = state.royalBox, si = state.royalItem;
+        let hit = false;
+        for (const q of L) { state.royalBox = q.b; state.royalItem = q.it; if (amRoyalTip1(clientX, clientY)) { hit = true; break; } }
+        state.royalBox = sb; state.royalItem = si;
+        return hit;
       }
 
       // =====================================================================

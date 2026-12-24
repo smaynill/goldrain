@@ -5665,50 +5665,59 @@
         return { x: sp.x, y, w: sp.w, u };
       }
       function waRoyalDraw(geom) {
-        if (!waRoyalSpot(geom)) return;
-        // the place of honour holds ONE $10M treasure: the crown in coin mode, the great royal amber in gem mode.
-        // Extra crowns are sent away (no mini crowns on the shelves); extra ambers keep their places as doubles.
+        const sp = waRoyalSpot(geom);
+        if (!sp) return;
+        // the place of honour: the $10M treasures never sit on the shelves (no mini crowns); they appear only at the very end,
+        // in the open door beside the moon — the crown in coin mode, the great royal amber in gem mode, and BOTH in mixed mode
         const big = state.surfaceItems.filter((s) => s.disp && s.v === 10000000);
-        const crowns = big.filter((s) => s.kind === 'crown'), ambers = big.filter((s) => s.kind !== 'crown');
-        const kind = crowns.length ? 'crown' : (ambers.length ? 'gem' : null);
         const away = (s) => { if (!s.royalAway) { s.royalAway = { x: s.x, tx: s.tx }; s.x = s.tx = -9999; } };
-        const back = (s) => { if (s.royalAway) { s.x = s.royalAway.x; s.tx = s.royalAway.tx; s.royalAway = null; } };
-        crowns.forEach(away);
-        ambers.forEach((s, k) => (kind === 'gem' && k === 0 ? away(s) : back(s)));
-        if (!kind) { state.royalItem = null; state.royalBox = null; return; }
-        const src = kind === 'crown' ? crowns[0] : ambers[0];
-        if (!state.royalItem || state.royalItem.kind !== kind) state.royalItem = { v: src.v, styleKey: src.styleKey, kind, t0: performance.now() };
-        const it = state.royalItem;
-        if (state.landedMoneyTotal < it.v * 0.5) { state.royalItem = null; state.royalBox = null; return; } // taken by the toll, the robbers or a reset
-        const b = waRoyalBox(geom);
-        if (!b) return;
-        const k = Math.min(1, (performance.now() - it.t0) / 450), e = 1 - (1 - k) * (1 - k);
-        ctx.save();
-        ctx.globalAlpha = e;
-        if (kind === 'crown') {
-          ctx.translate(b.x, b.y - b.u * 0.2);
-          ctx.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
-          drawItemArt(ctx, 'crown', b.w, 0.95, it.styleKey || 'gold', it.v);
-          state.royalBox = { x0: b.x - b.u * 0.65, x1: b.x + b.u * 0.85, y0: b.y - b.u * 1.05, y1: b.y + b.u * 0.1 };
-        } else { // the great amber, big, resting on the shelf on its cord
-          const wg = b.w * 0.82, R = wg * 1.8 * GEM_SCALE * 0.46 * 0.95, ky = 0.62 + 0.38 * 0.95;
-          ctx.translate(b.x, b.y - R * 0.84 * ky * 0.92);
-          ctx.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
-          drawItemArt(ctx, 'gem', wg, 0.95, it.styleKey || 'gold', it.v);
-          state.royalBox = { x0: b.x - R * 1.8, x1: b.x + R * 1.8, y0: b.y - R * 1.75 * ky, y1: b.y + R * 0.1 };
+        big.forEach(away);
+        const has10M = (state.planCounts.get(10000000) || 0) > 0;
+        if (!state.isCompleted || state.impossible || state.heist || !has10M || state.landedMoneyTotal < 10000000 * 0.5) { state.royalItem = null; state.royalBox = null; state.royalBoxes = null; state.__ritems = {}; return; }
+        const kinds = state.mode === 'mixed' ? ['gem', 'crown'] : [state.mode === 'gems' ? 'gem' : 'crown'];
+        const op = state.waOpen;
+        state.__ritems = state.__ritems || {};
+        const boxes = [];
+        for (const kind of kinds) {
+          const x = kinds.length > 1 ? (kind === 'gem' ? op.cx + op.ow * 0.27 : op.cx - op.ow * 0.27) : sp.x; // in mixed mode the crown and the amber flank the moon
+          if (!state.__ritems[kind]) { const src = big.find((s) => (kind === 'crown') === (s.kind === 'crown')); state.__ritems[kind] = { v: 10000000, styleKey: (src && src.styleKey) || 'gold', kind, t0: performance.now() }; }
+          const it = state.__ritems[kind];
+          if (!state.smoothY) continue;
+          const bw = geom.binW, ix = Math.max(0, Math.min(state.smoothY.length - 1, Math.floor(x / bw)));
+          const bw2 = kinds.length > 1 ? sp.w * 0.85 : sp.w;
+          const b = { x, y: Math.min(state.smoothY[ix], geom.floorY), w: bw2, u: bw2 * BIG_SCALE * 0.7 };
+          const k = Math.min(1, (performance.now() - it.t0) / 450), e = 1 - (1 - k) * (1 - k);
+          let box;
+          ctx.save();
+          ctx.globalAlpha = e;
+          if (kind === 'crown') {
+            ctx.translate(b.x, b.y - b.u * 0.2);
+            ctx.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
+            drawItemArt(ctx, 'crown', b.w, 0.95, it.styleKey || 'gold', it.v);
+            box = { x0: b.x - b.u * 0.65, x1: b.x + b.u * 0.85, y0: b.y - b.u * 1.05, y1: b.y + b.u * 0.1 };
+          } else { // the great amber, big, resting on the shelf on its cord
+            const wg = b.w * 0.82, R = wg * 1.8 * GEM_SCALE * 0.46 * 0.95, ky = 0.62 + 0.38 * 0.95;
+            ctx.translate(b.x, b.y - R * 0.84 * ky * 0.92);
+            ctx.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
+            drawItemArt(ctx, 'gem', wg, 0.95, it.styleKey || 'gold', it.v);
+            box = { x0: b.x - R * 1.8, x1: b.x + R * 1.8, y0: b.y - R * 1.75 * ky, y1: b.y + R * 0.1 };
+          }
+          ctx.restore();
+          boxes.push({ kind, b: box, it });
+          if (k >= 1 && Math.random() < 0.04 && state.particles.length < 220) state.particles.push({ x: b.x + (Math.random() - 0.4) * b.u, y: b.y - b.u * (0.2 + Math.random() * 0.6), vx: 0, vy: -0.2, size: 1 + Math.random() * 1.5, alpha: 1, decay: 0.03 }); // a glint now and then
         }
-        ctx.restore();
-        if (k >= 1 && Math.random() < 0.04 && state.particles.length < 220) { // a glint now and then
-          state.particles.push({ x: b.x + (Math.random() - 0.4) * b.u, y: b.y - b.u * (0.2 + Math.random() * 0.6), vx: 0, vy: -0.2, size: 1 + Math.random() * 1.5, alpha: 1, decay: 0.03 });
-        }
+        state.royalBoxes = boxes.length ? boxes : null;
+        state.royalItem = boxes.length ? boxes[boxes.length - 1].it : null;
+        state.royalBox = boxes.length ? boxes[boxes.length - 1].b : null;
       }
       function waRoyalTip(clientX, clientY) {
-        const b = state.royalBox;
-        if (!state.arranged || !state.royalItem || !b) return false;
+        const L = state.royalBoxes;
+        if (!state.arranged || !L) return false;
         const rect = canvas.getBoundingClientRect();
         const x = clientX - rect.left, y = clientY - rect.top;
-        if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) return false;
-        stackTooltip.innerHTML = state.royalItem.kind === 'gem'
+        const q = L.find((r) => x >= r.b.x0 && x <= r.b.x1 && y >= r.b.y0 && y <= r.b.y1);
+        if (!q) return false;
+        stackTooltip.innerHTML = q.kind === 'gem'
           ? '<strong>The great royal amber</strong><br>A huge Fulani amber bead, polished and glowing, strung between granulated gold cones — $10M'
           : '<strong>The crown and sceptre of Mansa Musa</strong><br>With his great nugget, as the Catalan Atlas of 1375 shows him — $10M';
         stackTooltip.style.left = `${Math.min(state.canvasWidth - 90, Math.max(90, x))}px`;

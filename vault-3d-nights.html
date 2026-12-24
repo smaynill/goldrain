@@ -4443,12 +4443,12 @@
         c.strokeStyle = g.edge; c.lineWidth = 1; c.stroke(D);
         return { domeTop: cyT - dr * 1.15, cwid, cyT };
       }
-      function niRoyalDraw(geom) {
-        const sp = niRoyalSpot(geom);
+      function niRoyalDraw1(geom) {
+        const sp = state.__rsp || niRoyalSpot(geom);
         if (!sp) return;
         const has10M = (state.planCounts.get(10000000) || 0) > 0;
         if (!state.isCompleted || state.impossible || state.heist || !has10M || state.landedMoneyTotal < 10000000 * 0.5) { state.royalItem = null; state.royalBox = null; return; }
-        const kind = state.mode === 'gems' ? 'gem' : 'crown';
+        const kind = state.__rk || (state.mode === 'gems' ? 'gem' : 'crown');
         if (!state.royalItem || state.royalItem.kind !== kind) state.royalItem = { v: 10000000, styleKey: 'gold', kind, t0: performance.now() };
         const it = state.royalItem;
         const k = Math.min(1, (performance.now() - it.t0) / 450), e = 1 - (1 - k) * (1 - k);
@@ -4484,7 +4484,7 @@
           ctx.restore();
         }
       }
-      function niRoyalTip(clientX, clientY) {
+      function niRoyalTip1(clientX, clientY) {
         const b = state.royalBox;
         if (!state.arranged || !state.royalItem || !b) return false;
         const rect = canvas.getBoundingClientRect();
@@ -4497,6 +4497,43 @@
         stackTooltip.style.top = `${Math.max(55, y)}px`;
         stackTooltip.style.display = 'block';
         return true;
+      }
+
+      // ---- the $10M showpieces: in mixed mode BOTH appear (the crown-class piece of the coins and the great stone of the jewels),
+      // each on its own spot; each keeps its own appearance timer
+      function niMixSpots(geom, sp, mixed) {
+        const big = { x: sp.x, y: sp.y, w: sp.w * 1.7 }; // bigger than before: the seat on the dais was too small to be seen
+        if (!mixed) return { crown: big, gem: big };
+        return { crown: big, gem: { x: state.canvasWidth - big.x, y: big.y, w: big.w } };
+      }
+      function niRoyalDraw(geom) {
+        const sp = niRoyalSpot(geom);
+        if (!sp) { state.royalBoxes = null; return niRoyalDraw1(geom); }
+        const mixed = state.mode === 'mixed';
+        const kinds = mixed ? ['gem', 'crown'] : [state.mode === 'gems' ? 'gem' : 'crown'];
+        const S = niMixSpots(geom, sp, mixed);
+        const boxes = [];
+        state.__ritems = state.__ritems || {};
+        for (const kind of kinds) {
+          state.__rk = kind; state.__rsp = S[kind] || sp;
+          state.royalItem = state.__ritems[kind] || null; state.royalBox = null;
+          niRoyalDraw1(geom);
+          state.__ritems[kind] = state.royalItem;
+          if (state.royalItem && state.royalBox) boxes.push({ kind, b: state.royalBox, it: state.royalItem });
+        }
+        state.__rk = null; state.__rsp = null;
+        state.royalBoxes = boxes.length ? boxes : null;
+        state.royalItem = boxes.length ? boxes[boxes.length - 1].it : null;
+        state.royalBox = boxes.length ? boxes[boxes.length - 1].b : null;
+      }
+      function niRoyalTip(clientX, clientY) {
+        const L = state.royalBoxes;
+        if (!L) return niRoyalTip1(clientX, clientY);
+        const sb = state.royalBox, si = state.royalItem;
+        let hit = false;
+        for (const q of L) { state.royalBox = q.b; state.royalItem = q.it; if (niRoyalTip1(clientX, clientY)) { hit = true; break; } }
+        state.royalBox = sb; state.royalItem = si;
+        return hit;
       }
 
       // =====================================================================
